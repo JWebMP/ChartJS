@@ -24,7 +24,8 @@ import com.jwebmp.plugins.graphing.chartjs.datapoint.*;
 import com.jwebmp.plugins.graphing.chartjs.dataset.BarDataset;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class BarData extends Data<BarData, BarDataset, YDataPoint<?>> {
-
-}
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class BarData extends Data<BarData, BarDataset, YDataPoint<?>> {}

@@ -24,127 +24,129 @@ import com.jwebmp.plugins.graphing.chartjs.enums.Easing;
 import com.jwebmp.plugins.graphing.chartjs.javascript.JavaScriptFunction;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class Animation<T extends Animation<T>> {
 
-	/**
-	 * @see #setDuration(Integer)
-	 */
-	private Integer duration;
+    /**
+     * @see #setDuration(Integer)
+     */
+    private Integer duration;
 
-	/**
-	 * @see #setEasing(Easing)
-	 */
-	private Easing easing;
+    /**
+     * @see #setEasing(Easing)
+     */
+    private Easing easing;
 
-	/**
-	 * @see #setOnProgress(JavaScriptFunction onProgress)
-	 */
-	private JavaScriptFunction onProgress;
+    /**
+     * @see #setOnProgress(JavaScriptFunction onProgress)
+     */
+    private JavaScriptFunction onProgress;
 
-	/**
-	 * @see #setOnComplete(JavaScriptFunction onComplete)
-	 */
-	private JavaScriptFunction onComplete;
+    /**
+     * @see #setOnComplete(JavaScriptFunction onComplete)
+     */
+    private JavaScriptFunction onComplete;
 
-	/**
-	 * @return duration as {@link Integer} or {@code null}
-	 * @see #setDuration(Integer)
-	 */
-	public Integer getDuration() {
-		return this.duration;
-	}
+    /**
+     * @return duration as {@link Integer} or {@code null}
+     * @see #setDuration(Integer)
+     */
+    public Integer getDuration() {
+        return this.duration;
+    }
 
-	/**
-	 * <p>
-	 * Default {@code 1000}
-	 * </p>
-	 * 
-	 * <p>
-	 * The number of milliseconds an animation takes.
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setDuration(Integer duration) {
-		this.duration = duration;
-		return (T) this;
-	}
+    /**
+     * <p>
+     * Default {@code 1000}
+     * </p>
+     *
+     * <p>
+     * The number of milliseconds an animation takes.
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setDuration(Integer duration) {
+        this.duration = duration;
+        return (T) this;
+    }
 
-	/**
-	 * @return {@link Easing} or {@code null}
-	 * @see #setEasing(Easing)
-	 */
-	public Easing getEasing() {
-		return this.easing;
-	}
+    /**
+     * @return {@link Easing} or {@code null}
+     * @see #setEasing(Easing)
+     */
+    public Easing getEasing() {
+        return this.easing;
+    }
 
-	/**
-	 * <p>
-	 * Default {@link Easing#EASE_OUT_QUART}
-	 * </p>
-	 * 
-	 * <p>
-	 * Easing function to use.
-	 * </p>
-	 * 
-	 * <p>
-	 * Easing functions adapted from Robert Penner's easing equations
-	 * http://www.robertpenner.com/easing/
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setEasing(Easing easing) {
-		this.easing = easing;
-		return (T) this;
-	}
+    /**
+     * <p>
+     * Default {@link Easing#EASE_OUT_QUART}
+     * </p>
+     *
+     * <p>
+     * Easing function to use.
+     * </p>
+     *
+     * <p>
+     * Easing functions adapted from Robert Penner's easing equations
+     * http://www.robertpenner.com/easing/
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setEasing(Easing easing) {
+        this.easing = easing;
+        return (T) this;
+    }
 
-	/**
-	 * @return {@link JavaScriptFunction} or {@code null}
-	 * @see #setOnProgress(JavaScriptFunction onProgress)
-	 */
-	public JavaScriptFunction getOnProgress() {
-		return this.onProgress;
-	}
+    /**
+     * @return {@link JavaScriptFunction} or {@code null}
+     * @see #setOnProgress(JavaScriptFunction onProgress)
+     */
+    public JavaScriptFunction getOnProgress() {
+        return this.onProgress;
+    }
 
-	/**
-	 * <p>
-	 * Default {@code none}
-	 * </p>
-	 * 
-	 * <p>
-	 * Callback called on each step of an animation. Passed a single argument,
-	 * an object, containing the chart instance and an object with details of
-	 * the animation.
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setOnProgress(JavaScriptFunction onProgress) {
-		this.onProgress = onProgress;
-		return (T) this;
-	}
+    /**
+     * <p>
+     * Default {@code none}
+     * </p>
+     *
+     * <p>
+     * Callback called on each step of an animation. Passed a single argument,
+     * an object, containing the chart instance and an object with details of
+     * the animation.
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setOnProgress(JavaScriptFunction onProgress) {
+        this.onProgress = onProgress;
+        return (T) this;
+    }
 
-	/**
-	 * @return {@link JavaScriptFunction} or {@code null}
-	 * @see #setOnComplete(JavaScriptFunction)
-	 */
-	public JavaScriptFunction getOnComplete() {
-		return this.onComplete;
-	}
+    /**
+     * @return {@link JavaScriptFunction} or {@code null}
+     * @see #setOnComplete(JavaScriptFunction)
+     */
+    public JavaScriptFunction getOnComplete() {
+        return this.onComplete;
+    }
 
-	/**
-	 * <p>
-	 * Default {@code none}
-	 * </p>
-	 * 
-	 * <p>
-	 * Callback called at the end of an animation. Passed the same arguments as
-	 * onProgress
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setOnComplete(JavaScriptFunction onComplete) {
-		this.onComplete = onComplete;
-		return (T) this;
-	}
-
+    /**
+     * <p>
+     * Default {@code none}
+     * </p>
+     *
+     * <p>
+     * Callback called at the end of an animation. Passed the same arguments as
+     * onProgress
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setOnComplete(JavaScriptFunction onComplete) {
+        this.onComplete = onComplete;
+        return (T) this;
+    }
 }

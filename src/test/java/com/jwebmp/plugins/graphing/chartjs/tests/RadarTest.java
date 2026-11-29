@@ -23,13 +23,12 @@ import com.jwebmp.plugins.graphing.chartjs.tests.util.TestFactory;
 
 public class RadarTest extends ChartTest {
 
-	@Override
-	public Chart createChart() {
-		RadarChart chart = new RadarChart();
-		chart.setData(TestFactory.randomInstance(RadarData.class));
-		chart.setOptions(TestFactory.randomInstance(RadarOptions.class));
-		System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
-		return chart;
-	}
-
+    @Override
+    public Chart createChart() {
+        RadarChart chart = new RadarChart();
+        chart.setData(TestFactory.randomInstance(RadarData.class));
+        chart.setOptions(TestFactory.randomInstance(RadarOptions.class));
+        System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
+        return chart;
+    }
 }

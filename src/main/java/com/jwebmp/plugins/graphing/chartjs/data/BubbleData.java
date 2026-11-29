@@ -30,45 +30,47 @@ import com.jwebmp.plugins.graphing.chartjs.datapoint.*;
 import com.jwebmp.plugins.graphing.chartjs.dataset.BubbleDataset;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class BubbleData  extends Data<BubbleData,BubbleDataset, BubbleDataPoint>{
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class BubbleData extends Data<BubbleData, BubbleDataset, BubbleDataPoint> {
 
-	private final List<BubbleDataset> datasets = new ArrayList<>();
-	
-	/**
-	 * @return unmodifiable list of all {@link BubbleDataset} objects, never
-	 *         {@code null}
-	 */
-	public List<BubbleDataset> getDatasets() {
-		return Collections.unmodifiableList(datasets);
-	}
+    private final List<BubbleDataset> datasets = new ArrayList<>();
 
-	public BubbleData setDatasets(Collection<BubbleDataset> datasets) {
-		clearDatasets();
-		if (datasets != null) {
-			this.datasets.addAll(datasets);
-		}
-		return this;
-	}
+    /**
+     * @return unmodifiable list of all {@link BubbleDataset} objects, never
+     *         {@code null}
+     */
+    public List<BubbleDataset> getDatasets() {
+        return Collections.unmodifiableList(datasets);
+    }
 
-	public BubbleData setDatasets(BubbleDataset... datasets) {
-		clearDatasets();
-		if (datasets != null) {
-			for (int i = 0; i < datasets.length; i++) {
-				this.datasets.add(datasets[i]);
-			}
-		}
-		return this;
-	}
+    public BubbleData setDatasets(Collection<BubbleDataset> datasets) {
+        clearDatasets();
+        if (datasets != null) {
+            this.datasets.addAll(datasets);
+        }
+        return this;
+    }
 
-	public BubbleData clearDatasets() {
-		this.datasets.clear();
-		return this;
-	}
+    public BubbleData setDatasets(BubbleDataset... datasets) {
+        clearDatasets();
+        if (datasets != null) {
+            for (int i = 0; i < datasets.length; i++) {
+                this.datasets.add(datasets[i]);
+            }
+        }
+        return this;
+    }
 
-	public BubbleData addDataset(BubbleDataset dataset) {
-		this.datasets.add(dataset);
-		return this;
-	}
+    public BubbleData clearDatasets() {
+        this.datasets.clear();
+        return this;
+    }
 
+    public BubbleData addDataset(BubbleDataset dataset) {
+        this.datasets.add(dataset);
+        return this;
+    }
 }

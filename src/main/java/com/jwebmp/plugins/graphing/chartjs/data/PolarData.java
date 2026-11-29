@@ -25,7 +25,8 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.jwebmp.plugins.graphing.chartjs.dataset.PolarDataset;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class PolarData extends Data<PolarData, PolarDataset, BigDecimal> {
-
-}
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class PolarData extends Data<PolarData, PolarDataset, BigDecimal> {}

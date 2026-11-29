@@ -35,13 +35,15 @@ import com.jwebmp.plugins.graphing.chartjs.options.scales.YAxis;
 import com.jwebmp.plugins.graphing.chartjs.options.ticks.LinearTicks;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public class BarChart extends Chart<BarData, BarChart>
-{
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
+public class BarChart extends Chart<BarData, BarChart> {
 
-    private static final ObjectWriter WRITER = new ObjectMapper()
-            .writerWithDefaultPrettyPrinter()
-            .forType(BarChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(BarChart.class);
 
     /**
      * Static factory, constructs an {@link Data} implementation appropriate for
@@ -49,8 +51,7 @@ public class BarChart extends Chart<BarData, BarChart>
      *
      * @return a new {@link BarData} instance
      */
-    public static BarData data()
-    {
+    public static BarData data() {
         return new BarData();
     }
 
@@ -60,8 +61,7 @@ public class BarChart extends Chart<BarData, BarChart>
      *
      * @return a new {@link BarOptions} instance
      */
-    public static BarOptions options()
-    {
+    public static BarOptions options() {
         return new BarOptions();
     }
 
@@ -72,39 +72,31 @@ public class BarChart extends Chart<BarData, BarChart>
 
     private BarOptions options;
 
-    public BarChart()
-    {
-    }
+    public BarChart() {}
 
-    public BarChart(BarData data)
-    {
+    public BarChart(BarData data) {
         this.data = data;
     }
 
-    public BarChart(BarData data, BarOptions options)
-    {
+    public BarChart(BarData data, BarOptions options) {
         this.data = data;
         this.options = options;
     }
 
-    public BarData getData()
-    {
+    public BarData getData() {
         return data;
     }
 
-    public BarChart setData(BarData data)
-    {
+    public BarChart setData(BarData data) {
         this.data = data;
         return this;
     }
 
-    public BarOptions getOptions()
-    {
+    public BarOptions getOptions() {
         return options;
     }
 
-    public BarChart setOptions(BarOptions options)
-    {
+    public BarChart setOptions(BarOptions options) {
         this.options = options;
         return this;
     }
@@ -120,8 +112,7 @@ public class BarChart extends Chart<BarData, BarChart>
      * @return this {@link BarChart} for method chaining
      * @see #setVertical()
      */
-    public BarChart setHorizontal()
-    {
+    public BarChart setHorizontal() {
         this.vertical = false;
         return this;
     }
@@ -130,8 +121,7 @@ public class BarChart extends Chart<BarData, BarChart>
      * @return true if this {@code BarChart} is set to be drawn horizontally
      * @see #setHorizontal()
      */
-    public boolean isHorizontal()
-    {
+    public boolean isHorizontal() {
         return !this.vertical;
     }
 
@@ -146,8 +136,7 @@ public class BarChart extends Chart<BarData, BarChart>
      * @return this {@link BarChart} for method chaining
      * @see #setHorizontal()
      */
-    public BarChart setVertical()
-    {
+    public BarChart setVertical() {
         this.vertical = true;
         return this;
     }
@@ -156,27 +145,21 @@ public class BarChart extends Chart<BarData, BarChart>
      * @return true if this {@code BarChart} is set to be drawn vertically
      * @see #setVertical()
      */
-    public boolean isVertical()
-    {
+    public boolean isVertical() {
         return this.vertical;
     }
 
     @Override
     @JsonProperty("type")
-    public String getType()
-    {
+    public String getType() {
         return this.vertical ? "bar" : "horizontalBar";
     }
 
     @Override
-    public String toJson()
-    {
-        try
-        {
+    public String toJson() {
+        try {
             return WRITER.writeValueAsString(this);
-        }
-        catch (JacksonException e)
-        {
+        } catch (JacksonException e) {
             throw new RuntimeException(e);
         }
     }
@@ -199,39 +182,31 @@ public class BarChart extends Chart<BarData, BarChart>
      * @return true if this {@link BarChart} is drawable in its current state
      */
     @Override
-    public boolean isDrawable()
-    {
-        if (data.getLabels().isEmpty())
-        {
+    public boolean isDrawable() {
+        if (data.getLabels().isEmpty()) {
             return false;
         }
         boolean sufficientData = false;
-        for (BarDataset dataset : data.getDatasets())
-        {
-            if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID()))
-            {
+        for (BarDataset dataset : data.getDatasets()) {
+            if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID())) {
                 return false;
             }
-            if (dataset.getYAxisID() != null && !hasYAxisWithId(dataset.getYAxisID()))
-            {
+            if (dataset.getYAxisID() != null && !hasYAxisWithId(dataset.getYAxisID())) {
                 return false;
             }
-            if (dataset.getData().size() > 0)
-            {
+            if (dataset.getData().size() > 0) {
                 sufficientData = true;
             }
         }
         return sufficientData;
     }
 
-    private boolean hasXAxisWithId(String id)
-    {
-        if (options != null && options.getScales() != null && options.getScales().getxAxes() != null)
-        {
-            for (XAxis<LinearTicks> xAxis : options.getScales().getxAxes())
-            {
-                if (id.equals(xAxis.getId()))
-                {
+    private boolean hasXAxisWithId(String id) {
+        if (options != null
+                && options.getScales() != null
+                && options.getScales().getxAxes() != null) {
+            for (XAxis<LinearTicks> xAxis : options.getScales().getxAxes()) {
+                if (id.equals(xAxis.getId())) {
                     return true;
                 }
             }
@@ -239,19 +214,16 @@ public class BarChart extends Chart<BarData, BarChart>
         return false;
     }
 
-    private boolean hasYAxisWithId(String id)
-    {
-        if (options != null && options.getScales() != null && options.getScales().getyAxes() != null)
-        {
-            for (YAxis<LinearTicks> yAxis : options.getScales().getyAxes())
-            {
-                if (id.equals(yAxis.getId()))
-                {
+    private boolean hasYAxisWithId(String id) {
+        if (options != null
+                && options.getScales() != null
+                && options.getScales().getyAxes() != null) {
+            for (YAxis<LinearTicks> yAxis : options.getScales().getyAxes()) {
+                if (id.equals(yAxis.getId())) {
                     return true;
                 }
             }
         }
         return false;
     }
-
 }

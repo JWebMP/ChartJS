@@ -34,215 +34,217 @@ import com.jwebmp.plugins.graphing.chartjs.enums.PointStyle;
  * </p>
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class Point {
 
-	/**
-	 * @see #setRadius(Integer)
-	 */
-	private Integer radius;
+    /**
+     * @see #setRadius(Integer)
+     */
+    private Integer radius;
 
-	/**
-	 * @see #setPointStyle(PointStyle)
-	 */
-	private PointStyle pointStyle;
+    /**
+     * @see #setPointStyle(PointStyle)
+     */
+    private PointStyle pointStyle;
 
-	/**
-	 * @see #setBackgroundColor(Color)
-	 */
-	private Color backgroundColor;
+    /**
+     * @see #setBackgroundColor(Color)
+     */
+    private Color backgroundColor;
 
-	/**
-	 * @see #setBorderWidth(Integer)
-	 */
-	private Integer borderWidth;
+    /**
+     * @see #setBorderWidth(Integer)
+     */
+    private Integer borderWidth;
 
-	/**
-	 * @see #setBorderColor(Color)
-	 */
-	private Color borderColor;
+    /**
+     * @see #setBorderColor(Color)
+     */
+    private Color borderColor;
 
-	/**
-	 * @see #setHitRadius(Integer)
-	 */
-	private Integer hitRadius;
+    /**
+     * @see #setHitRadius(Integer)
+     */
+    private Integer hitRadius;
 
-	/**
-	 * @see #setHoverRadius(Integer)
-	 */
-	private Integer hoverRadius;
+    /**
+     * @see #setHoverRadius(Integer)
+     */
+    private Integer hoverRadius;
 
-	/**
-	 * @see #setHoverBorderWidth(Integer)
-	 */
-	private Integer hoverBorderWidth;
+    /**
+     * @see #setHoverBorderWidth(Integer)
+     */
+    private Integer hoverBorderWidth;
 
-	/**
-	 * @see #setRadius(Integer)
-	 */
-	public Integer getRadius() {
-		return this.radius;
-	}
+    /**
+     * @see #setRadius(Integer)
+     */
+    public Integer getRadius() {
+        return this.radius;
+    }
 
-	/**
-	 * <p>
-	 * Default point radius
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 3}
-	 * </p>
-	 */
-	public Point setRadius(Integer radius) {
-		this.radius = radius;
-		return this;
-	}
+    /**
+     * <p>
+     * Default point radius
+     * </p>
+     *
+     * <p>
+     * Default {@code 3}
+     * </p>
+     */
+    public Point setRadius(Integer radius) {
+        this.radius = radius;
+        return this;
+    }
 
-	/**
-	 * @see #setPointStyle(PointStyle)
-	 */
-	public PointStyle getPointStyle() {
-		return this.pointStyle;
-	}
+    /**
+     * @see #setPointStyle(PointStyle)
+     */
+    public PointStyle getPointStyle() {
+        return this.pointStyle;
+    }
 
-	/**
-	 * <p>
-	 * Default point style
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'circle'}
-	 * </p>
-	 */
-	public Point setPointStyle(PointStyle pointStyle) {
-		this.pointStyle = pointStyle;
-		return this;
-	}
+    /**
+     * <p>
+     * Default point style
+     * </p>
+     *
+     * <p>
+     * Default {@code 'circle'}
+     * </p>
+     */
+    public Point setPointStyle(PointStyle pointStyle) {
+        this.pointStyle = pointStyle;
+        return this;
+    }
 
-	/**
-	 * @see #setBackgroundColor(Color)
-	 */
-	public Color getBackgroundColor() {
-		return this.backgroundColor;
-	}
+    /**
+     * @see #setBackgroundColor(Color)
+     */
+    public Color getBackgroundColor() {
+        return this.backgroundColor;
+    }
 
-	/**
-	 * <p>
-	 * Default point fill color
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'rgba(0,0,0,0.1)'}
-	 * </p>
-	 */
-	public Point setBackgroundColor(Color backgroundColor) {
-		this.backgroundColor = backgroundColor;
-		return this;
-	}
+    /**
+     * <p>
+     * Default point fill color
+     * </p>
+     *
+     * <p>
+     * Default {@code 'rgba(0,0,0,0.1)'}
+     * </p>
+     */
+    public Point setBackgroundColor(Color backgroundColor) {
+        this.backgroundColor = backgroundColor;
+        return this;
+    }
 
-	/**
-	 * @see #setBorderWidth(Integer)
-	 */
-	public Integer getBorderWidth() {
-		return this.borderWidth;
-	}
+    /**
+     * @see #setBorderWidth(Integer)
+     */
+    public Integer getBorderWidth() {
+        return this.borderWidth;
+    }
 
-	/**
-	 * <p>
-	 * Default point stroke width
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 1}
-	 * </p>
-	 */
-	public Point setBorderWidth(Integer borderWidth) {
-		this.borderWidth = borderWidth;
-		return this;
-	}
+    /**
+     * <p>
+     * Default point stroke width
+     * </p>
+     *
+     * <p>
+     * Default {@code 1}
+     * </p>
+     */
+    public Point setBorderWidth(Integer borderWidth) {
+        this.borderWidth = borderWidth;
+        return this;
+    }
 
-	/**
-	 * @see #setBorderColor(Color)
-	 */
-	public Color getBorderColor() {
-		return this.borderColor;
-	}
+    /**
+     * @see #setBorderColor(Color)
+     */
+    public Color getBorderColor() {
+        return this.borderColor;
+    }
 
-	/**
-	 * <p>
-	 * Default point stroke color
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'rgba(0,0,0,0.1)'}
-	 * </p>
-	 */
-	public Point setBorderColor(Color borderColor) {
-		this.borderColor = borderColor;
-		return this;
-	}
+    /**
+     * <p>
+     * Default point stroke color
+     * </p>
+     *
+     * <p>
+     * Default {@code 'rgba(0,0,0,0.1)'}
+     * </p>
+     */
+    public Point setBorderColor(Color borderColor) {
+        this.borderColor = borderColor;
+        return this;
+    }
 
-	/**
-	 * @see #setHitRadius(Integer)
-	 */
-	public Integer getHitRadius() {
-		return this.hitRadius;
-	}
+    /**
+     * @see #setHitRadius(Integer)
+     */
+    public Integer getHitRadius() {
+        return this.hitRadius;
+    }
 
-	/**
-	 * <p>
-	 * Extra radius added to point radius for hit detection
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 1}
-	 * </p>
-	 */
-	public Point setHitRadius(Integer hitRadius) {
-		this.hitRadius = hitRadius;
-		return this;
-	}
+    /**
+     * <p>
+     * Extra radius added to point radius for hit detection
+     * </p>
+     *
+     * <p>
+     * Default {@code 1}
+     * </p>
+     */
+    public Point setHitRadius(Integer hitRadius) {
+        this.hitRadius = hitRadius;
+        return this;
+    }
 
-	/**
-	 * @see #setHoverRadius(Integer)
-	 */
-	public Integer getHoverRadius() {
-		return this.hoverRadius;
-	}
+    /**
+     * @see #setHoverRadius(Integer)
+     */
+    public Integer getHoverRadius() {
+        return this.hoverRadius;
+    }
 
-	/**
-	 * <p>
-	 * Default point radius when hovered
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 4}
-	 * </p>
-	 */
-	public Point setHoverRadius(Integer hoverRadius) {
-		this.hoverRadius = hoverRadius;
-		return this;
-	}
+    /**
+     * <p>
+     * Default point radius when hovered
+     * </p>
+     *
+     * <p>
+     * Default {@code 4}
+     * </p>
+     */
+    public Point setHoverRadius(Integer hoverRadius) {
+        this.hoverRadius = hoverRadius;
+        return this;
+    }
 
-	/**
-	 * @see #setHoverBorderWidth(Integer)
-	 */
-	public Integer getHoverBorderWidth() {
-		return this.hoverBorderWidth;
-	}
+    /**
+     * @see #setHoverBorderWidth(Integer)
+     */
+    public Integer getHoverBorderWidth() {
+        return this.hoverBorderWidth;
+    }
 
-	/**
-	 * <p>
-	 * Default stroke width when hovered
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 1}
-	 * </p>
-	 */
-	public Point setHoverBorderWidth(Integer hoverBorderWidth) {
-		this.hoverBorderWidth = hoverBorderWidth;
-		return this;
-	}
-
+    /**
+     * <p>
+     * Default stroke width when hovered
+     * </p>
+     *
+     * <p>
+     * Default {@code 1}
+     * </p>
+     */
+    public Point setHoverBorderWidth(Integer hoverBorderWidth) {
+        this.hoverBorderWidth = hoverBorderWidth;
+        return this;
+    }
 }

@@ -30,99 +30,100 @@ import com.jwebmp.plugins.graphing.chartjs.options.Options;
 import com.jwebmp.plugins.graphing.chartjs.options.RadarOptions;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public class RadarChart extends Chart<RadarData,RadarChart> {
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
+public class RadarChart extends Chart<RadarData, RadarChart> {
 
-	private static final ObjectWriter WRITER = new ObjectMapper()
-			.writerWithDefaultPrettyPrinter()
-			.forType(RadarChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(RadarChart.class);
 
-	/**
-	 * Static factory, constructs an {@link Data} implementation appropriate for
-	 * a {@link RadarChart}.
-	 * 
-	 * @return a new {@link RadarData} instance
-	 */
-	public static RadarData data() {
-		return new RadarData();
-	}
+    /**
+     * Static factory, constructs an {@link Data} implementation appropriate for
+     * a {@link RadarChart}.
+     *
+     * @return a new {@link RadarData} instance
+     */
+    public static RadarData data() {
+        return new RadarData();
+    }
 
-	/**
-	 * Static factory, constructs an {@link Options} implementation appropriate
-	 * for a {@link RadarChart}.
-	 * 
-	 * @return a new {@link RadarOptions} instance
-	 */
-	public static RadarOptions options() {
-		return new RadarOptions();
-	}
+    /**
+     * Static factory, constructs an {@link Options} implementation appropriate
+     * for a {@link RadarChart}.
+     *
+     * @return a new {@link RadarOptions} instance
+     */
+    public static RadarOptions options() {
+        return new RadarOptions();
+    }
 
-	private final String type = "radar";
+    private final String type = "radar";
 
-	private RadarData data;
+    private RadarData data;
 
-	private RadarOptions options;
+    private RadarOptions options;
 
-	public RadarChart() {
-	}
+    public RadarChart() {}
 
-	public RadarChart(RadarData data) {
-		this.data = data;
-	}
+    public RadarChart(RadarData data) {
+        this.data = data;
+    }
 
-	public RadarChart(RadarData data, RadarOptions options) {
-		this.data = data;
-		this.options = options;
-	}
+    public RadarChart(RadarData data, RadarOptions options) {
+        this.data = data;
+        this.options = options;
+    }
 
-	public RadarData getData() {
-		return data;
-	}
+    public RadarData getData() {
+        return data;
+    }
 
-	public RadarChart setData(RadarData data) {
-		this.data = data;
-		return this;
-	}
+    public RadarChart setData(RadarData data) {
+        this.data = data;
+        return this;
+    }
 
-	public RadarOptions getOptions() {
-		return options;
-	}
+    public RadarOptions getOptions() {
+        return options;
+    }
 
-	public RadarChart setOptions(RadarOptions options) {
-		this.options = options;
-		return this;
-	}
+    public RadarChart setOptions(RadarOptions options) {
+        this.options = options;
+        return this;
+    }
 
-	@Override
-	public String getType() {
-		return type;
-	}
+    @Override
+    public String getType() {
+        return type;
+    }
 
-	@Override
-	public String toJson() {
-		try {
-			return WRITER.writeValueAsString(this);
-		} catch (JacksonException e) {
-			throw new RuntimeException(e);
-		}
-	}
+    @Override
+    public String toJson() {
+        try {
+            return WRITER.writeValueAsString(this);
+        } catch (JacksonException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-	/**
-	 * {@inheritDoc}
-	 * 
-	 * <p>
-	 * {@code RadarChart} is drawable if at least one dataset has at least three
-	 * data points.
-	 * </p>
-	 */
-	@Override
-	public boolean isDrawable() {
-		for (RadarDataset dataset : data.getDatasets()) {
-			if (dataset.getData().size() > 2) {
-				return true;
-			}
-		}
-		return false;
-	}
-
+    /**
+     * {@inheritDoc}
+     *
+     * <p>
+     * {@code RadarChart} is drawable if at least one dataset has at least three
+     * data points.
+     * </p>
+     */
+    @Override
+    public boolean isDrawable() {
+        for (RadarDataset dataset : data.getDatasets()) {
+            if (dataset.getData().size() > 2) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

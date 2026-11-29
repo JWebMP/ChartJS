@@ -30,99 +30,100 @@ import com.jwebmp.plugins.graphing.chartjs.options.Options;
 import com.jwebmp.plugins.graphing.chartjs.options.PolarOptions;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public class PolarChart extends Chart<PolarData,PolarChart> {
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
+public class PolarChart extends Chart<PolarData, PolarChart> {
 
-	private static final ObjectWriter WRITER = new ObjectMapper()
-			.writerWithDefaultPrettyPrinter()
-			.forType(PolarChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(PolarChart.class);
 
-	/**
-	 * Static factory, constructs an {@link Data} implementation appropriate
-	 * for a {@link PolarChart}.
-	 * 
-	 * @return a new {@link PolarData} instance
-	 */
-	public static PolarData data() {
-		return new PolarData();
-	}
+    /**
+     * Static factory, constructs an {@link Data} implementation appropriate
+     * for a {@link PolarChart}.
+     *
+     * @return a new {@link PolarData} instance
+     */
+    public static PolarData data() {
+        return new PolarData();
+    }
 
-	/**
-	 * Static factory, constructs an {@link Options} implementation appropriate
-	 * for a {@link PolarChart}.
-	 * 
-	 * @return a new {@link PolarOptions} instance
-	 */
-	public static PolarOptions options() {
-		return new PolarOptions();
-	}
+    /**
+     * Static factory, constructs an {@link Options} implementation appropriate
+     * for a {@link PolarChart}.
+     *
+     * @return a new {@link PolarOptions} instance
+     */
+    public static PolarOptions options() {
+        return new PolarOptions();
+    }
 
-	private final String type = "polarArea";
+    private final String type = "polarArea";
 
-	private PolarData data;
+    private PolarData data;
 
-	private PolarOptions options;
+    private PolarOptions options;
 
-	public PolarChart() {
-	}
+    public PolarChart() {}
 
-	public PolarChart(PolarData data) {
-		this.data = data;
-	}
+    public PolarChart(PolarData data) {
+        this.data = data;
+    }
 
-	public PolarChart(PolarData data, PolarOptions options) {
-		this.data = data;
-		this.options = options;
-	}
+    public PolarChart(PolarData data, PolarOptions options) {
+        this.data = data;
+        this.options = options;
+    }
 
-	public PolarData getData() {
-		return data;
-	}
+    public PolarData getData() {
+        return data;
+    }
 
-	public PolarChart setData(PolarData data) {
-		this.data = data;
-		return this;
-	}
+    public PolarChart setData(PolarData data) {
+        this.data = data;
+        return this;
+    }
 
-	public PolarOptions getOptions() {
-		return options;
-	}
+    public PolarOptions getOptions() {
+        return options;
+    }
 
-	public PolarChart setOptions(PolarOptions options) {
-		this.options = options;
-		return this;
-	}
+    public PolarChart setOptions(PolarOptions options) {
+        this.options = options;
+        return this;
+    }
 
-	@Override
-	public String getType() {
-		return type;
-	}
+    @Override
+    public String getType() {
+        return type;
+    }
 
-	@Override
-	public String toJson() {
-		try {
-			return WRITER.writeValueAsString(this);
-		} catch (JacksonException e) {
-			throw new RuntimeException(e);
-		}
-	}
+    @Override
+    public String toJson() {
+        try {
+            return WRITER.writeValueAsString(this);
+        } catch (JacksonException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-	/**
-	 * {@inheritDoc}
-	 * 
-	 * <p>
-	 * {@code PolarChart} is drawable if at least one dataset has at least two
-	 * data points.
-	 * </p>
-	 */
-	@Override
-	public boolean isDrawable() {
-		for (PolarDataset dataset : data.getDatasets()) {
-			if (dataset.getData().size() > 1) {
-				return true;
-			}
-		}
-		return false;
-	}
-
+    /**
+     * {@inheritDoc}
+     *
+     * <p>
+     * {@code PolarChart} is drawable if at least one dataset has at least two
+     * data points.
+     * </p>
+     */
+    @Override
+    public boolean isDrawable() {
+        for (PolarDataset dataset : data.getDatasets()) {
+            if (dataset.getData().size() > 1) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

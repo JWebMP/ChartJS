@@ -23,58 +23,46 @@ import com.jwebmp.plugins.graphing.chartjs.options.elements.RectangleElements;
 
 public class ElementsTest {
 
-	@Test
-	public void barChartWithRectangle() throws IOException {
+    @Test
+    public void barChartWithRectangle() throws IOException {
 
-		BarDataset dataset = new BarDataset()
-				.setData(129, 510, 239, 122);
+        BarDataset dataset = new BarDataset().setData(129, 510, 239, 122);
 
-		BarData data = BarChart.data()
-				.addLabels("monday", "tuesday", "wednesday", "thursday")
-				.addDataset(dataset);
+        BarData data = BarChart.data()
+                .addLabels("monday", "tuesday", "wednesday", "thursday")
+                .addDataset(dataset);
 
-		Rectangle rectangle = new Rectangle()
-				.setBackgroundColor(Color.RED)
-				.setBorderWidth(20);
+        Rectangle rectangle = new Rectangle().setBackgroundColor(Color.RED).setBorderWidth(20);
 
-		BarOptions options = BarChart.options()
-				.setElements(new RectangleElements(rectangle));
+        BarOptions options = BarChart.options().setElements(new RectangleElements(rectangle));
 
-		BarChart chart = new BarChart(data, options);
+        BarChart chart = new BarChart(data, options);
 
-		Opener.inBrowser(chart);
-		
-	}
+        Opener.inBrowser(chart);
+    }
 
-	@Test
-	public void linechartElements() throws IOException {
+    @Test
+    public void linechartElements() throws IOException {
 
-		@SuppressWarnings("RedundantArrayCreation")
-		LineDataset dataset = new LineDataset()
-				.setData(new XDataPoint[]{new XDataPoint(1,129),new XDataPoint(2,510), new XDataPoint(3, 239), new XDataPoint(4,122)});
+        @SuppressWarnings("RedundantArrayCreation")
+        LineDataset dataset = new LineDataset().setData(new XDataPoint[] {
+            new XDataPoint(1, 129), new XDataPoint(2, 510), new XDataPoint(3, 239), new XDataPoint(4, 122)
+        });
 
-		LineData data = LineChart.data()
-				.addLabels("monday", "tuesday", "wednesday", "thursday")
-				.addDataset(dataset);
+        LineData data = LineChart.data()
+                .addLabels("monday", "tuesday", "wednesday", "thursday")
+                .addDataset(dataset);
 
-		Line line = new Line()
-				.setBackgroundColor(Color.BLUE)
-				.setBorderDash(Arrays.asList(4, 8, 2, 1));
-		
-		Point point = new Point()
-				.setBackgroundColor(Color.YELLOW)
-				.setRadius(7)
-				.setHoverRadius(11);
-		
-		LineElements lineElements = new LineElements(line, point);
+        Line line = new Line().setBackgroundColor(Color.BLUE).setBorderDash(Arrays.asList(4, 8, 2, 1));
 
-		LineOptions options = LineChart.options()
-				.setElements(lineElements);
+        Point point = new Point().setBackgroundColor(Color.YELLOW).setRadius(7).setHoverRadius(11);
 
-		LineChart chart = new LineChart(data, options);
+        LineElements lineElements = new LineElements(line, point);
 
-		Opener.inBrowser(chart);
-		
-	}
+        LineOptions options = LineChart.options().setElements(lineElements);
 
+        LineChart chart = new LineChart(data, options);
+
+        Opener.inBrowser(chart);
+    }
 }

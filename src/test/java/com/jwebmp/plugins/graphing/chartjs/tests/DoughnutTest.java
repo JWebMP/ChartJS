@@ -22,14 +22,13 @@ import com.jwebmp.plugins.graphing.chartjs.options.DoughnutOptions;
 import com.jwebmp.plugins.graphing.chartjs.tests.util.TestFactory;
 
 public class DoughnutTest extends ChartTest {
-	
-	@Override
-	public Chart createChart() {
-		DoughnutChart chart = new DoughnutChart();
-		chart.setData(TestFactory.randomInstance(DoughnutData.class));
-		chart.setOptions(TestFactory.randomInstance(DoughnutOptions.class));
-		System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
-		return chart;
-	}
-	
+
+    @Override
+    public Chart createChart() {
+        DoughnutChart chart = new DoughnutChart();
+        chart.setData(TestFactory.randomInstance(DoughnutData.class));
+        chart.setOptions(TestFactory.randomInstance(DoughnutOptions.class));
+        System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
+        return chart;
+    }
 }

@@ -25,7 +25,8 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.jwebmp.plugins.graphing.chartjs.dataset.DoughnutDataset;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class DoughnutData extends Data<DoughnutData, DoughnutDataset, BigDecimal> {
-
-}
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class DoughnutData extends Data<DoughnutData, DoughnutDataset, BigDecimal> {}

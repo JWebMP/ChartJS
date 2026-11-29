@@ -24,44 +24,44 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
  * Rectangle elements are used to represent the bars in a bar chart.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class RectangleElements {
 
-	private Rectangle rectangle;
+    private Rectangle rectangle;
 
-	/**
-	 * No-arg constructor
-	 */
-	public RectangleElements() {
-		
-	}
+    /**
+     * No-arg constructor
+     */
+    public RectangleElements() {}
 
-	/**
-	 * Constructor
-	 * 
-	 * @param rectangle
-	 *            {@link Rectangle} instance or {@code null}
-	 */
-	public RectangleElements(Rectangle rectangle) {
-		this.rectangle = rectangle;
-	}
+    /**
+     * Constructor
+     *
+     * @param rectangle
+     *            {@link Rectangle} instance or {@code null}
+     */
+    public RectangleElements(Rectangle rectangle) {
+        this.rectangle = rectangle;
+    }
 
-	/**
-	 * @return {@link Rectangle} instance or {@code null} if not set
-	 * @see #setRectangle(Rectangle)
-	 */
-	public Rectangle getRectangle() {
-		return rectangle;
-	}
+    /**
+     * @return {@link Rectangle} instance or {@code null} if not set
+     * @see #setRectangle(Rectangle)
+     */
+    public Rectangle getRectangle() {
+        return rectangle;
+    }
 
-	/**
-	 * @param rectangle
-	 *            {@link Rectangle} instance or {@code null}
-	 * @return this {@link RectangleElements} instance for chaining
-	 */
-	public RectangleElements setRectangle(Rectangle rectangle) {
-		this.rectangle = rectangle;
-		return this;
-	}
-
+    /**
+     * @param rectangle
+     *            {@link Rectangle} instance or {@code null}
+     * @return this {@link RectangleElements} instance for chaining
+     */
+    public RectangleElements setRectangle(Rectangle rectangle) {
+        this.rectangle = rectangle;
+        return this;
+    }
 }

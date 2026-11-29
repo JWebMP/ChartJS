@@ -24,35 +24,37 @@ import com.jwebmp.plugins.graphing.chartjs.options.elements.BubbleElements;
 
 /**
  * The bubble chart has no unique configuration options. To configure options common to all of the bubbles, the point element options are used.
-	
-	For example, to give all bubbles a 1px wide black border, the following options would be used.
-	
-	new Chart(ctx,{
-	    type:"bubble",
-	    options: {
-	        elements: {
-	            points: {
-	                borderWidth: 1,
-	                borderColor: 'rgb(0, 0, 0)'
-	            }
-	        }
-	    }
-	});
-
+ *
+ * For example, to give all bubbles a 1px wide black border, the following options would be used.
+ *
+ * new Chart(ctx,{
+ * type:"bubble",
+ * options: {
+ * elements: {
+ * points: {
+ * borderWidth: 1,
+ * borderColor: 'rgb(0, 0, 0)'
+ * }
+ * }
+ * }
+ * });
+ *
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class BubbleOptions extends Options<BubbleOptions> {
 
-	private BubbleElements elements;
+    private BubbleElements elements;
 
-	public BubbleElements getElements() {
-		return elements;
-	}
+    public BubbleElements getElements() {
+        return elements;
+    }
 
-	public BubbleOptions setElements(BubbleElements elements) {
-		this.elements = elements;
-		return this;
-	}
-
+    public BubbleOptions setElements(BubbleElements elements) {
+        this.elements = elements;
+        return this;
+    }
 }

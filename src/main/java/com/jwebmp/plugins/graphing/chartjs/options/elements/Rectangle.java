@@ -33,112 +33,114 @@ import com.jwebmp.plugins.graphing.chartjs.enums.BorderSkipped;
  * </p>
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class Rectangle {
 
-	/**
-	 * @see #setBackgroundColor(Color)
-	 */
-	private Color backgroundColor;
+    /**
+     * @see #setBackgroundColor(Color)
+     */
+    private Color backgroundColor;
 
-	/**
-	 * @see #setBorderWidth(Integer)
-	 */
-	private Integer borderWidth;
+    /**
+     * @see #setBorderWidth(Integer)
+     */
+    private Integer borderWidth;
 
-	/**
-	 * @see #setBorderColor(Color)
-	 */
-	private Color borderColor;
+    /**
+     * @see #setBorderColor(Color)
+     */
+    private Color borderColor;
 
-	/**
-	 * @see #setBorderSkipped(BorderSkipped)
-	 */
-	private BorderSkipped borderSkipped;
+    /**
+     * @see #setBorderSkipped(BorderSkipped)
+     */
+    private BorderSkipped borderSkipped;
 
-	/**
-	 * @see #setBackgroundColor(Color)
-	 */
-	public Color getBackgroundColor() {
-		return this.backgroundColor;
-	}
+    /**
+     * @see #setBackgroundColor(Color)
+     */
+    public Color getBackgroundColor() {
+        return this.backgroundColor;
+    }
 
-	/**
-	 * <p>
-	 * Default bar fill color
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'rgba(0,0,0,0.1)'}
-	 * </p>
-	 */
-	public Rectangle setBackgroundColor(Color backgroundColor) {
-		this.backgroundColor = backgroundColor;
-		return this;
-	}
+    /**
+     * <p>
+     * Default bar fill color
+     * </p>
+     *
+     * <p>
+     * Default {@code 'rgba(0,0,0,0.1)'}
+     * </p>
+     */
+    public Rectangle setBackgroundColor(Color backgroundColor) {
+        this.backgroundColor = backgroundColor;
+        return this;
+    }
 
-	/**
-	 * @see #setBorderWidth(Integer)
-	 */
-	public Integer getBorderWidth() {
-		return this.borderWidth;
-	}
+    /**
+     * @see #setBorderWidth(Integer)
+     */
+    public Integer getBorderWidth() {
+        return this.borderWidth;
+    }
 
-	/**
-	 * <p>
-	 * Default bar stroke width
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 0}
-	 * </p>
-	 */
-	public Rectangle setBorderWidth(Integer borderWidth) {
-		this.borderWidth = borderWidth;
-		return this;
-	}
+    /**
+     * <p>
+     * Default bar stroke width
+     * </p>
+     *
+     * <p>
+     * Default {@code 0}
+     * </p>
+     */
+    public Rectangle setBorderWidth(Integer borderWidth) {
+        this.borderWidth = borderWidth;
+        return this;
+    }
 
-	/**
-	 * @see #setBorderColor(Color)
-	 */
-	public Color getBorderColor() {
-		return this.borderColor;
-	}
+    /**
+     * @see #setBorderColor(Color)
+     */
+    public Color getBorderColor() {
+        return this.borderColor;
+    }
 
-	/**
-	 * <p>
-	 * Default bar stroke color
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'rgba(0,0,0,0.1)'}
-	 * </p>
-	 */
-	public Rectangle setBorderColor(Color borderColor) {
-		this.borderColor = borderColor;
-		return this;
-	}
+    /**
+     * <p>
+     * Default bar stroke color
+     * </p>
+     *
+     * <p>
+     * Default {@code 'rgba(0,0,0,0.1)'}
+     * </p>
+     */
+    public Rectangle setBorderColor(Color borderColor) {
+        this.borderColor = borderColor;
+        return this;
+    }
 
-	/**
-	 * @see #setBorderSkipped(BorderSkipped)
-	 */
-	public BorderSkipped getBorderSkipped() {
-		return this.borderSkipped;
-	}
+    /**
+     * @see #setBorderSkipped(BorderSkipped)
+     */
+    public BorderSkipped getBorderSkipped() {
+        return this.borderSkipped;
+    }
 
-	/**
-	 * <p>
-	 * Default skipped (excluded) border for rectangle. Can be one of bottom,
-	 * left, top, right
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'bottom'}
-	 * </p>
-	 */
-	public Rectangle setBorderSkipped(BorderSkipped borderSkipped) {
-		this.borderSkipped = borderSkipped;
-		return this;
-	}
-
+    /**
+     * <p>
+     * Default skipped (excluded) border for rectangle. Can be one of bottom,
+     * left, top, right
+     * </p>
+     *
+     * <p>
+     * Default {@code 'bottom'}
+     * </p>
+     */
+    public Rectangle setBorderSkipped(BorderSkipped borderSkipped) {
+        this.borderSkipped = borderSkipped;
+        return this;
+    }
 }

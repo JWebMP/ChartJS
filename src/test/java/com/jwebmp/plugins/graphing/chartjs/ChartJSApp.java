@@ -14,27 +14,22 @@ import java.util.concurrent.TimeUnit;
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getTsFilename;
 
 @NgApp(value = "chartjsapp", bootComponent = ChartJSKitchenSink.class)
-public class ChartJSApp extends NGApplication<ChartJSApp>
-{
-    public ChartJSApp()
-    {
+public class ChartJSApp extends NGApplication<ChartJSApp> {
+    public ChartJSApp() {
         getOptions().setTitle("ChartJS Kitchen Sink");
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         IGuiceContext.instance().inject();
     }
 
     @Test
-    public void testAppSearch() throws IOException, InterruptedException
-    {
-        for (INgApp<?> app : TypeScriptCompiler.getAllApps())
-        {
+    public void testAppSearch() throws IOException, InterruptedException {
+        for (INgApp<?> app : TypeScriptCompiler.getAllApps()) {
             TypeScriptCompiler compiler = new TypeScriptCompiler(app);
 
-            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " +
-                    "in folder " + IComponent.getClassDirectory(app.getClass()));
+            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " + "in folder "
+                    + IComponent.getClassDirectory(app.getClass()));
             System.out.println("================");
             //	compiler.renderAppTS(app);
             System.out.println("================");

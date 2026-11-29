@@ -29,117 +29,119 @@ import com.jwebmp.plugins.graphing.chartjs.options.ticks.Ticks;
  * of the edges.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class RadialLinearScale extends Scale<RadialLinearScale> {
 
-	private final String type = "radialLinear";
+    private final String type = "radialLinear";
 
-	/**
-	 * @see #setLineArc(Boolean)
-	 */
-	private Boolean lineArc;
+    /**
+     * @see #setLineArc(Boolean)
+     */
+    private Boolean lineArc;
 
-	/**
-	 * @see #setAngleLines(AngleLines)
-	 */
-	private AngleLines angleLines;
+    /**
+     * @see #setAngleLines(AngleLines)
+     */
+    private AngleLines angleLines;
 
-	/**
-	 * @see #setPointLabels(PointLabels)
-	 */
-	private PointLabels pointLabels;
+    /**
+     * @see #setPointLabels(PointLabels)
+     */
+    private PointLabels pointLabels;
 
-	/**
-	 * @see #setTicks(Ticks)
-	 */
-	private Ticks<RadialLinearTicks> ticks;
+    /**
+     * @see #setTicks(Ticks)
+     */
+    private Ticks<RadialLinearTicks> ticks;
 
-	public String getType() {
-		return type;
-	}
+    public String getType() {
+        return type;
+    }
 
-	/**
-	 * @see #setLineArc(Boolean)
-	 */
-	public Boolean getLineArc() {
-	    return this.lineArc;
-	}
+    /**
+     * @see #setLineArc(Boolean)
+     */
+    public Boolean getLineArc() {
+        return this.lineArc;
+    }
 
-	/**
-	 * <p>
-	 * If true, circular arcs are used else straight lines are used. The former is used by the polar area chart and the latter by the radar chart
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code false}
-	 * </p>
-	 */
-	public RadialLinearScale setLineArc(Boolean lineArc) {
-	    this.lineArc = lineArc;
-	    return this;
-	}
+    /**
+     * <p>
+     * If true, circular arcs are used else straight lines are used. The former is used by the polar area chart and the latter by the radar chart
+     * </p>
+     *
+     * <p>
+     * Default {@code false}
+     * </p>
+     */
+    public RadialLinearScale setLineArc(Boolean lineArc) {
+        this.lineArc = lineArc;
+        return this;
+    }
 
-	/**
-	 * @see #setAngleLines(AngleLines)
-	 */
-	public AngleLines getAngleLines() {
-	    return this.angleLines;
-	}
+    /**
+     * @see #setAngleLines(AngleLines)
+     */
+    public AngleLines getAngleLines() {
+        return this.angleLines;
+    }
 
-	/**
-	 * <p>
-	 * See the Angle Line Options section below for details.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code -}
-	 * </p>
-	 */
-	public RadialLinearScale setAngleLines(AngleLines angleLines) {
-	    this.angleLines = angleLines;
-	    return this;
-	}
+    /**
+     * <p>
+     * See the Angle Line Options section below for details.
+     * </p>
+     *
+     * <p>
+     * Default {@code -}
+     * </p>
+     */
+    public RadialLinearScale setAngleLines(AngleLines angleLines) {
+        this.angleLines = angleLines;
+        return this;
+    }
 
-	/**
-	 * @see #setPointLabels(PointLabels)
-	 */
-	public PointLabels getPointLabels() {
-	    return this.pointLabels;
-	}
+    /**
+     * @see #setPointLabels(PointLabels)
+     */
+    public PointLabels getPointLabels() {
+        return this.pointLabels;
+    }
 
-	/**
-	 * <p>
-	 * See the Point Label Options section below for details.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code -}
-	 * </p>
-	 */
-	public RadialLinearScale setPointLabels(PointLabels pointLabels) {
-	    this.pointLabels = pointLabels;
-	    return this;
-	}
+    /**
+     * <p>
+     * See the Point Label Options section below for details.
+     * </p>
+     *
+     * <p>
+     * Default {@code -}
+     * </p>
+     */
+    public RadialLinearScale setPointLabels(PointLabels pointLabels) {
+        this.pointLabels = pointLabels;
+        return this;
+    }
 
-	/**
-	 * @see #setTicks(Ticks)
-	 */
-	public Ticks<RadialLinearTicks> getTicks() {
-	    return this.ticks;
-	}
+    /**
+     * @see #setTicks(Ticks)
+     */
+    public Ticks<RadialLinearTicks> getTicks() {
+        return this.ticks;
+    }
 
-	/**
-	 * <p>
-	 * See the Ticks table below for options.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code -}
-	 * </p>
-	 */
-	public RadialLinearScale setTicks(Ticks<RadialLinearTicks> ticks) {
-	    this.ticks = ticks;
-	    return this;
-	}
-
+    /**
+     * <p>
+     * See the Ticks table below for options.
+     * </p>
+     *
+     * <p>
+     * Default {@code -}
+     * </p>
+     */
+    public RadialLinearScale setTicks(Ticks<RadialLinearTicks> ticks) {
+        this.ticks = ticks;
+        return this;
+    }
 }

@@ -23,209 +23,211 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class Time {
 
-	/**
-	 * Default {@code -}
-	 * 
-	 * @see #setDisplayFormats(DisplayFormats)
-	 */
-	private DisplayFormats displayFormats;
+    /**
+     * Default {@code -}
+     *
+     * @see #setDisplayFormats(DisplayFormats)
+     */
+    private DisplayFormats displayFormats;
 
-	/**
-	 * Default {@code false}
-	 * 
-	 * @see #setIsoWeekday(Boolean)
-	 */
-	private Boolean isoWeekday;
+    /**
+     * Default {@code false}
+     *
+     * @see #setIsoWeekday(Boolean)
+     */
+    private Boolean isoWeekday;
 
-	/**
-	 * Default {@code -}
-	 * 
-	 * @see #setMax(Time)
-	 */
-	private Time max;
+    /**
+     * Default {@code -}
+     *
+     * @see #setMax(Time)
+     */
+    private Time max;
 
-	/**
-	 * Default {@code -}
-	 * 
-	 * @see #setMin(Time)
-	 */
-	private Time min;
+    /**
+     * Default {@code -}
+     *
+     * @see #setMin(Time)
+     */
+    private Time min;
 
-	/**
-	 * Default {@code -}
-	 * 
-	 * @see #setParser(String)
-	 */
-	private String parser;
+    /**
+     * Default {@code -}
+     *
+     * @see #setParser(String)
+     */
+    private String parser;
 
-	/**
-	 * Default {@code -}
-	 * 
-	 * @see #setRound(String)
-	 */
-	private String round;
+    /**
+     * Default {@code -}
+     *
+     * @see #setRound(String)
+     */
+    private String round;
 
-	/**
-	 * Default {@code ''}
-	 * 
-	 * @see #setTooltipFormat(String)
-	 */
-	private String tooltipFormat;
+    /**
+     * Default {@code ''}
+     *
+     * @see #setTooltipFormat(String)
+     */
+    private String tooltipFormat;
 
-	/**
-	 * Default {@code -}
-	 * 
-	 * @see #setUnit(String)
-	 */
-	private String unit;
+    /**
+     * Default {@code -}
+     *
+     * @see #setUnit(String)
+     */
+    private String unit;
 
-	/**
-	 * Default {@code 1}
-	 * 
-	 * @see #setUnitStepSize(BigDecimal)
-	 */
-	private BigDecimal unitStepSize;
+    /**
+     * Default {@code 1}
+     *
+     * @see #setUnitStepSize(BigDecimal)
+     */
+    private BigDecimal unitStepSize;
 
-	/**
-	 * @see #setDisplayFormats(DisplayFormats)
-	 */
-	public DisplayFormats getDisplayFormats() {
-		return this.displayFormats;
-	}
+    /**
+     * @see #setDisplayFormats(DisplayFormats)
+     */
+    public DisplayFormats getDisplayFormats() {
+        return this.displayFormats;
+    }
 
-	/**
-	 * See Display Formats section below.
-	 */
-	public Time setDisplayFormats(DisplayFormats displayFormats) {
-		this.displayFormats = displayFormats;
-	    return this;
-	}
+    /**
+     * See Display Formats section below.
+     */
+    public Time setDisplayFormats(DisplayFormats displayFormats) {
+        this.displayFormats = displayFormats;
+        return this;
+    }
 
-	/**
-	 * @see #setIsoWeekday(Boolean)
-	 */
-	public Boolean getIsoWeekday() {
-		return this.isoWeekday;
-	}
+    /**
+     * @see #setIsoWeekday(Boolean)
+     */
+    public Boolean getIsoWeekday() {
+        return this.isoWeekday;
+    }
 
-	/**
-	 * If true and the unit is set to 'week', iso weekdays will be used.
-	 */
-	public Time setIsoWeekday(Boolean isoWeekday) {
-		this.isoWeekday = isoWeekday;
-	    return this;
-	}
+    /**
+     * If true and the unit is set to 'week', iso weekdays will be used.
+     */
+    public Time setIsoWeekday(Boolean isoWeekday) {
+        this.isoWeekday = isoWeekday;
+        return this;
+    }
 
-	/**
-	 * @see #setMax(Time)
-	 */
-	public Time getMax() {
-		return this.max;
-	}
+    /**
+     * @see #setMax(Time)
+     */
+    public Time getMax() {
+        return this.max;
+    }
 
-	/**
-	 * If defined, this will override the data maximum
-	 */
-	public Time setMax(Time max) {
-		this.max = max;
-	    return this;
-	}
+    /**
+     * If defined, this will override the data maximum
+     */
+    public Time setMax(Time max) {
+        this.max = max;
+        return this;
+    }
 
-	/**
-	 * @see #setMin(Time)
-	 */
-	public Time getMin() {
-		return this.min;
-	}
+    /**
+     * @see #setMin(Time)
+     */
+    public Time getMin() {
+        return this.min;
+    }
 
-	/**
-	 * If defined, this will override the data minimum
-	 */
-	public Time setMin(Time min) {
-		this.min = min;
-	    return this;
-	}
+    /**
+     * If defined, this will override the data minimum
+     */
+    public Time setMin(Time min) {
+        this.min = min;
+        return this;
+    }
 
-	/**
-	 * @see #setParser(String)
-	 */
-	public String getParser() {
-		return this.parser;
-	}
+    /**
+     * @see #setParser(String)
+     */
+    public String getParser() {
+        return this.parser;
+    }
 
-	/**
-	 * If defined as a string, it is interpreted as a custom format to be used
-	 * by moment to parse the date. If this is a function, it must return a
-	 * moment.js object given the appropriate data value.
-	 */
-	public Time setParser(String parser) {
-		this.parser = parser;
-	    return this;
-	}
+    /**
+     * If defined as a string, it is interpreted as a custom format to be used
+     * by moment to parse the date. If this is a function, it must return a
+     * moment.js object given the appropriate data value.
+     */
+    public Time setParser(String parser) {
+        this.parser = parser;
+        return this;
+    }
 
-	/**
-	 * @see #setRound(String)
-	 */
-	public String getRound() {
-		return this.round;
-	}
+    /**
+     * @see #setRound(String)
+     */
+    public String getRound() {
+        return this.round;
+    }
 
-	/**
-	 * If defined, dates will be rounded to the start of this unit. See Time
-	 * Units below for the allowed units.
-	 */
-	public Time setRound(String round) {
-		this.round = round;
-	    return this;
-	}
+    /**
+     * If defined, dates will be rounded to the start of this unit. See Time
+     * Units below for the allowed units.
+     */
+    public Time setRound(String round) {
+        this.round = round;
+        return this;
+    }
 
-	/**
-	 * @see #setTooltipFormat(String)
-	 */
-	public String getTooltipFormat() {
-		return this.tooltipFormat;
-	}
+    /**
+     * @see #setTooltipFormat(String)
+     */
+    public String getTooltipFormat() {
+        return this.tooltipFormat;
+    }
 
-	/**
-	 * The moment js format string to use for the tooltip.
-	 */
-	public Time setTooltipFormat(String tooltipFormat) {
-		this.tooltipFormat = tooltipFormat;
-	    return this;
-	}
+    /**
+     * The moment js format string to use for the tooltip.
+     */
+    public Time setTooltipFormat(String tooltipFormat) {
+        this.tooltipFormat = tooltipFormat;
+        return this;
+    }
 
-	/**
-	 * @see #setUnit(String)
-	 */
-	public String getUnit() {
-		return this.unit;
-	}
+    /**
+     * @see #setUnit(String)
+     */
+    public String getUnit() {
+        return this.unit;
+    }
 
-	/**
-	 * If defined, will force the unit to be a certain type. See Time Units
-	 * section below for details.
-	 */
-	public Time setUnit(String unit) {
-		this.unit = unit;
-	    return this;
-	}
+    /**
+     * If defined, will force the unit to be a certain type. See Time Units
+     * section below for details.
+     */
+    public Time setUnit(String unit) {
+        this.unit = unit;
+        return this;
+    }
 
-	/**
-	 * @see #setUnitStepSize(BigDecimal)
-	 */
-	public BigDecimal getUnitStepSize() {
-		return this.unitStepSize;
-	}
+    /**
+     * @see #setUnitStepSize(BigDecimal)
+     */
+    public BigDecimal getUnitStepSize() {
+        return this.unitStepSize;
+    }
 
-	/**
-	 * The number of units between grid lines.
-	 */
-	public Time setUnitStepSize(BigDecimal unitStepSize) {
-		this.unitStepSize = unitStepSize;
-	    return this;
-	}
-
+    /**
+     * The number of units between grid lines.
+     */
+    public Time setUnitStepSize(BigDecimal unitStepSize) {
+        this.unitStepSize = unitStepSize;
+        return this;
+    }
 }

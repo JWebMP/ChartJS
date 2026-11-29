@@ -25,88 +25,90 @@ import com.jwebmp.plugins.graphing.chartjs.options.scales.BarScale;
 import com.jwebmp.plugins.graphing.chartjs.options.scales.Scale;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class BarOptions extends Options<BarOptions> {
 
-	/**
-	 * Static factory, constructs a {@link Scale} implementation appropriate for
-	 * a {@link BarOptions} instance.
-	 * 
-	 * @return a new {@link BarScale} instance
-	 */
-	public static BarScale scales() {
-		return new BarScale();
-	}
+    /**
+     * Static factory, constructs a {@link Scale} implementation appropriate for
+     * a {@link BarOptions} instance.
+     *
+     * @return a new {@link BarScale} instance
+     */
+    public static BarScale scales() {
+        return new BarScale();
+    }
 
-	private Hover hover;
-	private BarScale scales;
-	private RectangleElements elements;
-	
-	/**
-	 * @return {@link Hover} instance or {@code null}
-	 * @see #setHover(Hover)
-	 */
-	@Override
-	public Hover getHover() {
-		return hover;
-	}
+    private Hover hover;
+    private BarScale scales;
+    private RectangleElements elements;
 
-	/**
-	 * <p>
-	 * Label's hover mode. "label" is used since the x axis displays data by the
-	 * index in the dataset.
-	 * </p>
-	 * <p>
-	 * Default {@code "label"}
-	 * </p>
-	 * 
-	 * @param hover
-	 *            {@link Hover} instance or {@code null}
-	 * @return this {@link BarOptions} instance for method chaining
-	 */
-	@Override
-	public BarOptions setHover(Hover hover) {
-		this.hover = hover;
-		return this;
-	}
+    /**
+     * @return {@link Hover} instance or {@code null}
+     * @see #setHover(Hover)
+     */
+    @Override
+    public Hover getHover() {
+        return hover;
+    }
 
-	/**
-	 * @return {@link BarScale} instance or {@code null}
-	 * @see #setScales(BarScale)
-	 */
-	public BarScale getScales() {
-		return scales;
-	}
+    /**
+     * <p>
+     * Label's hover mode. "label" is used since the x axis displays data by the
+     * index in the dataset.
+     * </p>
+     * <p>
+     * Default {@code "label"}
+     * </p>
+     *
+     * @param hover
+     *            {@link Hover} instance or {@code null}
+     * @return this {@link BarOptions} instance for method chaining
+     */
+    @Override
+    public BarOptions setHover(Hover hover) {
+        this.hover = hover;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Default {@code -}
-	 * </p>
-	 * 
-	 * @param scales
-	 *            {@link BarScale} instance or {@code null}
-	 * @return this {@link BarOptions} instance for method chaining
-	 */
-	public BarOptions setScales(BarScale scales) {
-		this.scales = scales;
-		return this;
-	}
+    /**
+     * @return {@link BarScale} instance or {@code null}
+     * @see #setScales(BarScale)
+     */
+    public BarScale getScales() {
+        return scales;
+    }
 
-	/**
-	 * @return {@link RectangleElements} instance, or {@code null} if not set
-	 */
-	public RectangleElements getElements() {
-		return elements;
-	}
+    /**
+     * <p>
+     * Default {@code -}
+     * </p>
+     *
+     * @param scales
+     *            {@link BarScale} instance or {@code null}
+     * @return this {@link BarOptions} instance for method chaining
+     */
+    public BarOptions setScales(BarScale scales) {
+        this.scales = scales;
+        return this;
+    }
 
-	/**
-	 * @param elements
-	 *            an {@link RectangleElements} instance, or {@code null}
-	 * @return this instance for method chaining
-	 */
-	public BarOptions setElements(RectangleElements elements) {
-		this.elements = elements;
-		return this;
-	}
+    /**
+     * @return {@link RectangleElements} instance, or {@code null} if not set
+     */
+    public RectangleElements getElements() {
+        return elements;
+    }
 
+    /**
+     * @param elements
+     *            an {@link RectangleElements} instance, or {@code null}
+     * @return this instance for method chaining
+     */
+    public BarOptions setElements(RectangleElements elements) {
+        this.elements = elements;
+        return this;
+    }
 }

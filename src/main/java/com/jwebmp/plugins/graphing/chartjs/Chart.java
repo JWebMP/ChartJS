@@ -18,39 +18,37 @@ package com.jwebmp.plugins.graphing.chartjs;
 import com.jwebmp.core.htmlbuilder.javascript.*;
 import com.jwebmp.plugins.graphing.chartjs.data.*;
 
-public abstract class Chart<D, J extends Chart<D, J>> extends JavaScriptPart<J>
-{
-	/**
-	 * @return type of this {@link Chart} implementation for proper drawing in
-	 * JavaScript.
-	 */
-	public abstract String getType();
-	
-	public abstract D getData();
-	
-	/**
-	 * <p>
-	 * Convert {@code this} instance to Json for use with Chart.js library.
-	 * </p>
-	 *
-	 * @return json representation of {@code this} {@link Chart}
-	 */
-	public abstract String toJson();
-	
-	/**
-	 * <p>
-	 * Optional check to determine whether the current state of this
-	 * {@link Chart} implementation instance will generate a drawable JSON
-	 * string.
-	 * </p>
-	 * <p>
-	 * Implementations provide a best-effort evaluation, and can not guarantee
-	 * that the serialized chart will be rendered correctly.
-	 * </p>
-	 *
-	 * @return true if {@code this} {@link Chart} is drawable in its current
-	 * state
-	 */
-	public abstract boolean isDrawable();
-	
+public abstract class Chart<D, J extends Chart<D, J>> extends JavaScriptPart<J> {
+    /**
+     * @return type of this {@link Chart} implementation for proper drawing in
+     * JavaScript.
+     */
+    public abstract String getType();
+
+    public abstract D getData();
+
+    /**
+     * <p>
+     * Convert {@code this} instance to Json for use with Chart.js library.
+     * </p>
+     *
+     * @return json representation of {@code this} {@link Chart}
+     */
+    public abstract String toJson();
+
+    /**
+     * <p>
+     * Optional check to determine whether the current state of this
+     * {@link Chart} implementation instance will generate a drawable JSON
+     * string.
+     * </p>
+     * <p>
+     * Implementations provide a best-effort evaluation, and can not guarantee
+     * that the serialized chart will be rendered correctly.
+     * </p>
+     *
+     * @return true if {@code this} {@link Chart} is drawable in its current
+     * state
+     */
+    public abstract boolean isDrawable();
 }

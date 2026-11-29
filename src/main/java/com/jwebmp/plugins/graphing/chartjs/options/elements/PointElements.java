@@ -25,37 +25,39 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
  * chart.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class PointElements {
 
-	private Point point;
+    private Point point;
 
-	/**
-	 * Constructor
-	 * 
-	 * @param point
-	 *            {@link Point} instance or {@code null}
-	 */
-	public PointElements(Point point) {
-		this.point = point;
-	}
+    /**
+     * Constructor
+     *
+     * @param point
+     *            {@link Point} instance or {@code null}
+     */
+    public PointElements(Point point) {
+        this.point = point;
+    }
 
-	/**
-	 * @return {@link Point} instance or {@code null} if not set
-	 * @see #setPoint(Point)
-	 */
-	public Point getPoint() {
-		return point;
-	}
+    /**
+     * @return {@link Point} instance or {@code null} if not set
+     * @see #setPoint(Point)
+     */
+    public Point getPoint() {
+        return point;
+    }
 
-	/**
-	 * @param point
-	 *            {@link Point} instance or {@code null}
-	 * @return this {@link PointElements} instance for chaining
-	 */
-	public PointElements setPoint(Point point) {
-		this.point = point;
-		return this;
-	}
-
+    /**
+     * @param point
+     *            {@link Point} instance or {@code null}
+     * @return this {@link PointElements} instance for chaining
+     */
+    public PointElements setPoint(Point point) {
+        this.point = point;
+        return this;
+    }
 }

@@ -20,20 +20,18 @@ import java.util.Locale;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum TitlePosition {
+    TOP,
+    BOTTOM;
 
-	TOP,
-	BOTTOM;
-	
-	private final String serialized;
+    private final String serialized;
 
-	private TitlePosition() {
-		this.serialized = name().toLowerCase(Locale.ENGLISH);
-	}
+    private TitlePosition() {
+        this.serialized = name().toLowerCase(Locale.ENGLISH);
+    }
 
-	@Override
-	@JsonValue
-	public String toString() {
-		return this.serialized;
-	}
-	
+    @Override
+    @JsonValue
+    public String toString() {
+        return this.serialized;
+    }
 }

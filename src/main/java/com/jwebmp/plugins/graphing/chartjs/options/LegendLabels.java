@@ -25,215 +25,217 @@ import com.jwebmp.plugins.graphing.chartjs.enums.FontStyle;
 import com.jwebmp.plugins.graphing.chartjs.javascript.JavaScriptFunction;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class LegendLabels {
-	
-	/**
-	 * @see #setBoxWidth(Integer)
-	 */
-	private Integer boxWidth;
 
-	/**
-	 * @see #setFontSize(Integer)
-	 */
-	private Integer fontSize;
+    /**
+     * @see #setBoxWidth(Integer)
+     */
+    private Integer boxWidth;
 
-	/**
-	 * @see #setFontStyle(FontStyle)
-	 */
-	private FontStyle fontStyle;
+    /**
+     * @see #setFontSize(Integer)
+     */
+    private Integer fontSize;
 
-	/**
-	 * @see #setFontColor(Color)
-	 */
-	private Color fontColor;
+    /**
+     * @see #setFontStyle(FontStyle)
+     */
+    private FontStyle fontStyle;
 
-	/**
-	 * @see #setFontFamily(String)
-	 */
-	private String fontFamily;
+    /**
+     * @see #setFontColor(Color)
+     */
+    private Color fontColor;
 
-	/**
-	 * @see #setPadding(Integer)
-	 */
-	private Integer padding;
+    /**
+     * @see #setFontFamily(String)
+     */
+    private String fontFamily;
 
-	/**
-	 * @see #setGenerateLabels(JavaScriptFunction)
-	 */
-	private JavaScriptFunction generateLabels;
+    /**
+     * @see #setPadding(Integer)
+     */
+    private Integer padding;
 
-	/**
-	 * @see #setUsePointStyle(Boolean)
-	 */
-	private Boolean usePointStyle;
+    /**
+     * @see #setGenerateLabels(JavaScriptFunction)
+     */
+    private JavaScriptFunction generateLabels;
 
-	/**
-	 * @see #setBoxWidth(Integer)
-	 */
-	public Integer getBoxWidth() {
-	    return this.boxWidth;
-	}
+    /**
+     * @see #setUsePointStyle(Boolean)
+     */
+    private Boolean usePointStyle;
 
-	/**
-	 * <p>
-	 * Width of coloured box
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 40}
-	 * </p>
-	 */
-	public LegendLabels setBoxWidth(Integer boxWidth) {
-	    this.boxWidth = boxWidth;
-	    return this;
-	}
+    /**
+     * @see #setBoxWidth(Integer)
+     */
+    public Integer getBoxWidth() {
+        return this.boxWidth;
+    }
 
-	/**
-	 * @see #setFontSize(Integer)
-	 */
-	public Integer getFontSize() {
-	    return this.fontSize;
-	}
+    /**
+     * <p>
+     * Width of coloured box
+     * </p>
+     *
+     * <p>
+     * Default {@code 40}
+     * </p>
+     */
+    public LegendLabels setBoxWidth(Integer boxWidth) {
+        this.boxWidth = boxWidth;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Font size inherited from global configuration
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 12}
-	 * </p>
-	 */
-	public LegendLabels setFontSize(Integer fontSize) {
-	    this.fontSize = fontSize;
-	    return this;
-	}
+    /**
+     * @see #setFontSize(Integer)
+     */
+    public Integer getFontSize() {
+        return this.fontSize;
+    }
 
-	/**
-	 * @see #setFontStyle(FontStyle)
-	 */
-	public FontStyle getFontStyle() {
-	    return this.fontStyle;
-	}
+    /**
+     * <p>
+     * Font size inherited from global configuration
+     * </p>
+     *
+     * <p>
+     * Default {@code 12}
+     * </p>
+     */
+    public LegendLabels setFontSize(Integer fontSize) {
+        this.fontSize = fontSize;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Font style inherited from global configuration
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code "normal"}
-	 * </p>
-	 */
-	public LegendLabels setFontStyle(FontStyle fontStyle) {
-	    this.fontStyle = fontStyle;
-	    return this;
-	}
+    /**
+     * @see #setFontStyle(FontStyle)
+     */
+    public FontStyle getFontStyle() {
+        return this.fontStyle;
+    }
 
-	/**
-	 * @see #setFontColor(Color)
-	 */
-	public Color getFontColor() {
-	    return this.fontColor;
-	}
+    /**
+     * <p>
+     * Font style inherited from global configuration
+     * </p>
+     *
+     * <p>
+     * Default {@code "normal"}
+     * </p>
+     */
+    public LegendLabels setFontStyle(FontStyle fontStyle) {
+        this.fontStyle = fontStyle;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Font color inherited from global configuration
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code "#666"}
-	 * </p>
-	 */
-	public LegendLabels setFontColor(Color fontColor) {
-	    this.fontColor = fontColor;
-	    return this;
-	}
+    /**
+     * @see #setFontColor(Color)
+     */
+    public Color getFontColor() {
+        return this.fontColor;
+    }
 
-	/**
-	 * @see #setFontFamily(String)
-	 */
-	public String getFontFamily() {
-	    return this.fontFamily;
-	}
+    /**
+     * <p>
+     * Font color inherited from global configuration
+     * </p>
+     *
+     * <p>
+     * Default {@code "#666"}
+     * </p>
+     */
+    public LegendLabels setFontColor(Color fontColor) {
+        this.fontColor = fontColor;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Font family inherited from global configuration
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"}
-	 * </p>
-	 */
-	public LegendLabels setFontFamily(String fontFamily) {
-	    this.fontFamily = fontFamily;
-	    return this;
-	}
+    /**
+     * @see #setFontFamily(String)
+     */
+    public String getFontFamily() {
+        return this.fontFamily;
+    }
 
-	/**
-	 * @see #setPadding(Integer)
-	 */
-	public Integer getPadding() {
-	    return this.padding;
-	}
+    /**
+     * <p>
+     * Font family inherited from global configuration
+     * </p>
+     *
+     * <p>
+     * Default {@code "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"}
+     * </p>
+     */
+    public LegendLabels setFontFamily(String fontFamily) {
+        this.fontFamily = fontFamily;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Padding between rows of colored boxes
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 10}
-	 * </p>
-	 */
-	public LegendLabels setPadding(Integer padding) {
-	    this.padding = padding;
-	    return this;
-	}
+    /**
+     * @see #setPadding(Integer)
+     */
+    public Integer getPadding() {
+        return this.padding;
+    }
 
-	/**
-	 * @see #setGenerateLabels(JavaScriptFunction)
-	 */
-	public JavaScriptFunction getGenerateLabels() {
-	    return this.generateLabels;
-	}
+    /**
+     * <p>
+     * Padding between rows of colored boxes
+     * </p>
+     *
+     * <p>
+     * Default {@code 10}
+     * </p>
+     */
+    public LegendLabels setPadding(Integer padding) {
+        this.padding = padding;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Generates legend items for each thing in the legend. Default implementation returns the text + styling for the color box. See Legend Item for details.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code function(chart) {  }}
-	 * </p>
-	 */
-	public LegendLabels setGenerateLabels(JavaScriptFunction generateLabels) {
-	    this.generateLabels = generateLabels;
-	    return this;
-	}
+    /**
+     * @see #setGenerateLabels(JavaScriptFunction)
+     */
+    public JavaScriptFunction getGenerateLabels() {
+        return this.generateLabels;
+    }
 
-	/**
-	 * @see #setUsePointStyle(Boolean)
-	 */
-	public Boolean getUsePointStyle() {
-	    return this.usePointStyle;
-	}
+    /**
+     * <p>
+     * Generates legend items for each thing in the legend. Default implementation returns the text + styling for the color box. See Legend Item for details.
+     * </p>
+     *
+     * <p>
+     * Default {@code function(chart) {  }}
+     * </p>
+     */
+    public LegendLabels setGenerateLabels(JavaScriptFunction generateLabels) {
+        this.generateLabels = generateLabels;
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case).
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code false}
-	 * </p>
-	 */
-	public LegendLabels setUsePointStyle(Boolean usePointStyle) {
-	    this.usePointStyle = usePointStyle;
-	    return this;
-	}
+    /**
+     * @see #setUsePointStyle(Boolean)
+     */
+    public Boolean getUsePointStyle() {
+        return this.usePointStyle;
+    }
 
+    /**
+     * <p>
+     * Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case).
+     * </p>
+     *
+     * <p>
+     * Default {@code false}
+     * </p>
+     */
+    public LegendLabels setUsePointStyle(Boolean usePointStyle) {
+        this.usePointStyle = usePointStyle;
+        return this;
+    }
 }

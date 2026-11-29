@@ -25,59 +25,61 @@ import com.jwebmp.plugins.graphing.chartjs.options.scales.RadialLinearScale;
 import com.jwebmp.plugins.graphing.chartjs.options.scales.Scale;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class RadarOptions extends Options<RadarOptions> {
 
-	/**
-	 * Static factory, constructs a {@link Scale} implementation appropriate
-	 * for a {@link RadarOptions} instance.
-	 * 
-	 * @return a new {@link RadialLinearScale} instance
-	 */
-	public static RadialLinearScale scales() {
-		return new RadialLinearScale();
-	}
+    /**
+     * Static factory, constructs a {@link Scale} implementation appropriate
+     * for a {@link RadarOptions} instance.
+     *
+     * @return a new {@link RadialLinearScale} instance
+     */
+    public static RadialLinearScale scales() {
+        return new RadialLinearScale();
+    }
 
-	/**
-	 * @see #setScale(RadialLinearScale)
-	 */
-	private RadialLinearScale scale;
+    /**
+     * @see #setScale(RadialLinearScale)
+     */
+    private RadialLinearScale scale;
 
-	/**
-	 * @see #setRadarElements(RadarElements)
-	 */
-	private RadarElements elements;
+    /**
+     * @see #setRadarElements(RadarElements)
+     */
+    private RadarElements elements;
 
-	/**
-	 * @see #setScale(RadialLinearScale)
-	 */
-	public RadialLinearScale getScale() {
-		return this.scale;
-	}
+    /**
+     * @see #setScale(RadialLinearScale)
+     */
+    public RadialLinearScale getScale() {
+        return this.scale;
+    }
 
-	/**
-	 * Options for the one scale used on the chart. Use this to style the ticks,
-	 * labels, and grid lines.
-	 */
-	public RadarOptions setScale(RadialLinearScale scale) {
-		this.scale = scale;
-		return this;
-	}
+    /**
+     * Options for the one scale used on the chart. Use this to style the ticks,
+     * labels, and grid lines.
+     */
+    public RadarOptions setScale(RadialLinearScale scale) {
+        this.scale = scale;
+        return this;
+    }
 
-	/**
-	 * @see #setElements(RadarElements)
-	 */
-	public RadarElements getElements() {
-		return this.elements;
-	}
+    /**
+     * @see #setElements(RadarElements)
+     */
+    public RadarElements getElements() {
+        return this.elements;
+    }
 
-	/**
-	 * Options for all line elements used on the chart, as defined in the global
-	 * elements, duplicated here to show Radar chart specific defaults.
-	 */
-	public RadarOptions setElements(RadarElements elements) {
-		this.elements = elements;
-		return this;
-	}
-
+    /**
+     * Options for all line elements used on the chart, as defined in the global
+     * elements, duplicated here to show Radar chart specific defaults.
+     */
+    public RadarOptions setElements(RadarElements elements) {
+        this.elements = elements;
+        return this;
+    }
 }

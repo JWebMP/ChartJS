@@ -17,45 +17,44 @@ package com.jwebmp.plugins.graphing.chartjs.options.layout;
 
 public class Padding {
 
-	private int left;
-	private int right;
-	private int top;
-	private int bottom;
+    private int left;
+    private int right;
+    private int top;
+    private int bottom;
 
-	public int getLeft() {
-		return left;
-	}
+    public int getLeft() {
+        return left;
+    }
 
-	public Padding setLeft(int left) {
-		this.left = left;
-		return this;
-	}
+    public Padding setLeft(int left) {
+        this.left = left;
+        return this;
+    }
 
-	public int getRight() {
-		return right;
-	}
+    public int getRight() {
+        return right;
+    }
 
-	public Padding setRight(int right) {
-		this.right = right;
-		return this;
-	}
+    public Padding setRight(int right) {
+        this.right = right;
+        return this;
+    }
 
-	public int getTop() {
-		return top;
-	}
+    public int getTop() {
+        return top;
+    }
 
-	public Padding setTop(int top) {
-		this.top = top;
-		return this;
-	}
+    public Padding setTop(int top) {
+        this.top = top;
+        return this;
+    }
 
-	public int getBottom() {
-		return bottom;
-	}
+    public int getBottom() {
+        return bottom;
+    }
 
-	public Padding setBottom(int bottom) {
-		this.bottom = bottom;
-		return this;
-	}
-
+    public Padding setBottom(int bottom) {
+        this.bottom = bottom;
+        return this;
+    }
 }

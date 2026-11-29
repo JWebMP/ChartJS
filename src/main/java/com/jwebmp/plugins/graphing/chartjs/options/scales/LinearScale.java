@@ -29,36 +29,38 @@ import com.jwebmp.plugins.graphing.chartjs.options.ticks.LinearTicks;
  * interpolation is used to determine where a value lies on the axis.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class LinearScale extends Scale<LinearScale> {
 
-	private final String type = "linear";
-	
-	private LinearTicks ticks;
-	
-	private Boolean stacked;
-	
-	public String getType() {
-		return this.type;
-	}
-	
-	public Boolean getStacked() {
-		return stacked;
-	}
-	
-	public LinearScale setStacked(Boolean stacked) {
-		this.stacked = stacked;
-		return this;
-	}
+    private final String type = "linear";
 
-	@Override
-	public LinearTicks getTicks() {
-		return ticks;
-	}
+    private LinearTicks ticks;
 
-	public LinearScale setTicks(LinearTicks ticks) {
-		this.ticks = ticks;
-		return this;
-	}
+    private Boolean stacked;
 
+    public String getType() {
+        return this.type;
+    }
+
+    public Boolean getStacked() {
+        return stacked;
+    }
+
+    public LinearScale setStacked(Boolean stacked) {
+        this.stacked = stacked;
+        return this;
+    }
+
+    @Override
+    public LinearTicks getTicks() {
+        return ticks;
+    }
+
+    public LinearScale setTicks(LinearTicks ticks) {
+        this.ticks = ticks;
+        return this;
+    }
 }

@@ -4,12 +4,8 @@ import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ChartJSTest
-{
+public class ChartJSTest {
 
     @Test
-    protected void init()
-    {
-
-    }
+    protected void init() {}
 }

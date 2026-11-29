@@ -30,9 +30,11 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.jwebmp.plugins.graphing.chartjs.dataset.Dataset;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implements Serializable
-{
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -42,8 +44,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
     /**
      * @return unmodifiable list of all labels, never {@code null}
      */
-    public List<String> getLabels()
-    {
+    public List<String> getLabels() {
         return Collections.unmodifiableList(labels);
     }
 
@@ -54,11 +55,9 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return this object to allow method chaining
      */
     @SuppressWarnings("unchecked")
-    public D setLabels(Collection<String> labels)
-    {
+    public D setLabels(Collection<String> labels) {
         this.labels.clear();
-        if (labels != null)
-        {
+        if (labels != null) {
             this.labels.addAll(labels);
         }
         return (D) this;
@@ -71,11 +70,9 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return this object to allow method chaining
      */
     @SuppressWarnings("unchecked")
-    public D setLabels(String... labels)
-    {
+    public D setLabels(String... labels) {
         this.labels.clear();
-        if (labels != null)
-        {
+        if (labels != null) {
             this.labels.addAll(Arrays.asList(labels));
         }
         return (D) this;
@@ -87,8 +84,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return this object to allow method chaining
      */
     @SuppressWarnings("unchecked")
-    public D clearLabels()
-    {
+    public D clearLabels() {
         this.labels.clear();
         return (D) this;
     }
@@ -99,8 +95,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return this object to allow method chaining
      */
     @SuppressWarnings("unchecked")
-    public D addLabel(String label)
-    {
+    public D addLabel(String label) {
         this.labels.add(label);
         return (D) this;
     }
@@ -111,8 +106,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return this object to allow method chaining
      */
     @SuppressWarnings("unchecked")
-    public D addLabels(String... label)
-    {
+    public D addLabels(String... label) {
         this.labels.addAll(Arrays.asList(label));
         return (D) this;
     }
@@ -121,8 +115,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return unmodifiable list of all datasets, never
      * {@code null}
      */
-    public List<T> getDatasets()
-    {
+    public List<T> getDatasets() {
         return Collections.unmodifiableList(datasets);
     }
 
@@ -130,11 +123,9 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return this object to allow method chaining
      */
     @SuppressWarnings("unchecked")
-    public D setDatasets(Collection<T> datasets)
-    {
+    public D setDatasets(Collection<T> datasets) {
         this.datasets.clear();
-        if (datasets != null)
-        {
+        if (datasets != null) {
             this.datasets.addAll(datasets);
         }
         return (D) this;
@@ -144,8 +135,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @return this object to allow method chaining
      */
     @SuppressWarnings("unchecked")
-    public D addDataset(T dataset)
-    {
+    public D addDataset(T dataset) {
         this.datasets.add(dataset);
         return (D) this;
     }
@@ -160,8 +150,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      *
      * @return
      */
-    public Character getIndexAxis()
-    {
+    public Character getIndexAxis() {
         return indexAxis;
     }
 
@@ -171,8 +160,7 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @param indexAxis
      * @return
      */
-    public Data<D, T, O> setIndexAxis(char indexAxis)
-    {
+    public Data<D, T, O> setIndexAxis(char indexAxis) {
         this.indexAxis = indexAxis;
         return this;
     }

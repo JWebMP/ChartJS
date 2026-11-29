@@ -25,148 +25,150 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.jwebmp.plugins.graphing.chartjs.objects.OptionalArray;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public abstract class BaseLineDataset<T extends PointDataset<T, O>, O> extends PointDataset<T, O> {
 
-	/**
-	 * @see #setXAxisID(String)
-	 */
-	private String xAxisID;
+    /**
+     * @see #setXAxisID(String)
+     */
+    private String xAxisID;
 
-	/**
-	 * @see #setYAxisID(String)
-	 */
-	private String yAxisID;
+    /**
+     * @see #setYAxisID(String)
+     */
+    private String yAxisID;
 
-	/**
-	 * @see #setPointHitRadius(List)
-	 */
-	private final List<Integer> pointHitRadius = new OptionalArray<>();
+    /**
+     * @see #setPointHitRadius(List)
+     */
+    private final List<Integer> pointHitRadius = new OptionalArray<>();
 
-	/**
-	 * @see #setShowLine(Boolean)
-	 */
-	private Boolean showLine;
+    /**
+     * @see #setShowLine(Boolean)
+     */
+    private Boolean showLine;
 
-	/**
-	 * @see #setSpanGaps(Boolean)
-	 */
-	private Boolean spanGaps;
+    /**
+     * @see #setSpanGaps(Boolean)
+     */
+    private Boolean spanGaps;
 
-	/**
-	 * @see #setSteppedLine(Boolean)
-	 */
-	private Boolean steppedLine;
+    /**
+     * @see #setSteppedLine(Boolean)
+     */
+    private Boolean steppedLine;
 
-	/**
-	 * @see #setXAxisID(String)
-	 */
-	public String getXAxisID() {
-		return this.xAxisID;
-	}
+    /**
+     * @see #setXAxisID(String)
+     */
+    public String getXAxisID() {
+        return this.xAxisID;
+    }
 
-	/**
-	 * The ID of the x axis to plot this dataset on. The value for this property
-	 * should equal the ID set at {@code chart.options.scales.xAxes.id}
-	 */
-	@SuppressWarnings("unchecked")
-	public T setXAxisID(String xAxisID) {
-		this.xAxisID = xAxisID;
-		return (T) this;
-	}
+    /**
+     * The ID of the x axis to plot this dataset on. The value for this property
+     * should equal the ID set at {@code chart.options.scales.xAxes.id}
+     */
+    @SuppressWarnings("unchecked")
+    public T setXAxisID(String xAxisID) {
+        this.xAxisID = xAxisID;
+        return (T) this;
+    }
 
-	/**
-	 * @see #setYAxisID(String)
-	 */
-	public String getYAxisID() {
-		return this.yAxisID;
-	}
+    /**
+     * @see #setYAxisID(String)
+     */
+    public String getYAxisID() {
+        return this.yAxisID;
+    }
 
-	/**
-	 * The ID of the y axis to plot this dataset on. The value for this property
-	 * should equal the ID set at {@code chart.options.scales.yAxes.id}
-	 */
-	@SuppressWarnings("unchecked")
-	public T setYAxisID(String yAxisID) {
-		this.yAxisID = yAxisID;
-		return (T) this;
-	}
+    /**
+     * The ID of the y axis to plot this dataset on. The value for this property
+     * should equal the ID set at {@code chart.options.scales.yAxes.id}
+     */
+    @SuppressWarnings("unchecked")
+    public T setYAxisID(String yAxisID) {
+        this.yAxisID = yAxisID;
+        return (T) this;
+    }
 
-	/**
-	 * @see #setPointHitRadius(List)
-	 */
-	public List<Integer> getPointHitRadius() {
-		return this.pointHitRadius;
-	}
+    /**
+     * @see #setPointHitRadius(List)
+     */
+    public List<Integer> getPointHitRadius() {
+        return this.pointHitRadius;
+    }
 
-	/**
-	 * @see #setPointHitRadius(List)
-	 */
-	@SuppressWarnings("unchecked")
-	public T addPointHitRadius(Integer pointHitRadius) {
-		this.pointHitRadius.add(pointHitRadius);
-		return (T) this;
-	}
+    /**
+     * @see #setPointHitRadius(List)
+     */
+    @SuppressWarnings("unchecked")
+    public T addPointHitRadius(Integer pointHitRadius) {
+        this.pointHitRadius.add(pointHitRadius);
+        return (T) this;
+    }
 
-	/**
-	 * The pixel size of the non-displayed point that reacts to mouse events
-	 */
-	@SuppressWarnings("unchecked")
-	public T setPointHitRadius(List<Integer> pointHitRadius) {
-		this.pointHitRadius.clear();
-		if (pointHitRadius != null) {
-			this.pointHitRadius.addAll(pointHitRadius);
-		}
-		return (T) this;
-	}
+    /**
+     * The pixel size of the non-displayed point that reacts to mouse events
+     */
+    @SuppressWarnings("unchecked")
+    public T setPointHitRadius(List<Integer> pointHitRadius) {
+        this.pointHitRadius.clear();
+        if (pointHitRadius != null) {
+            this.pointHitRadius.addAll(pointHitRadius);
+        }
+        return (T) this;
+    }
 
-	/**
-	 * @see #setShowLine(Boolean)
-	 */
-	public Boolean getShowLine() {
-		return this.showLine;
-	}
+    /**
+     * @see #setShowLine(Boolean)
+     */
+    public Boolean getShowLine() {
+        return this.showLine;
+    }
 
-	/**
-	 * If false, the line is not drawn for this dataset
-	 */
-	@SuppressWarnings("unchecked")
-	public T setShowLine(Boolean showLine) {
-		this.showLine = showLine;
-		return (T) this;
-	}
+    /**
+     * If false, the line is not drawn for this dataset
+     */
+    @SuppressWarnings("unchecked")
+    public T setShowLine(Boolean showLine) {
+        this.showLine = showLine;
+        return (T) this;
+    }
 
-	/**
-	 * @see #setSpanGaps(Boolean)
-	 */
-	public Boolean getSpanGaps() {
-		return this.spanGaps;
-	}
+    /**
+     * @see #setSpanGaps(Boolean)
+     */
+    public Boolean getSpanGaps() {
+        return this.spanGaps;
+    }
 
-	/**
-	 * If true, lines will be drawn between points with no or null data
-	 */
-	@SuppressWarnings("unchecked")
-	public T setSpanGaps(Boolean spanGaps) {
-		this.spanGaps = spanGaps;
-		return (T) this;
-	}
+    /**
+     * If true, lines will be drawn between points with no or null data
+     */
+    @SuppressWarnings("unchecked")
+    public T setSpanGaps(Boolean spanGaps) {
+        this.spanGaps = spanGaps;
+        return (T) this;
+    }
 
-	/**
-	 * @see #setSteppedLine(Boolean)
-	 */
-	public Boolean getSteppedLine() {
-		return this.steppedLine;
-	}
+    /**
+     * @see #setSteppedLine(Boolean)
+     */
+    public Boolean getSteppedLine() {
+        return this.steppedLine;
+    }
 
-	/**
-	 * If true, the line is shown as a steeped line and 'lineTension' will be
-	 * ignored
-	 */
-	@SuppressWarnings("unchecked")
-	public T setSteppedLine(Boolean steppedLine) {
-		this.steppedLine = steppedLine;
-		return (T) this;
-	}
-
+    /**
+     * If true, the line is shown as a steeped line and 'lineTension' will be
+     * ignored
+     */
+    @SuppressWarnings("unchecked")
+    public T setSteppedLine(Boolean steppedLine) {
+        this.steppedLine = steppedLine;
+        return (T) this;
+    }
 }

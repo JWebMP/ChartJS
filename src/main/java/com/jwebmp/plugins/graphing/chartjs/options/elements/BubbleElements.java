@@ -21,18 +21,20 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class BubbleElements {
 
-	private Point points;
+    private Point points;
 
-	public Point getPoints() {
-		return points;
-	}
+    public Point getPoints() {
+        return points;
+    }
 
-	public BubbleElements setPoints(Point points) {
-		this.points = points;
-	    return this;
-	}
-
+    public BubbleElements setPoints(Point points) {
+        this.points = points;
+        return this;
+    }
 }

@@ -27,101 +27,103 @@ import com.jwebmp.plugins.graphing.chartjs.options.scales.RadialLinearScale;
 import com.jwebmp.plugins.graphing.chartjs.options.scales.Scale;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class PolarOptions extends Options<PolarOptions> {
 
-	/**
-	 * Static factory, constructs a {@link Scale} implementation appropriate
-	 * for a {@link PolarOptions} instance.
-	 * 
-	 * @return a new {@link RadialLinearScale} instance
-	 */
-	public static RadialLinearScale scales() {
-		return new RadialLinearScale();
-	}
+    /**
+     * Static factory, constructs a {@link Scale} implementation appropriate
+     * for a {@link PolarOptions} instance.
+     *
+     * @return a new {@link RadialLinearScale} instance
+     */
+    public static RadialLinearScale scales() {
+        return new RadialLinearScale();
+    }
 
-	/**
-	 * @see #setScale(RadialLinearScale scale)
-	 */
-	private RadialLinearScale scale;
+    /**
+     * @see #setScale(RadialLinearScale scale)
+     */
+    private RadialLinearScale scale;
 
-	/**
-	 * Default {@code true}
-	 * 
-	 * @see #setAnimation(PolarAnimation)
-	 */
-	private PolarAnimation animation;
+    /**
+     * Default {@code true}
+     *
+     * @see #setAnimation(PolarAnimation)
+     */
+    private PolarAnimation animation;
 
-	/**
-	 * Default {@code function(chart)}
-	 * 
-	 * @see #setLegendCallback(JavaScriptFunction legendCallback)
-	 */
-	private JavaScriptFunction legendCallback;
+    /**
+     * Default {@code function(chart)}
+     *
+     * @see #setLegendCallback(JavaScriptFunction legendCallback)
+     */
+    private JavaScriptFunction legendCallback;
 
-	private ArcElements elements;
+    private ArcElements elements;
 
-	/**
-	 * @see #setScale(RadialLinearScale)
-	 */
-	public RadialLinearScale getScale() {
-		return this.scale;
-	}
+    /**
+     * @see #setScale(RadialLinearScale)
+     */
+    public RadialLinearScale getScale() {
+        return this.scale;
+    }
 
-	/**
-	 * Options for the one scale used on the chart. Use this to style the ticks,
-	 * labels, and grid.
-	 */
-	public PolarOptions setScale(RadialLinearScale scale) {
-		this.scale = scale;
-		return this;
-	}
+    /**
+     * Options for the one scale used on the chart. Use this to style the ticks,
+     * labels, and grid.
+     */
+    public PolarOptions setScale(RadialLinearScale scale) {
+        this.scale = scale;
+        return this;
+    }
 
-	/**
-	 * @see #setAnimation(PolarAnimation)
-	 */
-	public PolarAnimation getAnimation() {
-		return this.animation;
-	}
+    /**
+     * @see #setAnimation(PolarAnimation)
+     */
+    public PolarAnimation getAnimation() {
+        return this.animation;
+    }
 
-	/**
-	 * If true, will animate the rotation of the chart.
-	 */
-	public PolarOptions setAnimation(PolarAnimation animation) {
-		this.animation = animation;
-		return this;
-	}
+    /**
+     * If true, will animate the rotation of the chart.
+     */
+    public PolarOptions setAnimation(PolarAnimation animation) {
+        this.animation = animation;
+        return this;
+    }
 
-	/**
-	 * @see #setLegendCallback(JavaScriptFunction legendCallback)
-	 */
-	public JavaScriptFunction getLegendCallback() {
-		return this.legendCallback;
-	}
+    /**
+     * @see #setLegendCallback(JavaScriptFunction legendCallback)
+     */
+    public JavaScriptFunction getLegendCallback() {
+        return this.legendCallback;
+    }
 
-	/**
-	 * Generates the HTML legend via calls to generateLegend
-	 */
-	public PolarOptions setLegendCallback(JavaScriptFunction legendCallback) {
-		this.legendCallback = legendCallback;
-		return this;
-	}
+    /**
+     * Generates the HTML legend via calls to generateLegend
+     */
+    public PolarOptions setLegendCallback(JavaScriptFunction legendCallback) {
+        this.legendCallback = legendCallback;
+        return this;
+    }
 
-	/**
-	 * @return {@link ArcElements} instance, or {@code null} if not set
-	 */
-	public ArcElements getElements() {
-		return elements;
-	}
+    /**
+     * @return {@link ArcElements} instance, or {@code null} if not set
+     */
+    public ArcElements getElements() {
+        return elements;
+    }
 
-	/**
-	 * @param elements
-	 *            an {@link ArcElements} instance, or {@code null}
-	 * @return this instance for method chaining
-	 */
-	public PolarOptions setElements(ArcElements elements) {
-		this.elements = elements;
-		return this;
-	}
-
+    /**
+     * @param elements
+     *            an {@link ArcElements} instance, or {@code null}
+     * @return this instance for method chaining
+     */
+    public PolarOptions setElements(ArcElements elements) {
+        this.elements = elements;
+        return this;
+    }
 }

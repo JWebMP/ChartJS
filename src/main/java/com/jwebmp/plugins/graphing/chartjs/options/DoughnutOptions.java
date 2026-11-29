@@ -26,114 +26,116 @@ import com.jwebmp.plugins.graphing.chartjs.options.animation.DoughnutAnimation;
 import com.jwebmp.plugins.graphing.chartjs.options.elements.ArcElements;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class DoughnutOptions extends Options<DoughnutOptions> {
 
-	/**
-	 * Default {@code 50}
-	 * 
-	 * @see #setCutoutPercentage(BigDecimal cutoutPercentage)
-	 */
-	private BigDecimal cutoutPercentage;
+    /**
+     * Default {@code 50}
+     *
+     * @see #setCutoutPercentage(BigDecimal cutoutPercentage)
+     */
+    private BigDecimal cutoutPercentage;
 
-	/**
-	 * Default {@code -0.5 * Math.PI}
-	 * 
-	 * @see #setRotation(BigDecimal rotation)
-	 */
-	private BigDecimal rotation;
+    /**
+     * Default {@code -0.5 * Math.PI}
+     *
+     * @see #setRotation(BigDecimal rotation)
+     */
+    private BigDecimal rotation;
 
-	/**
-	 * Default {@code 2 * Math.PI}
-	 * 
-	 * @see #setCircumference(BigDecimal circumference)
-	 */
-	private BigDecimal circumference;
+    /**
+     * Default {@code 2 * Math.PI}
+     *
+     * @see #setCircumference(BigDecimal circumference)
+     */
+    private BigDecimal circumference;
 
-	/**
-	 * Default {@code true}
-	 * 
-	 * @see #setAnimation(DoughnutAnimation)
-	 */
-	private DoughnutAnimation animation;
+    /**
+     * Default {@code true}
+     *
+     * @see #setAnimation(DoughnutAnimation)
+     */
+    private DoughnutAnimation animation;
 
-	private ArcElements elements;
+    private ArcElements elements;
 
-	/**
-	 * @see #setCutoutPercentage(BigDecimal cutoutPercentage)
-	 */
-	public BigDecimal getCutoutPercentage() {
-		return this.cutoutPercentage;
-	}
+    /**
+     * @see #setCutoutPercentage(BigDecimal cutoutPercentage)
+     */
+    public BigDecimal getCutoutPercentage() {
+        return this.cutoutPercentage;
+    }
 
-	/**
-	 * The percentage of the chart that is cut out of the middle.
-	 */
-	public DoughnutOptions setCutoutPercentage(BigDecimal cutoutPercentage) {
-		this.cutoutPercentage = cutoutPercentage;
-		return this;
-	}
+    /**
+     * The percentage of the chart that is cut out of the middle.
+     */
+    public DoughnutOptions setCutoutPercentage(BigDecimal cutoutPercentage) {
+        this.cutoutPercentage = cutoutPercentage;
+        return this;
+    }
 
-	/**
-	 * @see #setRotation(BigDecimal rotation)
-	 */
-	public BigDecimal getRotation() {
-		return this.rotation;
-	}
+    /**
+     * @see #setRotation(BigDecimal rotation)
+     */
+    public BigDecimal getRotation() {
+        return this.rotation;
+    }
 
-	/**
-	 * Starting angle to draw arcs from
-	 */
-	public DoughnutOptions setRotation(BigDecimal rotation) {
-		this.rotation = rotation;
-		return this;
-	}
+    /**
+     * Starting angle to draw arcs from
+     */
+    public DoughnutOptions setRotation(BigDecimal rotation) {
+        this.rotation = rotation;
+        return this;
+    }
 
-	/**
-	 * @see #setCircumference(BigDecimal circumference)
-	 */
-	public BigDecimal getCircumference() {
-		return this.circumference;
-	}
+    /**
+     * @see #setCircumference(BigDecimal circumference)
+     */
+    public BigDecimal getCircumference() {
+        return this.circumference;
+    }
 
-	/**
-	 * Sweep to allow arcs to cover
-	 */
-	public DoughnutOptions setCircumference(BigDecimal circumference) {
-		this.circumference = circumference;
-		return this;
-	}
+    /**
+     * Sweep to allow arcs to cover
+     */
+    public DoughnutOptions setCircumference(BigDecimal circumference) {
+        this.circumference = circumference;
+        return this;
+    }
 
-	/**
-	 * @see #setAnimation(DoughnutAnimation)
-	 */
-	public DoughnutAnimation getAnimation() {
-	    return this.animation;
-	}
+    /**
+     * @see #setAnimation(DoughnutAnimation)
+     */
+    public DoughnutAnimation getAnimation() {
+        return this.animation;
+    }
 
-	/**
-	 * If true, will animate the rotation of the chart.
-	 */
-	public DoughnutOptions setAnimation(DoughnutAnimation animation) {
-		this.animation = animation;
-		return this;
-	}
+    /**
+     * If true, will animate the rotation of the chart.
+     */
+    public DoughnutOptions setAnimation(DoughnutAnimation animation) {
+        this.animation = animation;
+        return this;
+    }
 
-	/**
-	 * @return {@link ArcElements} instance, or {@code null} if not set
-	 */
-	public ArcElements getElements() {
-		return elements;
-	}
+    /**
+     * @return {@link ArcElements} instance, or {@code null} if not set
+     */
+    public ArcElements getElements() {
+        return elements;
+    }
 
-	/**
-	 * @param elements
-	 *            an {@link ArcElements} instance, or {@code null}
-	 * @return this instance for method chaining
-	 */
-	public DoughnutOptions setElements(ArcElements elements) {
-		this.elements = elements;
-		return this;
-	}
-
+    /**
+     * @param elements
+     *            an {@link ArcElements} instance, or {@code null}
+     * @return this instance for method chaining
+     */
+    public DoughnutOptions setElements(ArcElements elements) {
+        this.elements = elements;
+        return this;
+    }
 }

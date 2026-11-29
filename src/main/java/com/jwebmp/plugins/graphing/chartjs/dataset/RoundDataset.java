@@ -17,25 +17,24 @@ package com.jwebmp.plugins.graphing.chartjs.dataset;
 
 public abstract class RoundDataset<T extends RoundDataset<T, O>, O> extends BackgroundBorderHoverDataset<T, O> {
 
-	/**
-	 * @see #setLabel(String)
-	 */
-	protected String label;
+    /**
+     * @see #setLabel(String)
+     */
+    protected String label;
 
-	/**
-	 * @see #setLabel(String)
-	 */
-	public String getLabel() {
-		return this.label;
-	}
+    /**
+     * @see #setLabel(String)
+     */
+    public String getLabel() {
+        return this.label;
+    }
 
-	/**
-	 * The label for the dataset which appears in the legend and tooltips
-	 */
-	@SuppressWarnings("unchecked")
-	public T setLabel(String label) {
-		this.label = label;
-	    return (T) this;
-	}
-	
+    /**
+     * The label for the dataset which appears in the legend and tooltips
+     */
+    @SuppressWarnings("unchecked")
+    public T setLabel(String label) {
+        this.label = label;
+        return (T) this;
+    }
 }

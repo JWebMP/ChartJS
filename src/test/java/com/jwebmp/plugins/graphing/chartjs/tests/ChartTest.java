@@ -26,11 +26,10 @@ import org.junit.jupiter.api.Test;
  */
 public abstract class ChartTest {
 
-	public abstract Chart createChart();
+    public abstract Chart createChart();
 
-	@Test
-	public void chartTest() throws IOException {
-		Opener.inBrowser(createChart());
-	}
-
+    @Test
+    public void chartTest() throws IOException {
+        Opener.inBrowser(createChart());
+    }
 }

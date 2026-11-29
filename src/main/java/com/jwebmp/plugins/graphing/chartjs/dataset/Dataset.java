@@ -25,21 +25,18 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializable
-{
+public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
     @JsonProperty
     private String type;
 
-    public String getType()
-    {
+    public String getType() {
         return type;
     }
 
-    public Dataset<T, O> setType(String type)
-    {
+    public Dataset<T, O> setType(String type) {
         this.type = type;
         return this;
     }
@@ -54,8 +51,7 @@ public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializabl
      * @return an unmodifiable view of the data held in this {@code Dataset},
      * never {@code null}
      */
-    public List<O> getData()
-    {
+    public List<O> getData() {
         return Collections.unmodifiableList(this.data);
     }
 
@@ -66,11 +62,9 @@ public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializabl
      * @param data The data to plot in a line
      */
     @SuppressWarnings("unchecked")
-    public T setData(Collection<O> data)
-    {
+    public T setData(Collection<O> data) {
         clearData();
-        if (data != null)
-        {
+        if (data != null) {
             this.data.addAll(data);
         }
         return (T) this;
@@ -83,13 +77,10 @@ public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializabl
      * @param data The data to plot in a line
      */
     @SuppressWarnings("unchecked")
-    public T setData(O... data)
-    {
+    public T setData(O... data) {
         clearData();
-        if (data != null)
-        {
-            for (O datum : data)
-            {
+        if (data != null) {
+            for (O datum : data) {
                 addData(datum);
             }
         }
@@ -100,8 +91,7 @@ public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializabl
      * Remove all data held by this {@code Dataset}
      */
     @SuppressWarnings("unchecked")
-    public T clearData()
-    {
+    public T clearData() {
         this.data.clear();
         return (T) this;
     }
@@ -114,10 +104,8 @@ public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializabl
      * @see #setData(Collection)
      */
     @SuppressWarnings("unchecked")
-    public T addData(O data)
-    {
+    public T addData(O data) {
         this.data.add(data);
         return (T) this;
     }
-
 }

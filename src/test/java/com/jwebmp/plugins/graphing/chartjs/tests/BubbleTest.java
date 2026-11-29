@@ -26,34 +26,33 @@ import com.jwebmp.plugins.graphing.chartjs.tests.util.Generator;
 import com.jwebmp.plugins.graphing.chartjs.tests.util.TestFactory;
 
 public class BubbleTest extends ChartTest {
-	
-	@Override
-	public Chart createChart() {
-		BubbleChart chart = new BubbleChart();
-		chart.setData(newData());
-		chart.setOptions(TestFactory.randomInstance(BubbleOptions.class));
-		System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
-		return chart;
-	}
-	
-	private BubbleData newData() {
-		BubbleDataset dataset = new BubbleDataset();
-		BubbleData data = new BubbleData();
-		data.addDataset(dataset);
 
-		dataset.setLabel("BubbleTestDataset");
-		
-		for (BubbleDataPoint point : TestFactory.generateBubbleDataPoints()) {
-			dataset.addData(point);
-			dataset.addBackgroundColor(Color.random());
-			dataset.addBorderColor(Color.random());
-			dataset.addBorderWidth(Generator.nextInt(10));
-			dataset.addHoverBackgroundColor(Color.random());
-			dataset.addHoverBorderColor(Color.random());
-			dataset.addHoverBorderWidth(Generator.nextInt(10));
-			dataset.addHoverRadius(Generator.nextInt(10));
-		}
-		return data;
-	}
-	
+    @Override
+    public Chart createChart() {
+        BubbleChart chart = new BubbleChart();
+        chart.setData(newData());
+        chart.setOptions(TestFactory.randomInstance(BubbleOptions.class));
+        System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
+        return chart;
+    }
+
+    private BubbleData newData() {
+        BubbleDataset dataset = new BubbleDataset();
+        BubbleData data = new BubbleData();
+        data.addDataset(dataset);
+
+        dataset.setLabel("BubbleTestDataset");
+
+        for (BubbleDataPoint point : TestFactory.generateBubbleDataPoints()) {
+            dataset.addData(point);
+            dataset.addBackgroundColor(Color.random());
+            dataset.addBorderColor(Color.random());
+            dataset.addBorderWidth(Generator.nextInt(10));
+            dataset.addHoverBackgroundColor(Color.random());
+            dataset.addHoverBorderColor(Color.random());
+            dataset.addHoverBorderWidth(Generator.nextInt(10));
+            dataset.addHoverRadius(Generator.nextInt(10));
+        }
+        return data;
+    }
 }

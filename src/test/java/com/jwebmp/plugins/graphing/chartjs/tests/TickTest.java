@@ -17,37 +17,31 @@ import com.jwebmp.plugins.graphing.chartjs.options.scales.BarScale;
  */
 public class TickTest {
 
-	@Test
-	public void tickTest() throws IOException {
+    @Test
+    public void tickTest() throws IOException {
 
-		BarDataset dataset = new BarDataset()
-				.setLabel("TickTest")
-				.addData(65)
-				.addData(59)
-				.addData(80)
-				.addData(81)
-				.addData(56)
-				.addData(55)
-				.setBorderWidth(1);
+        BarDataset dataset = new BarDataset()
+                .setLabel("TickTest")
+                .addData(65)
+                .addData(59)
+                .addData(80)
+                .addData(81)
+                .addData(56)
+                .addData(55)
+                .setBorderWidth(1);
 
-		BarData data = BarChart.data()
-				.addLabel("January")
-				.addLabel("February")
-				.addLabel("March")
-				.addDataset(dataset);
+        BarData data = BarChart.data()
+                .addLabel("January")
+                .addLabel("February")
+                .addLabel("March")
+                .addDataset(dataset);
 
-		LinearTicks ticks = new LinearTicks()
-				.setMin(0)
-				.setMax(100)
-				.setStepSize(10);
+        LinearTicks ticks = new LinearTicks().setMin(0).setMax(100).setStepSize(10);
 
-		BarScale barScale = new BarScale()
-				.addyAxes(BarScale.yAxis().setTicks(ticks));
+        BarScale barScale = new BarScale().addyAxes(BarScale.yAxis().setTicks(ticks));
 
-		BarOptions options = BarChart.options()
-				.setScales(barScale);
+        BarOptions options = BarChart.options().setScales(barScale);
 
-		Opener.inBrowser(new BarChart(data, options));
-
-	}
+        Opener.inBrowser(new BarChart(data, options));
+    }
 }

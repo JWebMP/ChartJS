@@ -22,14 +22,13 @@ import com.jwebmp.plugins.graphing.chartjs.options.PieOptions;
 import com.jwebmp.plugins.graphing.chartjs.tests.util.TestFactory;
 
 public class PieTest extends ChartTest {
-	
-	@Override
-	public Chart createChart() {
-		PieChart chart = new PieChart();
-		chart.setData(TestFactory.randomInstance(PieData.class));
-		chart.setOptions(TestFactory.randomInstance(PieOptions.class));
-		System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
-		return chart;
-	}
 
+    @Override
+    public Chart createChart() {
+        PieChart chart = new PieChart();
+        chart.setData(TestFactory.randomInstance(PieData.class));
+        chart.setOptions(TestFactory.randomInstance(PieOptions.class));
+        System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
+        return chart;
+    }
 }

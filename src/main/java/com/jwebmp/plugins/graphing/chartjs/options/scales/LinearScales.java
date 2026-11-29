@@ -28,79 +28,68 @@ import java.util.*;
  * interpolation is used to determine where a value lies on the axis.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class LinearScales
-{
-	
-	private XAxis<?> x;
-	private YAxis<?> y;
-	
-	private final List<LinearScale> xAxes = new ArrayList<>();
-	
-	private final List<LinearScale> yAxes = new ArrayList<>();
-	
-	public List<LinearScale> getxAxes()
-	{
-		return xAxes;
-	}
-	
-	public LinearScales addxAxis(LinearScale xAxis)
-	{
-		this.xAxes.add(xAxis);
-		return this;
-	}
-	
-	public LinearScales setxAxes(List<LinearScale> xAxes)
-	{
-		this.xAxes.clear();
-		if (xAxes != null)
-		{
-			this.xAxes.addAll(xAxes);
-		}
-		return this;
-	}
-	
-	public List<LinearScale> getyAxes()
-	{
-		return yAxes;
-	}
-	
-	public LinearScales addyAxis(LinearScale yAxis)
-	{
-		this.yAxes.add(yAxis);
-		return this;
-	}
-	
-	public LinearScales setyAxes(List<LinearScale> yAxes)
-	{
-		this.yAxes.clear();
-		if (yAxes != null)
-		{
-			this.yAxes.addAll(yAxes);
-		}
-		return this;
-	}
-	
-	
-	public XAxis<?> getX()
-	{
-		return x;
-	}
-	
-	public YAxis<?> getY()
-	{
-		return y;
-	}
-	
-	public LinearScales setX(XAxis<?> x)
-	{
-		this.x = x;
-		return this;
-	}
-	
-	public LinearScales setY(YAxis<?> y)
-	{
-		this.y = y;
-		return this;
-	}
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class LinearScales {
+
+    private XAxis<?> x;
+    private YAxis<?> y;
+
+    private final List<LinearScale> xAxes = new ArrayList<>();
+
+    private final List<LinearScale> yAxes = new ArrayList<>();
+
+    public List<LinearScale> getxAxes() {
+        return xAxes;
+    }
+
+    public LinearScales addxAxis(LinearScale xAxis) {
+        this.xAxes.add(xAxis);
+        return this;
+    }
+
+    public LinearScales setxAxes(List<LinearScale> xAxes) {
+        this.xAxes.clear();
+        if (xAxes != null) {
+            this.xAxes.addAll(xAxes);
+        }
+        return this;
+    }
+
+    public List<LinearScale> getyAxes() {
+        return yAxes;
+    }
+
+    public LinearScales addyAxis(LinearScale yAxis) {
+        this.yAxes.add(yAxis);
+        return this;
+    }
+
+    public LinearScales setyAxes(List<LinearScale> yAxes) {
+        this.yAxes.clear();
+        if (yAxes != null) {
+            this.yAxes.addAll(yAxes);
+        }
+        return this;
+    }
+
+    public XAxis<?> getX() {
+        return x;
+    }
+
+    public YAxis<?> getY() {
+        return y;
+    }
+
+    public LinearScales setX(XAxis<?> x) {
+        this.x = x;
+        return this;
+    }
+
+    public LinearScales setY(YAxis<?> y) {
+        this.y = y;
+        return this;
+    }
 }

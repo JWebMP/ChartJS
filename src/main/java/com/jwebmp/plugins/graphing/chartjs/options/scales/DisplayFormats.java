@@ -22,185 +22,184 @@ package com.jwebmp.plugins.graphing.chartjs.options.scales;
  */
 public class DisplayFormats {
 
-	private String millisecond;
-	private String second;
-	private String minute;
-	private String hour;
-	private String day;
-	private String week;
-	private String month;
-	private String quarter;
-	private String year;
+    private String millisecond;
+    private String second;
+    private String minute;
+    private String hour;
+    private String day;
+    private String week;
+    private String month;
+    private String quarter;
+    private String year;
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setMillisecond(String)
-	 */
-	public String getMillisecond() {
-		return millisecond;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setMillisecond(String)
+     */
+    public String getMillisecond() {
+        return millisecond;
+    }
 
-	/**
-	 * Default: 'SSS [ms]'
-	 * 
-	 * @param millisecond
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setMillisecond(String millisecond) {
-		this.millisecond = millisecond;
-		return this;
-	}
+    /**
+     * Default: 'SSS [ms]'
+     *
+     * @param millisecond
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setMillisecond(String millisecond) {
+        this.millisecond = millisecond;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setSecond(String)
-	 */
-	public String getSecond() {
-		return second;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setSecond(String)
+     */
+    public String getSecond() {
+        return second;
+    }
 
-	/**
-	 * Default: 'h:mm:ss a'
-	 * 
-	 * @param second
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setSecond(String second) {
-		this.second = second;
-		return this;
-	}
+    /**
+     * Default: 'h:mm:ss a'
+     *
+     * @param second
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setSecond(String second) {
+        this.second = second;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setMinute(String)
-	 */
-	public String getMinute() {
-		return minute;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setMinute(String)
+     */
+    public String getMinute() {
+        return minute;
+    }
 
-	/**
-	 * Default: 'h:mm:ss a'
-	 * 
-	 * @param minute
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setMinute(String minute) {
-		this.minute = minute;
-		return this;
-	}
+    /**
+     * Default: 'h:mm:ss a'
+     *
+     * @param minute
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setMinute(String minute) {
+        this.minute = minute;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setHour(String)
-	 */
-	public String getHour() {
-		return hour;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setHour(String)
+     */
+    public String getHour() {
+        return hour;
+    }
 
-	/**
-	 * Default: 'MMM D, hA'
-	 * 
-	 * @param hour
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setHour(String hour) {
-		this.hour = hour;
-		return this;
-	}
+    /**
+     * Default: 'MMM D, hA'
+     *
+     * @param hour
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setHour(String hour) {
+        this.hour = hour;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setDay(String)
-	 */
-	public String getDay() {
-		return day;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setDay(String)
+     */
+    public String getDay() {
+        return day;
+    }
 
-	/**
-	 * Default: 'll'
-	 * 
-	 * @param day
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setDay(String day) {
-		this.day = day;
-		return this;
-	}
+    /**
+     * Default: 'll'
+     *
+     * @param day
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setDay(String day) {
+        this.day = day;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setWeek(String)
-	 */
-	public String getWeek() {
-		return week;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setWeek(String)
+     */
+    public String getWeek() {
+        return week;
+    }
 
-	/**
-	 * Default: 'll'
-	 * 
-	 * @param week
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setWeek(String week) {
-		this.week = week;
-		return this;
-	}
+    /**
+     * Default: 'll'
+     *
+     * @param week
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setWeek(String week) {
+        this.week = week;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setMonth(String)
-	 */
-	public String getMonth() {
-		return month;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setMonth(String)
+     */
+    public String getMonth() {
+        return month;
+    }
 
-	/**
-	 * Default: 'MMM YYYY'
-	 * 
-	 * @param month
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setMonth(String month) {
-		this.month = month;
-		return this;
-	}
+    /**
+     * Default: 'MMM YYYY'
+     *
+     * @param month
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setMonth(String month) {
+        this.month = month;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setQuarter(String)
-	 */
-	public String getQuarter() {
-		return quarter;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setQuarter(String)
+     */
+    public String getQuarter() {
+        return quarter;
+    }
 
-	/**
-	 * Default: '[Q]Q - YYYY'
-	 * 
-	 * @param quarter
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setQuarter(String quarter) {
-		this.quarter = quarter;
-		return this;
-	}
+    /**
+     * Default: '[Q]Q - YYYY'
+     *
+     * @param quarter
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setQuarter(String quarter) {
+        this.quarter = quarter;
+        return this;
+    }
 
-	/**
-	 * @return a {@link String} or {@code null} if not set
-	 * @see #setYear(String)
-	 */
-	public String getYear() {
-		return year;
-	}
+    /**
+     * @return a {@link String} or {@code null} if not set
+     * @see #setYear(String)
+     */
+    public String getYear() {
+        return year;
+    }
 
-	/**
-	 * Default: 'YYYY'
-	 * 
-	 * @param year
-	 *            a {@code String} or {@code null}
-	 */
-	public DisplayFormats setYear(String year) {
-		this.year = year;
-		return this;
-	}
-
+    /**
+     * Default: 'YYYY'
+     *
+     * @param year
+     *            a {@code String} or {@code null}
+     */
+    public DisplayFormats setYear(String year) {
+        this.year = year;
+        return this;
+    }
 }

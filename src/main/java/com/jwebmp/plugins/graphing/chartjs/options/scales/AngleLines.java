@@ -27,85 +27,87 @@ import com.jwebmp.plugins.graphing.chartjs.color.Color;
  * to the point labels.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class AngleLines {
 
-	/**
-	 * @see #setDisplay(Boolean)
-	 */
-	private Boolean display;
+    /**
+     * @see #setDisplay(Boolean)
+     */
+    private Boolean display;
 
-	/**
-	 * @see #setColor(Color)
-	 */
-	private Color color;
+    /**
+     * @see #setColor(Color)
+     */
+    private Color color;
 
-	/**
-	 * @see #setLineWidth(Integer)
-	 */
-	private Integer lineWidth;
+    /**
+     * @see #setLineWidth(Integer)
+     */
+    private Integer lineWidth;
 
-	/**
-	 * @see #setDisplay(Boolean)
-	 */
-	public Boolean getDisplay() {
-	    return this.display;
-	}
+    /**
+     * @see #setDisplay(Boolean)
+     */
+    public Boolean getDisplay() {
+        return this.display;
+    }
 
-	/**
-	 * <p>
-	 * If true, angle lines are shown.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code true}
-	 * </p>
-	 */
-	public AngleLines setDisplay(Boolean display) {
-	    this.display = display;
-	    return this;
-	}
+    /**
+     * <p>
+     * If true, angle lines are shown.
+     * </p>
+     *
+     * <p>
+     * Default {@code true}
+     * </p>
+     */
+    public AngleLines setDisplay(Boolean display) {
+        this.display = display;
+        return this;
+    }
 
-	/**
-	 * @see #setColor(Color)
-	 */
-	public Color getColor() {
-	    return this.color;
-	}
+    /**
+     * @see #setColor(Color)
+     */
+    public Color getColor() {
+        return this.color;
+    }
 
-	/**
-	 * <p>
-	 * Color of angled lines
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'rgba(0, 0, 0, 0.1)'}
-	 * </p>
-	 */
-	public AngleLines setColor(Color color) {
-	    this.color = color;
-	    return this;
-	}
+    /**
+     * <p>
+     * Color of angled lines
+     * </p>
+     *
+     * <p>
+     * Default {@code 'rgba(0, 0, 0, 0.1)'}
+     * </p>
+     */
+    public AngleLines setColor(Color color) {
+        this.color = color;
+        return this;
+    }
 
-	/**
-	 * @see #setLineWidth(Integer)
-	 */
-	public Integer getLineWidth() {
-	    return this.lineWidth;
-	}
+    /**
+     * @see #setLineWidth(Integer)
+     */
+    public Integer getLineWidth() {
+        return this.lineWidth;
+    }
 
-	/**
-	 * <p>
-	 * Width of angled lines
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 1}
-	 * </p>
-	 */
-	public AngleLines setLineWidth(Integer lineWidth) {
-	    this.lineWidth = lineWidth;
-	    return this;
-	}
-
+    /**
+     * <p>
+     * Width of angled lines
+     * </p>
+     *
+     * <p>
+     * Default {@code 1}
+     * </p>
+     */
+    public AngleLines setLineWidth(Integer lineWidth) {
+        this.lineWidth = lineWidth;
+        return this;
+    }
 }

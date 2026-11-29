@@ -20,24 +20,22 @@ import java.util.Locale;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum FontStyle {
+    BOLD,
+    NORMAL,
+    ITALIC,
+    OBLIQUE,
+    INITIAL,
+    INHERIT;
 
-	BOLD,
-	NORMAL,
-	ITALIC, 
-	OBLIQUE, 
-	INITIAL,
-	INHERIT;
+    private final String serialized;
 
-	private final String serialized;
+    private FontStyle() {
+        this.serialized = name().toLowerCase(Locale.ENGLISH);
+    }
 
-	private FontStyle() {
-		this.serialized = name().toLowerCase(Locale.ENGLISH);
-	}
-
-	@Override
-	@JsonValue
-	public String toString() {
-		return this.serialized;
-	}
-
+    @Override
+    @JsonValue
+    public String toString() {
+        return this.serialized;
+    }
 }

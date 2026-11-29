@@ -10,24 +10,20 @@ import jakarta.validation.constraints.NotNull;
 
 @TsDependency(value = "chart.js", version = "^4.5.1")
 @TsDependency(value = "ng2-charts", version = "^10.0.0")
-
 @NgBootImportProvider("provideCharts(withDefaultRegisterables())")
 @NgBootImportReference(value = "provideCharts", reference = "ng2-charts")
 @NgBootImportReference(value = "withDefaultRegisterables", reference = "ng2-charts")
-public class ChartJSPageConfigurator implements IPageConfigurator<ChartJSPageConfigurator>
-{
+public class ChartJSPageConfigurator implements IPageConfigurator<ChartJSPageConfigurator> {
 
     public static boolean enabled = true;
 
     @Override
-    public @NotNull IPage<?> configure(IPage<?> page)
-    {
+    public @NotNull IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return enabled;
     }
 }

@@ -29,69 +29,58 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Test for issue #5
- * 
+ *
  * https://github.com/mdewilde/chart/issues/5
  */
 public class LegendPositionTest extends ChartTest {
 
-	@Override
-	public Chart createChart() {
-		
-		PieDataset dataset = new PieDataset()
-				.addData(12).addBackgroundColor(Color.RED)
-				.addData(19).addBackgroundColor(Color.GREEN)
-				.addData(1).addBackgroundColor(Color.BLUE);
-		
-		PieData data = new PieData()
-				.addDataset(dataset)
-				.addLabels("first", "second", "third");
-		
-		
-		Legend legend = new Legend()
-				.setDisplay(true)
-				.setPosition(Legend.Position.BOTTOM);
+    @Override
+    public Chart createChart() {
 
-		PieChart chart = new PieChart(data,
-				new PieOptions().setLegend(legend));
-		
-		return chart;
-	}
+        PieDataset dataset = new PieDataset()
+                .addData(12)
+                .addBackgroundColor(Color.RED)
+                .addData(19)
+                .addBackgroundColor(Color.GREEN)
+                .addData(1)
+                .addBackgroundColor(Color.BLUE);
 
-	@Test
-	public void createExampleChart() throws IOException {
-		Opener.inBrowser(createChart());
-	}
+        PieData data = new PieData().addDataset(dataset).addLabels("first", "second", "third");
 
-	@Test
-	public void leftLegend() throws IOException {
-		PieDataset dataset = new PieDataset()
-				.addData(12).addBackgroundColor(Color.RED)
-				.addData(19).addBackgroundColor(Color.GREEN)
-				.addData(1).addBackgroundColor(Color.BLUE);
-		
-		PieData data = new PieData()
-				.addDataset(dataset)
-				.addLabels("first", "second", "third");
-		
-		
-		Legend legend = new Legend()
-				.setDisplay(true)
-				.setPosition(Legend.Position.LEFT);
+        Legend legend = new Legend().setDisplay(true).setPosition(Legend.Position.BOTTOM);
 
-		PieChart chart = new PieChart(data,
-				new PieOptions().setLegend(legend));
-		
-		Opener.inBrowser(chart);
-		
-		legend = new Legend()
-				.setDisplay(true)
-				.setPosition(Legend.Position.RIGHT);
+        PieChart chart = new PieChart(data, new PieOptions().setLegend(legend));
 
-		chart = new PieChart(data,
-				new PieOptions().setLegend(legend));
+        return chart;
+    }
 
-		Opener.inBrowser(chart);
+    @Test
+    public void createExampleChart() throws IOException {
+        Opener.inBrowser(createChart());
+    }
 
-	}
-	
+    @Test
+    public void leftLegend() throws IOException {
+        PieDataset dataset = new PieDataset()
+                .addData(12)
+                .addBackgroundColor(Color.RED)
+                .addData(19)
+                .addBackgroundColor(Color.GREEN)
+                .addData(1)
+                .addBackgroundColor(Color.BLUE);
+
+        PieData data = new PieData().addDataset(dataset).addLabels("first", "second", "third");
+
+        Legend legend = new Legend().setDisplay(true).setPosition(Legend.Position.LEFT);
+
+        PieChart chart = new PieChart(data, new PieOptions().setLegend(legend));
+
+        Opener.inBrowser(chart);
+
+        legend = new Legend().setDisplay(true).setPosition(Legend.Position.RIGHT);
+
+        chart = new PieChart(data, new PieOptions().setLegend(legend));
+
+        Opener.inBrowser(chart);
+    }
 }

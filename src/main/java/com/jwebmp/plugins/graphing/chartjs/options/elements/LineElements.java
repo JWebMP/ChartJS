@@ -24,86 +24,86 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
  * Line elements are used to represent the line in a line chart.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class LineElements {
 
-	private Line line;
-	private Point point;
+    private Line line;
+    private Point point;
 
-	/**
-	 * No-arg constructor
-	 */
-	public LineElements() {
-		
-	}
+    /**
+     * No-arg constructor
+     */
+    public LineElements() {}
 
-	/**
-	 * Constructor
-	 * 
-	 * @param line
-	 *            {@link Line} instance or {@code null}
-	 */
-	public LineElements(Line line) {
-		this.line = line;
-	}
+    /**
+     * Constructor
+     *
+     * @param line
+     *            {@link Line} instance or {@code null}
+     */
+    public LineElements(Line line) {
+        this.line = line;
+    }
 
-	/**
-	 * Constructor
-	 * 
-	 * @param point
-	 *            {@link Point} instance or {@code null}
-	 */
-	public LineElements(Point point) {
-		this.point = point;
-	}
+    /**
+     * Constructor
+     *
+     * @param point
+     *            {@link Point} instance or {@code null}
+     */
+    public LineElements(Point point) {
+        this.point = point;
+    }
 
-	/**
-	 * Constructor
-	 * 
-	 * @param line
-	 *            {@link Line} instance or {@code null}
-	 * @param point
-	 *            {@link Point} instance or {@code null}
-	 */
-	public LineElements(Line line, Point point) {
-		this.line = line;
-		this.point = point;
-	}
+    /**
+     * Constructor
+     *
+     * @param line
+     *            {@link Line} instance or {@code null}
+     * @param point
+     *            {@link Point} instance or {@code null}
+     */
+    public LineElements(Line line, Point point) {
+        this.line = line;
+        this.point = point;
+    }
 
-	/**
-	 * @return {@link Line} instance or {@code null} if not set
-	 * @see #setLine(Line)
-	 */
-	public Line getLine() {
-		return line;
-	}
+    /**
+     * @return {@link Line} instance or {@code null} if not set
+     * @see #setLine(Line)
+     */
+    public Line getLine() {
+        return line;
+    }
 
-	/**
-	 * @param line
-	 *            {@link Line} instance or {@code null}
-	 * @return this {@link LineElements} instance for chaining
-	 */
-	public LineElements setLine(Line line) {
-		this.line = line;
-		return this;
-	}
+    /**
+     * @param line
+     *            {@link Line} instance or {@code null}
+     * @return this {@link LineElements} instance for chaining
+     */
+    public LineElements setLine(Line line) {
+        this.line = line;
+        return this;
+    }
 
-	/**
-	 * @return {@link Point} instance or {@code null} if not set
-	 * @see #setPoint(Point)
-	 */
-	public Point getPoint() {
-		return point;
-	}
+    /**
+     * @return {@link Point} instance or {@code null} if not set
+     * @see #setPoint(Point)
+     */
+    public Point getPoint() {
+        return point;
+    }
 
-	/**
-	 * @param point
-	 *            {@link Point} instance or {@code null}
-	 * @return this {@link LineElements} instance for chaining
-	 */
-	public LineElements setPoint(Point point) {
-		this.point = point;
-		return this;
-	}
-
+    /**
+     * @param point
+     *            {@link Point} instance or {@code null}
+     * @return this {@link LineElements} instance for chaining
+     */
+    public LineElements setPoint(Point point) {
+        this.point = point;
+        return this;
+    }
 }

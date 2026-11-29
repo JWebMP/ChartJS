@@ -32,19 +32,21 @@ import com.jwebmp.plugins.graphing.chartjs.options.ticks.CategoryTicks;
  * axes.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class CategoryScale extends Scale<CategoryScale> {
 
-	private CategoryTicks ticks;
+    private CategoryTicks ticks;
 
-	@Override
-	public CategoryTicks getTicks() {
-		return ticks;
-	}
+    @Override
+    public CategoryTicks getTicks() {
+        return ticks;
+    }
 
-	public CategoryScale setTicks(CategoryTicks ticks) {
-		this.ticks = ticks;
-		return this;
-	}
-
+    public CategoryScale setTicks(CategoryTicks ticks) {
+        this.ticks = ticks;
+        return this;
+    }
 }

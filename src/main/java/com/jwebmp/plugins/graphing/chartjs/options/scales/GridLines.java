@@ -31,292 +31,294 @@ import com.jwebmp.plugins.graphing.chartjs.objects.OptionalArray;
  * to the axis.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class GridLines {
 
-	/**
-	 * @see #setDisplay(Boolean)
-	 */
-	private Boolean display;
+    /**
+     * @see #setDisplay(Boolean)
+     */
+    private Boolean display;
 
-	/**
-	 * @see #setColor(List)
-	 */
-	private final List<Color> color = new OptionalArray<>();
+    /**
+     * @see #setColor(List)
+     */
+    private final List<Color> color = new OptionalArray<>();
 
-	/**
-	 * @see #setLineWidth(List)
-	 */
-	private List<Integer> lineWidth = new OptionalArray<>();
+    /**
+     * @see #setLineWidth(List)
+     */
+    private List<Integer> lineWidth = new OptionalArray<>();
 
-	/**
-	 * @see #setDrawBorder(Boolean)
-	 */
-	private Boolean drawBorder;
+    /**
+     * @see #setDrawBorder(Boolean)
+     */
+    private Boolean drawBorder;
 
-	/**
-	 * @see #setDrawOnChartArea(Boolean)
-	 */
-	private Boolean drawOnChartArea;
+    /**
+     * @see #setDrawOnChartArea(Boolean)
+     */
+    private Boolean drawOnChartArea;
 
-	/**
-	 * @see #setDrawTicks(Boolean)
-	 */
-	private Boolean drawTicks;
+    /**
+     * @see #setDrawTicks(Boolean)
+     */
+    private Boolean drawTicks;
 
-	/**
-	 * @see #setTickMarkLength(Integer)
-	 */
-	private Integer tickMarkLength;
+    /**
+     * @see #setTickMarkLength(Integer)
+     */
+    private Integer tickMarkLength;
 
-	/**
-	 * @see #setZeroLineWidth(Integer)
-	 */
-	private Integer zeroLineWidth;
+    /**
+     * @see #setZeroLineWidth(Integer)
+     */
+    private Integer zeroLineWidth;
 
-	/**
-	 * @see #setZeroLineColor(Color)
-	 */
-	private Color zeroLineColor;
+    /**
+     * @see #setZeroLineColor(Color)
+     */
+    private Color zeroLineColor;
 
-	/**
-	 * @see #setOffsetGridLines(Boolean)
-	 */
-	private Boolean offsetGridLines;
+    /**
+     * @see #setOffsetGridLines(Boolean)
+     */
+    private Boolean offsetGridLines;
 
-	/**
-	 * @see #setDisplay(Boolean)
-	 */
-	public Boolean getDisplay() {
-		return this.display;
-	}
+    /**
+     * @see #setDisplay(Boolean)
+     */
+    public Boolean getDisplay() {
+        return this.display;
+    }
 
-	/**
-	 * <p>
-	 * 
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code true}
-	 * </p>
-	 */
-	public GridLines setDisplay(Boolean display) {
-		this.display = display;
-		return this;
-	}
+    /**
+     * <p>
+     *
+     * </p>
+     *
+     * <p>
+     * Default {@code true}
+     * </p>
+     */
+    public GridLines setDisplay(Boolean display) {
+        this.display = display;
+        return this;
+    }
 
-	/**
-	 * @see #setColor(List)
-	 */
-	public List<Color> getColor() {
-		return this.color;
-	}
+    /**
+     * @see #setColor(List)
+     */
+    public List<Color> getColor() {
+        return this.color;
+    }
 
-	/**
-	 * @see #setColor(List)
-	 */
-	public GridLines addColor(Color color) {
-		this.color.add(color);
-		return this;
-	}
+    /**
+     * @see #setColor(List)
+     */
+    public GridLines addColor(Color color) {
+        this.color.add(color);
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Color of the grid lines.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code "rgba(0, 0, 0, 0.1)"}
-	 * </p>
-	 */
-	public GridLines setColor(List<Color> color) {
-		this.color.clear();
-		if (color != null) {
-			this.color.addAll(color);
-		}
-		return this;
-	}
+    /**
+     * <p>
+     * Color of the grid lines.
+     * </p>
+     *
+     * <p>
+     * Default {@code "rgba(0, 0, 0, 0.1)"}
+     * </p>
+     */
+    public GridLines setColor(List<Color> color) {
+        this.color.clear();
+        if (color != null) {
+            this.color.addAll(color);
+        }
+        return this;
+    }
 
-	/**
-	 * @see #setLineWidth(List)
-	 */
-	public List<Integer> getLineWidth() {
-		return this.lineWidth;
-	}
+    /**
+     * @see #setLineWidth(List)
+     */
+    public List<Integer> getLineWidth() {
+        return this.lineWidth;
+    }
 
-	/**
-	 * @see #setLineWidth(List)
-	 */
-	public GridLines addColor(Integer lineWidth) {
-		this.lineWidth.add(lineWidth);
-		return this;
-	}
+    /**
+     * @see #setLineWidth(List)
+     */
+    public GridLines addColor(Integer lineWidth) {
+        this.lineWidth.add(lineWidth);
+        return this;
+    }
 
-	/**
-	 * <p>
-	 * Stroke width of grid lines
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 1}
-	 * </p>
-	 */
-	public GridLines setLineWidth(List<Integer> lineWidth) {
-		this.lineWidth.clear();
-		if (lineWidth != null) {
-			this.lineWidth.addAll(lineWidth);
-		}
-		return this;
-	}
+    /**
+     * <p>
+     * Stroke width of grid lines
+     * </p>
+     *
+     * <p>
+     * Default {@code 1}
+     * </p>
+     */
+    public GridLines setLineWidth(List<Integer> lineWidth) {
+        this.lineWidth.clear();
+        if (lineWidth != null) {
+            this.lineWidth.addAll(lineWidth);
+        }
+        return this;
+    }
 
-	/**
-	 * @see #setDrawBorder(Boolean)
-	 */
-	public Boolean getDrawBorder() {
-		return this.drawBorder;
-	}
+    /**
+     * @see #setDrawBorder(Boolean)
+     */
+    public Boolean getDrawBorder() {
+        return this.drawBorder;
+    }
 
-	/**
-	 * <p>
-	 * If true draw border on the edge of the chart
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code true}
-	 * </p>
-	 */
-	public GridLines setDrawBorder(Boolean drawBorder) {
-		this.drawBorder = drawBorder;
-		return this;
-	}
+    /**
+     * <p>
+     * If true draw border on the edge of the chart
+     * </p>
+     *
+     * <p>
+     * Default {@code true}
+     * </p>
+     */
+    public GridLines setDrawBorder(Boolean drawBorder) {
+        this.drawBorder = drawBorder;
+        return this;
+    }
 
-	/**
-	 * @see #setDrawOnChartArea(Boolean)
-	 */
-	public Boolean getDrawOnChartArea() {
-		return this.drawOnChartArea;
-	}
+    /**
+     * @see #setDrawOnChartArea(Boolean)
+     */
+    public Boolean getDrawOnChartArea() {
+        return this.drawOnChartArea;
+    }
 
-	/**
-	 * <p>
-	 * If true, draw lines on the chart area inside the axis lines. This is
-	 * useful when there are multiple axes and you need to control which grid
-	 * lines are drawn
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code true}
-	 * </p>
-	 */
-	public GridLines setDrawOnChartArea(Boolean drawOnChartArea) {
-		this.drawOnChartArea = drawOnChartArea;
-		return this;
-	}
+    /**
+     * <p>
+     * If true, draw lines on the chart area inside the axis lines. This is
+     * useful when there are multiple axes and you need to control which grid
+     * lines are drawn
+     * </p>
+     *
+     * <p>
+     * Default {@code true}
+     * </p>
+     */
+    public GridLines setDrawOnChartArea(Boolean drawOnChartArea) {
+        this.drawOnChartArea = drawOnChartArea;
+        return this;
+    }
 
-	/**
-	 * @see #setDrawTicks(Boolean)
-	 */
-	public Boolean getDrawTicks() {
-		return this.drawTicks;
-	}
+    /**
+     * @see #setDrawTicks(Boolean)
+     */
+    public Boolean getDrawTicks() {
+        return this.drawTicks;
+    }
 
-	/**
-	 * <p>
-	 * If true, draw lines beside the ticks in the axis area beside the chart.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code true}
-	 * </p>
-	 */
-	public GridLines setDrawTicks(Boolean drawTicks) {
-		this.drawTicks = drawTicks;
-		return this;
-	}
+    /**
+     * <p>
+     * If true, draw lines beside the ticks in the axis area beside the chart.
+     * </p>
+     *
+     * <p>
+     * Default {@code true}
+     * </p>
+     */
+    public GridLines setDrawTicks(Boolean drawTicks) {
+        this.drawTicks = drawTicks;
+        return this;
+    }
 
-	/**
-	 * @see #setTickMarkLength(Integer)
-	 */
-	public Integer getTickMarkLength() {
-		return this.tickMarkLength;
-	}
+    /**
+     * @see #setTickMarkLength(Integer)
+     */
+    public Integer getTickMarkLength() {
+        return this.tickMarkLength;
+    }
 
-	/**
-	 * <p>
-	 * Length in pixels that the grid lines will draw into the axis area.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 10}
-	 * </p>
-	 */
-	public GridLines setTickMarkLength(Integer tickMarkLength) {
-		this.tickMarkLength = tickMarkLength;
-		return this;
-	}
+    /**
+     * <p>
+     * Length in pixels that the grid lines will draw into the axis area.
+     * </p>
+     *
+     * <p>
+     * Default {@code 10}
+     * </p>
+     */
+    public GridLines setTickMarkLength(Integer tickMarkLength) {
+        this.tickMarkLength = tickMarkLength;
+        return this;
+    }
 
-	/**
-	 * @see #setZeroLineWidth(Integer)
-	 */
-	public Integer getZeroLineWidth() {
-		return this.zeroLineWidth;
-	}
+    /**
+     * @see #setZeroLineWidth(Integer)
+     */
+    public Integer getZeroLineWidth() {
+        return this.zeroLineWidth;
+    }
 
-	/**
-	 * <p>
-	 * Stroke width of the grid line for the first index (index 0).
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 1}
-	 * </p>
-	 */
-	public GridLines setZeroLineWidth(Integer zeroLineWidth) {
-		this.zeroLineWidth = zeroLineWidth;
-		return this;
-	}
+    /**
+     * <p>
+     * Stroke width of the grid line for the first index (index 0).
+     * </p>
+     *
+     * <p>
+     * Default {@code 1}
+     * </p>
+     */
+    public GridLines setZeroLineWidth(Integer zeroLineWidth) {
+        this.zeroLineWidth = zeroLineWidth;
+        return this;
+    }
 
-	/**
-	 * @see #setZeroLineColor(Color)
-	 */
-	public Color getZeroLineColor() {
-		return this.zeroLineColor;
-	}
+    /**
+     * @see #setZeroLineColor(Color)
+     */
+    public Color getZeroLineColor() {
+        return this.zeroLineColor;
+    }
 
-	/**
-	 * <p>
-	 * Stroke color of the grid line for the first index (index 0).
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code "rgba(0, 0, 0, 0.25)"}
-	 * </p>
-	 */
-	public GridLines setZeroLineColor(Color zeroLineColor) {
-		this.zeroLineColor = zeroLineColor;
-		return this;
-	}
+    /**
+     * <p>
+     * Stroke color of the grid line for the first index (index 0).
+     * </p>
+     *
+     * <p>
+     * Default {@code "rgba(0, 0, 0, 0.25)"}
+     * </p>
+     */
+    public GridLines setZeroLineColor(Color zeroLineColor) {
+        this.zeroLineColor = zeroLineColor;
+        return this;
+    }
 
-	/**
-	 * @see #setOffsetGridLines(Boolean)
-	 */
-	public Boolean getOffsetGridLines() {
-		return this.offsetGridLines;
-	}
+    /**
+     * @see #setOffsetGridLines(Boolean)
+     */
+    public Boolean getOffsetGridLines() {
+        return this.offsetGridLines;
+    }
 
-	/**
-	 * <p>
-	 * If true, labels are shifted to be between grid lines. This is used in the
-	 * bar chart.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code false}
-	 * </p>
-	 */
-	public GridLines setOffsetGridLines(Boolean offsetGridLines) {
-		this.offsetGridLines = offsetGridLines;
-		return this;
-	}
-
+    /**
+     * <p>
+     * If true, labels are shifted to be between grid lines. This is used in the
+     * bar chart.
+     * </p>
+     *
+     * <p>
+     * Default {@code false}
+     * </p>
+     */
+    public GridLines setOffsetGridLines(Boolean offsetGridLines) {
+        this.offsetGridLines = offsetGridLines;
+        return this;
+    }
 }

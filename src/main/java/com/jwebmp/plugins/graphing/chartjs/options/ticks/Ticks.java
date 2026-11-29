@@ -33,302 +33,302 @@ import com.jwebmp.plugins.graphing.chartjs.options.*;
  * axis.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class Ticks<T extends Ticks<T>> {
-	
 
-	/**
-	 * @see #setAutoSkip(Boolean)
-	 */
-	private Boolean autoSkip;
+    /**
+     * @see #setAutoSkip(Boolean)
+     */
+    private Boolean autoSkip;
 
-	/**
-	 * @see #setAutoSkipPadding(BigDecimal)
-	 */
-	private BigDecimal autoSkipPadding;
+    /**
+     * @see #setAutoSkipPadding(BigDecimal)
+     */
+    private BigDecimal autoSkipPadding;
 
-	/**
-	 * @see #setCallback(JavaScriptFunction)
-	 */
-	private JavaScriptFunction callback;
+    /**
+     * @see #setCallback(JavaScriptFunction)
+     */
+    private JavaScriptFunction callback;
 
-	/**
-	 * @see #setDisplay(Boolean)
-	 */
-	private Boolean display;
-	
-	private Font font;
+    /**
+     * @see #setDisplay(Boolean)
+     */
+    private Boolean display;
 
-	/**
-	 * @see #setLabelOffset(BigDecimal)
-	 */
-	private BigDecimal labelOffset;
+    private Font font;
 
-	/**
-	 * @see #setMaxRotation(BigDecimal)
-	 */
-	private BigDecimal maxRotation;
+    /**
+     * @see #setLabelOffset(BigDecimal)
+     */
+    private BigDecimal labelOffset;
 
-	/**
-	 * @see #setMinRotation(BigDecimal)
-	 */
-	private BigDecimal minRotation;
+    /**
+     * @see #setMaxRotation(BigDecimal)
+     */
+    private BigDecimal maxRotation;
 
-	/**
-	 * @see #setMirror(Boolean)
-	 */
-	private Boolean mirror;
+    /**
+     * @see #setMinRotation(BigDecimal)
+     */
+    private BigDecimal minRotation;
 
-	/**
-	 * @see #setPadding(BigDecimal)
-	 */
-	private BigDecimal padding;
+    /**
+     * @see #setMirror(Boolean)
+     */
+    private Boolean mirror;
 
-	/**
-	 * @see #setReverse(Boolean)
-	 */
-	private Boolean reverse;
+    /**
+     * @see #setPadding(BigDecimal)
+     */
+    private BigDecimal padding;
 
-	/**
-	 * @see #setAutoSkip(Boolean)
-	 */
-	public Boolean getAutoSkip() {
-		return this.autoSkip;
-	}
+    /**
+     * @see #setReverse(Boolean)
+     */
+    private Boolean reverse;
 
-	/**
-	 * <p>
-	 * If true, automatically calculates how many labels that can be shown and
-	 * hides labels accordingly. Turn it off to show all labels no matter what
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code true}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setAutoSkip(Boolean autoSkip) {
-		this.autoSkip = autoSkip;
-		return (T) this;
-	}
+    /**
+     * @see #setAutoSkip(Boolean)
+     */
+    public Boolean getAutoSkip() {
+        return this.autoSkip;
+    }
 
-	/**
-	 * @see #setAutoSkipPadding(BigDecimal)
-	 */
-	public BigDecimal getAutoSkipPadding() {
-		return autoSkipPadding;
-	}
+    /**
+     * <p>
+     * If true, automatically calculates how many labels that can be shown and
+     * hides labels accordingly. Turn it off to show all labels no matter what
+     * </p>
+     *
+     * <p>
+     * Default {@code true}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setAutoSkip(Boolean autoSkip) {
+        this.autoSkip = autoSkip;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Padding between the ticks on the horizontal axis when {@code autoSkip} is
-	 * enabled.
-	 * </p>
-	 * 
-	 * <p>
-	 * Note: Only applicable to horizontal scales.
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setAutoSkipPadding(BigDecimal autoSkipPadding) {
-		this.autoSkipPadding = autoSkipPadding;
-		return (T) this;
-	}
+    /**
+     * @see #setAutoSkipPadding(BigDecimal)
+     */
+    public BigDecimal getAutoSkipPadding() {
+        return autoSkipPadding;
+    }
 
-	/**
-	 * @see #setCallback(JavaScriptFunction)
-	 */
-	public JavaScriptFunction getCallback() {
-		return this.callback;
-	}
+    /**
+     * <p>
+     * Padding between the ticks on the horizontal axis when {@code autoSkip} is
+     * enabled.
+     * </p>
+     *
+     * <p>
+     * Note: Only applicable to horizontal scales.
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setAutoSkipPadding(BigDecimal autoSkipPadding) {
+        this.autoSkipPadding = autoSkipPadding;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Returns the string representation of the tick value as it should be
-	 * displayed on the chart. See callback section below.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code function(value) { return helpers.isArray(value) ? value :
-	 * '' + value; }}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setCallback(JavaScriptFunction callback) {
-		this.callback = callback;
-		return (T) this;
-	}
+    /**
+     * @see #setCallback(JavaScriptFunction)
+     */
+    public JavaScriptFunction getCallback() {
+        return this.callback;
+    }
 
-	/**
-	 * @see #setDisplay(Boolean)
-	 */
-	public Boolean getDisplay() {
-		return this.display;
-	}
+    /**
+     * <p>
+     * Returns the string representation of the tick value as it should be
+     * displayed on the chart. See callback section below.
+     * </p>
+     *
+     * <p>
+     * Default {@code function(value) { return helpers.isArray(value) ? value :
+     * '' + value; }}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setCallback(JavaScriptFunction callback) {
+        this.callback = callback;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * If true, show the ticks.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code true}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setDisplay(Boolean display) {
-		this.display = display;
-		return (T) this;
-	}
+    /**
+     * @see #setDisplay(Boolean)
+     */
+    public Boolean getDisplay() {
+        return this.display;
+    }
 
-	/**
-	 * @see #setLabelOffset(BigDecimal)
-	 */
-	public BigDecimal getLabelOffset() {
-		return this.labelOffset;
-	}
+    /**
+     * <p>
+     * If true, show the ticks.
+     * </p>
+     *
+     * <p>
+     * Default {@code true}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setDisplay(Boolean display) {
+        this.display = display;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Distance in pixels to offset the label from the centre point of the tick
-	 * (in the y direction for the x axis, and the x direction for the y axis).
-	 * Note: this can cause labels at the edges to be cropped by the edge of the
-	 * canvas
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 0}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setLabelOffset(BigDecimal labelOffset) {
-		this.labelOffset = labelOffset;
-		return (T) this;
-	}
+    /**
+     * @see #setLabelOffset(BigDecimal)
+     */
+    public BigDecimal getLabelOffset() {
+        return this.labelOffset;
+    }
 
-	/**
-	 * @see #setMaxRotation(BigDecimal)
-	 */
-	public BigDecimal getMaxRotation() {
-		return this.maxRotation;
-	}
+    /**
+     * <p>
+     * Distance in pixels to offset the label from the centre point of the tick
+     * (in the y direction for the x axis, and the x direction for the y axis).
+     * Note: this can cause labels at the edges to be cropped by the edge of the
+     * canvas
+     * </p>
+     *
+     * <p>
+     * Default {@code 0}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setLabelOffset(BigDecimal labelOffset) {
+        this.labelOffset = labelOffset;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Maximum rotation for tick labels when rotating to condense labels. Note:
-	 * Rotation doesn't occur until necessary. Note: Only applicable to
-	 * horizontal scales.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 90}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setMaxRotation(BigDecimal maxRotation) {
-		this.maxRotation = maxRotation;
-		return (T) this;
-	}
+    /**
+     * @see #setMaxRotation(BigDecimal)
+     */
+    public BigDecimal getMaxRotation() {
+        return this.maxRotation;
+    }
 
-	/**
-	 * @see #setMinRotation(BigDecimal)
-	 */
-	public BigDecimal getMinRotation() {
-		return this.minRotation;
-	}
+    /**
+     * <p>
+     * Maximum rotation for tick labels when rotating to condense labels. Note:
+     * Rotation doesn't occur until necessary. Note: Only applicable to
+     * horizontal scales.
+     * </p>
+     *
+     * <p>
+     * Default {@code 90}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setMaxRotation(BigDecimal maxRotation) {
+        this.maxRotation = maxRotation;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Minimum rotation for tick labels. Note: Only applicable to horizontal
-	 * scales.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 0}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setMinRotation(BigDecimal minRotation) {
-		this.minRotation = minRotation;
-		return (T) this;
-	}
+    /**
+     * @see #setMinRotation(BigDecimal)
+     */
+    public BigDecimal getMinRotation() {
+        return this.minRotation;
+    }
 
-	/**
-	 * @see #setMirror(Boolean)
-	 */
-	public Boolean getMirror() {
-		return this.mirror;
-	}
+    /**
+     * <p>
+     * Minimum rotation for tick labels. Note: Only applicable to horizontal
+     * scales.
+     * </p>
+     *
+     * <p>
+     * Default {@code 0}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setMinRotation(BigDecimal minRotation) {
+        this.minRotation = minRotation;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Flips tick labels around axis, displaying the labels inside the chart
-	 * instead of outside. Note: Only applicable to vertical scales.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code false}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setMirror(Boolean mirror) {
-		this.mirror = mirror;
-		return (T) this;
-	}
+    /**
+     * @see #setMirror(Boolean)
+     */
+    public Boolean getMirror() {
+        return this.mirror;
+    }
 
-	/**
-	 * @see #setPadding(BigDecimal)
-	 */
-	public BigDecimal getPadding() {
-		return this.padding;
-	}
+    /**
+     * <p>
+     * Flips tick labels around axis, displaying the labels inside the chart
+     * instead of outside. Note: Only applicable to vertical scales.
+     * </p>
+     *
+     * <p>
+     * Default {@code false}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setMirror(Boolean mirror) {
+        this.mirror = mirror;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Padding between the tick label and the axis. Note: Only applicable to
-	 * horizontal scales.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 10}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setPadding(BigDecimal padding) {
-		this.padding = padding;
-		return (T) this;
-	}
+    /**
+     * @see #setPadding(BigDecimal)
+     */
+    public BigDecimal getPadding() {
+        return this.padding;
+    }
 
-	/**
-	 * @see #setReverse(Boolean)
-	 */
-	public Boolean getReverse() {
-		return this.reverse;
-	}
+    /**
+     * <p>
+     * Padding between the tick label and the axis. Note: Only applicable to
+     * horizontal scales.
+     * </p>
+     *
+     * <p>
+     * Default {@code 10}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setPadding(BigDecimal padding) {
+        this.padding = padding;
+        return (T) this;
+    }
 
-	/**
-	 * <p>
-	 * Reverses order of tick labels.
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code false}
-	 * </p>
-	 */
-	@SuppressWarnings("unchecked")
-	public T setReverse(Boolean reverse) {
-		this.reverse = reverse;
-		return (T) this;
-	}
-	
-	public Font getFont()
-	{
-		return font;
-	}
-	
-	public Ticks<T> setFont(Font font)
-	{
-		this.font = font;
-		return this;
-	}
+    /**
+     * @see #setReverse(Boolean)
+     */
+    public Boolean getReverse() {
+        return this.reverse;
+    }
+
+    /**
+     * <p>
+     * Reverses order of tick labels.
+     * </p>
+     *
+     * <p>
+     * Default {@code false}
+     * </p>
+     */
+    @SuppressWarnings("unchecked")
+    public T setReverse(Boolean reverse) {
+        this.reverse = reverse;
+        return (T) this;
+    }
+
+    public Font getFont() {
+        return font;
+    }
+
+    public Ticks<T> setFont(Font font) {
+        this.font = font;
+        return this;
+    }
 }

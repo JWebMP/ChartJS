@@ -24,7 +24,8 @@ import com.jwebmp.plugins.graphing.chartjs.datapoint.ScatterDataPoint;
 import com.jwebmp.plugins.graphing.chartjs.dataset.ScatterLineDataset;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class ScatterLineData extends Data<ScatterLineData, ScatterLineDataset, ScatterDataPoint> {
-
-}
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class ScatterLineData extends Data<ScatterLineData, ScatterLineDataset, ScatterDataPoint> {}

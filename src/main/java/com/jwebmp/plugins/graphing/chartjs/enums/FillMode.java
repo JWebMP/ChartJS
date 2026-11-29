@@ -20,21 +20,19 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Locale;
 
 public enum FillMode {
+    ORIGIN,
+    START,
+    END;
 
-	ORIGIN,
-	START,
-	END;
+    private final String serialized;
 
-	private final String serialized;
+    private FillMode() {
+        this.serialized = name().toLowerCase(Locale.ENGLISH);
+    }
 
-	private FillMode() {
-		this.serialized = name().toLowerCase(Locale.ENGLISH);
-	}
-
-	@Override
-	@JsonValue
-	public String toString() {
-		return this.serialized;
-	}
-	
+    @Override
+    @JsonValue
+    public String toString() {
+        return this.serialized;
+    }
 }

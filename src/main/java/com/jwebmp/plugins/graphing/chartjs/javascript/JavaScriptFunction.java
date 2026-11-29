@@ -26,23 +26,22 @@ import tools.jackson.databind.annotation.JsonSerialize;
 @JsonSerialize(using = JavaScriptFunction.Serializer.class)
 public class JavaScriptFunction {
 
-	private final String function;
+    private final String function;
 
-	public JavaScriptFunction(String function) {
-		this.function = function;
-	}
+    public JavaScriptFunction(String function) {
+        this.function = function;
+    }
 
-	public String getFunction() {
-		return function;
-	}
+    public String getFunction() {
+        return function;
+    }
 
-	public static class Serializer extends ValueSerializer<JavaScriptFunction> {
+    public static class Serializer extends ValueSerializer<JavaScriptFunction> {
 
-		@Override
-		public void serialize(JavaScriptFunction value, JsonGenerator gen, SerializationContext serializers) throws JacksonException {
-			gen.writeRawValue(value.function);
-		}
-
-	}
-
+        @Override
+        public void serialize(JavaScriptFunction value, JsonGenerator gen, SerializationContext serializers)
+                throws JacksonException {
+            gen.writeRawValue(value.function);
+        }
+    }
 }

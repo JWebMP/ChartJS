@@ -23,116 +23,117 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class BubbleDataPoint {
 
-	/**
-	 * @see #setX(BigDecimal)
-	 */
-	private BigDecimal x;
+    /**
+     * @see #setX(BigDecimal)
+     */
+    private BigDecimal x;
 
-	/**
-	 * @see #setY(BigDecimal)
-	 */
-	private BigDecimal y;
+    /**
+     * @see #setY(BigDecimal)
+     */
+    private BigDecimal y;
 
-	/**
-	 * @see #setR(BigDecimal)
-	 */
-	private BigDecimal r;
+    /**
+     * @see #setR(BigDecimal)
+     */
+    private BigDecimal r;
 
-	public BubbleDataPoint() {
-	}
+    public BubbleDataPoint() {}
 
-	public BubbleDataPoint(BigDecimal x, BigDecimal y, BigDecimal r) {
-		this.x = x;
-		this.y = y;
-		this.r = r;
-	}
+    public BubbleDataPoint(BigDecimal x, BigDecimal y, BigDecimal r) {
+        this.x = x;
+        this.y = y;
+        this.r = r;
+    }
 
-	/**
-	 * @see #setX(BigDecimal)
-	 */
-	public BigDecimal getX() {
-		return x;
-	}
+    /**
+     * @see #setX(BigDecimal)
+     */
+    public BigDecimal getX() {
+        return x;
+    }
 
-	/**
-	 * X Value
-	 */
-	public BubbleDataPoint setX(int x) {
-		this.x = new BigDecimal(x);
-		return this;
-	}
-	
-	/**
-	 * X Value
-	 */
-	public BubbleDataPoint setX(double x) {
-		this.x = new BigDecimal(String.valueOf(x));
-		return this;
-	}
-	
-	/**
-	 * X Value
-	 */
-	public BubbleDataPoint setX(BigDecimal x) {
-		this.x = x;
-		return this;
-	}
+    /**
+     * X Value
+     */
+    public BubbleDataPoint setX(int x) {
+        this.x = new BigDecimal(x);
+        return this;
+    }
 
-	/**
-	 * @see #setY(BigDecimal)
-	 */
-	public BigDecimal getY() {
-		return y;
-	}
+    /**
+     * X Value
+     */
+    public BubbleDataPoint setX(double x) {
+        this.x = new BigDecimal(String.valueOf(x));
+        return this;
+    }
 
-	/**
-	 * @see #setY(BigDecimal)
-	 */
-	public BubbleDataPoint setY(int y) {
-		this.y = new BigDecimal(y);
-		return this;
-	}
+    /**
+     * X Value
+     */
+    public BubbleDataPoint setX(BigDecimal x) {
+        this.x = x;
+        return this;
+    }
 
-	/**
-	 * @see #setY(BigDecimal)
-	 */
-	public BubbleDataPoint setY(double y) {
-		this.y = new BigDecimal(String.valueOf(y));
-		return this;
-	}
+    /**
+     * @see #setY(BigDecimal)
+     */
+    public BigDecimal getY() {
+        return y;
+    }
 
-	/**
-	 * Y Value
-	 */
-	public BubbleDataPoint setY(BigDecimal y) {
-		this.y = y;
-		return this;
-	}
+    /**
+     * @see #setY(BigDecimal)
+     */
+    public BubbleDataPoint setY(int y) {
+        this.y = new BigDecimal(y);
+        return this;
+    }
 
-	/**
-	 * @see #setR(BigDecimal)
-	 */
-	public BigDecimal getR() {
-		return r;
-	}
+    /**
+     * @see #setY(BigDecimal)
+     */
+    public BubbleDataPoint setY(double y) {
+        this.y = new BigDecimal(String.valueOf(y));
+        return this;
+    }
 
-	/**
-	 * @see #setR(BigDecimal)
-	 */
-	public BubbleDataPoint setR(double r) {
-		this.r = new BigDecimal(String.valueOf(r));
-		return this;
-	}
+    /**
+     * Y Value
+     */
+    public BubbleDataPoint setY(BigDecimal y) {
+        this.y = y;
+        return this;
+    }
 
-	/**
-	 * Radius of bubble
-	 */
-	public BubbleDataPoint setR(BigDecimal r) {
-		this.r = r;
-		return this;
-	}
+    /**
+     * @see #setR(BigDecimal)
+     */
+    public BigDecimal getR() {
+        return r;
+    }
 
+    /**
+     * @see #setR(BigDecimal)
+     */
+    public BubbleDataPoint setR(double r) {
+        this.r = new BigDecimal(String.valueOf(r));
+        return this;
+    }
+
+    /**
+     * Radius of bubble
+     */
+    public BubbleDataPoint setR(BigDecimal r) {
+        this.r = r;
+        return this;
+    }
 }

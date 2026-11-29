@@ -25,9 +25,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.ALWAYS)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class ScatterDataPoint implements Serializable
-{
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class ScatterDataPoint implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -35,72 +37,58 @@ public class ScatterDataPoint implements Serializable
 
     private BigDecimal y;
 
-    public ScatterDataPoint()
-    {
-    }
+    public ScatterDataPoint() {}
 
-    public ScatterDataPoint(int x, int y)
-    {
+    public ScatterDataPoint(int x, int y) {
         setX(x);
         setY(y);
     }
 
-    public ScatterDataPoint(double x, double y)
-    {
+    public ScatterDataPoint(double x, double y) {
         setX(x);
         setY(y);
     }
 
-    public ScatterDataPoint(BigDecimal x, BigDecimal y)
-    {
+    public ScatterDataPoint(BigDecimal x, BigDecimal y) {
         setX(x);
         setY(y);
     }
 
-    public BigDecimal getX()
-    {
+    public BigDecimal getX() {
         return x;
     }
 
-    public ScatterDataPoint setX(int x)
-    {
+    public ScatterDataPoint setX(int x) {
         this.x = new BigDecimal(x);
         return this;
     }
 
-    public ScatterDataPoint setX(double x)
-    {
+    public ScatterDataPoint setX(double x) {
         this.x = new BigDecimal(String.valueOf(x));
         return this;
     }
 
-    public ScatterDataPoint setX(BigDecimal x)
-    {
+    public ScatterDataPoint setX(BigDecimal x) {
         this.x = x;
         return this;
     }
 
-    public BigDecimal getY()
-    {
+    public BigDecimal getY() {
         return y;
     }
 
-    public ScatterDataPoint setY(int y)
-    {
+    public ScatterDataPoint setY(int y) {
         this.y = new BigDecimal(y);
         return this;
     }
 
-    public ScatterDataPoint setY(double y)
-    {
+    public ScatterDataPoint setY(double y) {
         this.y = new BigDecimal(String.valueOf(y));
         return this;
     }
 
-    public ScatterDataPoint setY(BigDecimal y)
-    {
+    public ScatterDataPoint setY(BigDecimal y) {
         this.y = y;
         return this;
     }
-
 }

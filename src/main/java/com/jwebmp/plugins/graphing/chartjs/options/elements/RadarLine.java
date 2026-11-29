@@ -21,34 +21,36 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class RadarLine extends Line {
 
-	/**
-	 * @see #setLineTension(Float)
-	 */
-	private Float lineTension;
+    /**
+     * @see #setLineTension(Float)
+     */
+    private Float lineTension;
 
-	/**
-	 * @see #setLineTension(Float)
-	 */
-	public Float getLineTension() {
-		return lineTension;
-	}
+    /**
+     * @see #setLineTension(Float)
+     */
+    public Float getLineTension() {
+        return lineTension;
+    }
 
-	/**
-	 * <p>
-	 * Tension exhibited by lines when calculating splineCurve. Setting to 0
-	 * creates straight lines
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 0}
-	 * </p>
-	 */
-	public RadarLine setLineTension(Float lineTension) {
-		this.lineTension = lineTension;
-	    return this;
-	}
-
+    /**
+     * <p>
+     * Tension exhibited by lines when calculating splineCurve. Setting to 0
+     * creates straight lines
+     * </p>
+     *
+     * <p>
+     * Default {@code 0}
+     * </p>
+     */
+    public RadarLine setLineTension(Float lineTension) {
+        this.lineTension = lineTension;
+        return this;
+    }
 }

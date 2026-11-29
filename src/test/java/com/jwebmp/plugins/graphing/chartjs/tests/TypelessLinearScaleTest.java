@@ -19,31 +19,28 @@ import com.jwebmp.plugins.graphing.chartjs.options.ticks.LinearTicks;
  */
 public class TypelessLinearScaleTest {
 
-	@Test
-	public void typelessLinearScaleTest() throws IOException {
+    @Test
+    public void typelessLinearScaleTest() throws IOException {
 
-		LineDataset dataset = new LineDataset()
-				.setLabel("typelessLinearScaleTest")
-			//	.addData(65)
-			//	.addData(59)
-			//	.addData(80)
-				.setBorderWidth(1);
+        LineDataset dataset = new LineDataset()
+                .setLabel("typelessLinearScaleTest")
+                //	.addData(65)
+                //	.addData(59)
+                //	.addData(80)
+                .setBorderWidth(1);
 
-		LineData data = LineChart.data()
-				.addLabel("January")
-				.addLabel("February")
-				.addLabel("March")
-				.addDataset(dataset);
+        LineData data = LineChart.data()
+                .addLabel("January")
+                .addLabel("February")
+                .addLabel("March")
+                .addDataset(dataset);
 
-		LinearTicks ticks = new LinearTicks();
-		ticks.setFont(new Font().setStyle(FontStyle.BOLD));
-		LinearScale axis = new LinearScale().setTicks(ticks);
-		LinearScales scales = new LinearScales().addxAxis(axis);
-		LineOptions options = new LineOptions().setScales(scales);
+        LinearTicks ticks = new LinearTicks();
+        ticks.setFont(new Font().setStyle(FontStyle.BOLD));
+        LinearScale axis = new LinearScale().setTicks(ticks);
+        LinearScales scales = new LinearScales().addxAxis(axis);
+        LineOptions options = new LineOptions().setScales(scales);
 
-		Opener.inBrowser(new LineChart(data, options));
-
-	}
-	
-	
+        Opener.inBrowser(new LineChart(data, options));
+    }
 }

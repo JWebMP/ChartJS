@@ -27,40 +27,35 @@ import com.jwebmp.plugins.graphing.chartjs.options.ticks.LinearTicks;
 /**
  * Example code to demonstrate stack property as requested in
  * <a href="https://github.com/mdewilde/chart/issues/14">issue 14</a>
- * 
+ *
  */
 public class StackedBarTest extends ChartTest {
 
-	@Override
-	public Chart createChart() {
-		BarDataset dataset1 = new BarDataset()
-				.setLabel("First stack")
-				.setData(65, 59, 80)
-				.addBackgroundColors(Color.RED, Color.GREEN, Color.BLUE);
-		
-		BarDataset dataset2 = new BarDataset()
-				.setLabel("Second stack")
-				.setData(28, 45, 10)
-				.addBackgroundColors(Color.GREEN, Color.BLUE, Color.RED);
+    @Override
+    public Chart createChart() {
+        BarDataset dataset1 = new BarDataset()
+                .setLabel("First stack")
+                .setData(65, 59, 80)
+                .addBackgroundColors(Color.RED, Color.GREEN, Color.BLUE);
 
-		BarData data = new BarData()
-				.addLabels("First", "Second", "Third")
-				.addDataset(dataset1)
-				.addDataset(dataset2);
+        BarDataset dataset2 = new BarDataset()
+                .setLabel("Second stack")
+                .setData(28, 45, 10)
+                .addBackgroundColors(Color.GREEN, Color.BLUE, Color.RED);
 
-		LinearTicks ticks = new LinearTicks()
-				.setMin(20)
-				.setMax(100)
-				.setStepSize(5);
+        BarData data = new BarData()
+                .addLabels("First", "Second", "Third")
+                .addDataset(dataset1)
+                .addDataset(dataset2);
 
-		BarScale scale = new BarScale()
-				.addxAxes(BarScale.xAxis().setStacked(true))
-				.addyAxes(BarScale.yAxis().setTicks(ticks).setStacked(true));
+        LinearTicks ticks = new LinearTicks().setMin(20).setMax(100).setStepSize(5);
 
-		BarOptions options = new BarOptions()
-				.setScales(scale);
+        BarScale scale = new BarScale()
+                .addxAxes(BarScale.xAxis().setStacked(true))
+                .addyAxes(BarScale.yAxis().setTicks(ticks).setStacked(true));
 
-		return new BarChart(data, options);
-	}
+        BarOptions options = new BarOptions().setScales(scale);
 
+        return new BarChart(data, options);
+    }
 }

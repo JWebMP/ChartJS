@@ -21,55 +21,57 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class LogarithmicTicks extends Ticks<LogarithmicTicks> {
 
-	/**
-	 * @see #setMin(String)
-	 */
-	private String min;
+    /**
+     * @see #setMin(String)
+     */
+    private String min;
 
-	/**
-	 * @see #setMax(String)
-	 */
-	private String max;
+    /**
+     * @see #setMax(String)
+     */
+    private String max;
 
-	/**
-	 * @see #setMin(String)
-	 */
-	public String getMin() {
-		return min;
-	}
+    /**
+     * @see #setMin(String)
+     */
+    public String getMin() {
+        return min;
+    }
 
-	/**
-	 * The minimum item to display. Must be a value in the labels array.
-	 * 
-	 * @param min
-	 *            a {@link String} or {@code null}
-	 * @return this {@link LogarithmicTicks} instance for chaining
-	 */
-	public LogarithmicTicks setMin(String min) {
-		this.min = min;
-		return this;
-	}
+    /**
+     * The minimum item to display. Must be a value in the labels array.
+     *
+     * @param min
+     *            a {@link String} or {@code null}
+     * @return this {@link LogarithmicTicks} instance for chaining
+     */
+    public LogarithmicTicks setMin(String min) {
+        this.min = min;
+        return this;
+    }
 
-	/**
-	 * @see #setMax(String)
-	 */
-	public String getMax() {
-		return max;
-	}
+    /**
+     * @see #setMax(String)
+     */
+    public String getMax() {
+        return max;
+    }
 
-	/**
-	 * The maximum item to display. Must be a value in the labels array
-	 * 
-	 * @param max
-	 *            a {@link String} or {@code null}
-	 * @return this {@link LogarithmicTicks} instance for chaining
-	 */
-	public LogarithmicTicks setMax(String max) {
-		this.max = max;
-		return this;
-	}
-
+    /**
+     * The maximum item to display. Must be a value in the labels array
+     *
+     * @param max
+     *            a {@link String} or {@code null}
+     * @return this {@link LogarithmicTicks} instance for chaining
+     */
+    public LogarithmicTicks setMax(String max) {
+        this.max = max;
+        return this;
+    }
 }

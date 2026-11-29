@@ -24,44 +24,44 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
  * Arcs are used in the polar area, doughnut and pie charts.
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class ArcElements {
 
-	private Arc arc;
+    private Arc arc;
 
-	/**
-	 * No-arg constructor
-	 */
-	public ArcElements() {
-		
-	}
-	
-	/**
-	 * Constructor
-	 * 
-	 * @param arc
-	 *            {@link Arc} instance or {@code null}
-	 */
-	public ArcElements(Arc arc) {
-		this.arc = arc;
-	}
+    /**
+     * No-arg constructor
+     */
+    public ArcElements() {}
 
-	/**
-	 * @return {@link Arc} instance or {@code null} if not set
-	 * @see #setArc(Arc)
-	 */
-	public Arc getArc() {
-		return arc;
-	}
+    /**
+     * Constructor
+     *
+     * @param arc
+     *            {@link Arc} instance or {@code null}
+     */
+    public ArcElements(Arc arc) {
+        this.arc = arc;
+    }
 
-	/**
-	 * @param arc
-	 *            {@link Arc} instance or {@code null}
-	 * @return this {@link ArcElements} instance for chaining
-	 */
-	public ArcElements setArc(Arc arc) {
-		this.arc = arc;
-		return this;
-	}
+    /**
+     * @return {@link Arc} instance or {@code null} if not set
+     * @see #setArc(Arc)
+     */
+    public Arc getArc() {
+        return arc;
+    }
 
+    /**
+     * @param arc
+     *            {@link Arc} instance or {@code null}
+     * @return this {@link ArcElements} instance for chaining
+     */
+    public ArcElements setArc(Arc arc) {
+        this.arc = arc;
+        return this;
+    }
 }

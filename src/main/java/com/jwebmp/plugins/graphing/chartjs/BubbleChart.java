@@ -29,94 +29,95 @@ import com.jwebmp.plugins.graphing.chartjs.options.BubbleOptions;
 import com.jwebmp.plugins.graphing.chartjs.options.Options;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
 public class BubbleChart extends Chart<BubbleData, BubbleChart> {
 
-	private static final ObjectWriter WRITER = new ObjectMapper()
-			.writerWithDefaultPrettyPrinter()
-			.forType(BubbleChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(BubbleChart.class);
 
-	/**
-	 * Static factory, constructs an {@link Data} implementation appropriate for
-	 * a {@link BubbleChart}.
-	 * 
-	 * @return a new {@link BubbleData} instance
-	 */
-	public static BubbleData data() {
-		return new BubbleData();
-	}
+    /**
+     * Static factory, constructs an {@link Data} implementation appropriate for
+     * a {@link BubbleChart}.
+     *
+     * @return a new {@link BubbleData} instance
+     */
+    public static BubbleData data() {
+        return new BubbleData();
+    }
 
-	/**
-	 * Static factory, constructs an {@link Options} implementation appropriate
-	 * for a {@link BubbleChart}.
-	 * 
-	 * @return a new {@link BubbleOptions} instance
-	 */
-	public static BubbleOptions options() {
-		return new BubbleOptions();
-	}
+    /**
+     * Static factory, constructs an {@link Options} implementation appropriate
+     * for a {@link BubbleChart}.
+     *
+     * @return a new {@link BubbleOptions} instance
+     */
+    public static BubbleOptions options() {
+        return new BubbleOptions();
+    }
 
-	private final String type = "bubble";
+    private final String type = "bubble";
 
-	private BubbleData data;
+    private BubbleData data;
 
-	private BubbleOptions options;
+    private BubbleOptions options;
 
-	public BubbleChart() {
-	}
+    public BubbleChart() {}
 
-	public BubbleChart(BubbleData data) {
-		this.data = data;
-	}
+    public BubbleChart(BubbleData data) {
+        this.data = data;
+    }
 
-	public BubbleChart(BubbleData data, BubbleOptions options) {
-		this.data = data;
-		this.options = options;
-	}
+    public BubbleChart(BubbleData data, BubbleOptions options) {
+        this.data = data;
+        this.options = options;
+    }
 
-	public BubbleData getData() {
-		return data;
-	}
+    public BubbleData getData() {
+        return data;
+    }
 
-	public BubbleChart setData(BubbleData data) {
-		this.data = data;
-		return this;
-	}
+    public BubbleChart setData(BubbleData data) {
+        this.data = data;
+        return this;
+    }
 
-	public BubbleOptions getOptions() {
-		return options;
-	}
+    public BubbleOptions getOptions() {
+        return options;
+    }
 
-	public BubbleChart setOptions(BubbleOptions options) {
-		this.options = options;
-		return this;
-	}
+    public BubbleChart setOptions(BubbleOptions options) {
+        this.options = options;
+        return this;
+    }
 
-	@Override
-	public String getType() {
-		return type;
-	}
+    @Override
+    public String getType() {
+        return type;
+    }
 
-	@Override
-	public String toJson() {
-		try {
-			return WRITER.writeValueAsString(this);
-		} catch (JacksonException e) {
-			throw new RuntimeException(e);
-		}
-	}
+    @Override
+    public String toJson() {
+        try {
+            return WRITER.writeValueAsString(this);
+        } catch (JacksonException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-	/**
-	 * {@inheritDoc}
-	 * 
-	 * <p>
-	 * {@code BubbleChart} is drawable if at least one dataset has at least one
-	 * data point.
-	 * </p>
-	 */
-	@Override
-	public boolean isDrawable() {
-		return data != null && !data.getDatasets().isEmpty();
-	}
-
+    /**
+     * {@inheritDoc}
+     *
+     * <p>
+     * {@code BubbleChart} is drawable if at least one dataset has at least one
+     * data point.
+     * </p>
+     */
+    @Override
+    public boolean isDrawable() {
+        return data != null && !data.getDatasets().isEmpty();
+    }
 }

@@ -23,7 +23,8 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.jwebmp.plugins.graphing.chartjs.datapoint.ScatterDataPoint;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
-public class ScatterLineDataset extends BaseLineDataset<ScatterLineDataset, ScatterDataPoint>{
-
-}
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public class ScatterLineDataset extends BaseLineDataset<ScatterLineDataset, ScatterDataPoint> {}

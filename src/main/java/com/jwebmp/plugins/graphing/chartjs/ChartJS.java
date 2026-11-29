@@ -26,15 +26,12 @@ import java.util.List;
 @NgImportReference(value = "ViewChild", reference = "@angular/core")
 @NgImportReference(value = "HostListener", reference = "@angular/core")
 @NgImportReference(value = "Subscription", reference = "rxjs")
-
 @NgField("readonly subscription?: Subscription;")
 @NgField("readonly subscriptionDataSets?: Subscription;")
-
 @NgField("readonly handlerId :string;")
 @NgField("readonly datasetHandlerId :string;")
 @NgConstructorBody("this.datasetHandlerId = this.generateHandlerId();")
 @NgConstructorBody("this.handlerId = this.generateHandlerId();")
-
 @NgOnDestroy("this.subscription?.unsubscribe();")
 @NgOnDestroy("this.subscriptionDataSets?.unsubscribe();")
 @NgImportReference(value = "v4 as uuidv4", reference = "uuid")
@@ -50,7 +47,7 @@ import java.util.List;
                  Chart.instances[id].resize(1240, 350);
              }
          }
-        
+
          @HostListener('window:afterprint')
          afterPrintHandler() {
              for (let id in Chart.instances) {
@@ -61,16 +58,10 @@ import java.util.List;
         this.eventBusService.unregisterListener(this.listenerName, this.handlerId);
         this.eventBusService.unregisterListener(this.listenerName +'Datasets', this.datasetHandlerId);
         """)
-
-
 @NgImportReference(value = "BaseChartDirective", reference = "ng2-charts")
 @NgImportModule("BaseChartDirective")
-
 @NgComponentReference(EventBusService.class)
-@NgField("@ViewChild('chart')\n" +
-        "\t\tprivate chart! : BaseChartDirective;")
-
-
+@NgField("@ViewChild('chart')\n" + "\t\tprivate chart! : BaseChartDirective;")
 @NgField("readonly chartData = computed(()=>this.chartConfiguration()?.data);")
 @NgField("readonly chartOptions = computed(()=>this.chartConfiguration()?.options);")
 @NgField("readonly labels = computed(()=>this.chartConfiguration()?.data?.labels);")
@@ -80,7 +71,6 @@ import java.util.List;
 @NgImportReference(value = "ChartType", reference = "chart.js")
 @NgImportReference(value = "ChartEvent", reference = "chart.js")
 @NgSignal(type = "ChartConfiguration | undefined", referenceName = "chartConfiguration", value = "undefined")
-
 @NgConstructorBody("""
         this.subscription = this.eventBusService.listen(this.listenerName, this.handlerId)
               .subscribe({
@@ -153,7 +143,7 @@ import java.util.List;
             let found: boolean = false;
             let index: number = -1;
             let existingDataSet = undefined;
-        
+
             if (this.chart && this.chart.chart && this.chart.chart.config) {
                 if (this.chart.chart.data.datasets)
                     for (let i = 0; i < this.chart.chart.data.datasets.length; i++) {
@@ -173,7 +163,7 @@ import java.util.List;
                             if (this.labels() && this.chart.chart.config.data.labels) {
                                 for (let j = 0; j < labels.length; j++) {
                                     const labelPositionJ = labels[j];
-        
+
                                     for (let k = 0; k < this.chart.chart.config.data.labels?.length; k++) {
                                         const labelPositionK = this.chart.chart.config.data.labels[k];
                                         if (labelPositionJ == labelPositionK) {
@@ -199,14 +189,12 @@ import java.util.List;
                 }
             }
         }""")
-public abstract class ChartJS<D, O extends Chart<D, O>, J extends ChartJS<D, O, J>> extends Canvas<J> implements
-        INgComponent<J>
-{
+public abstract class ChartJS<D, O extends Chart<D, O>, J extends ChartJS<D, O, J>> extends Canvas<J>
+        implements INgComponent<J> {
     private Chart<D, O> options;
     private NgIf ngIfWrapper;
 
-    public ChartJS(String id)
-    {
+    public ChartJS(String id) {
         setID(id);
         addAttribute("#chart", "");
         addAttribute("baseChart", "");
@@ -219,10 +207,8 @@ public abstract class ChartJS<D, O extends Chart<D, O>, J extends ChartJS<D, O, 
     }
 
     @Override
-    protected StringBuilder renderHTML(int tabCount)
-    {
-        if (ngIfWrapper != null)
-        {
+    protected StringBuilder renderHTML(int tabCount) {
+        if (ngIfWrapper != null) {
             NgIf wrapper = ngIfWrapper;
             ngIfWrapper = null;
             wrapper.add(this);
@@ -234,26 +220,24 @@ public abstract class ChartJS<D, O extends Chart<D, O>, J extends ChartJS<D, O, 
         return super.renderHTML(tabCount);
     }
 
-    protected String getListenerName()
-    {
+    protected String getListenerName() {
         return getID();
     }
 
-    protected String getListenerNameDataSets()
-    {
+    protected String getListenerNameDataSets() {
         return getID() + "DataSets";
     }
 
     public abstract String getType();
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            addConfiguration(AnnotationUtils.getNgField("readonly chartType : ChartType = '" + getType() + "'",false,true));
-            addConfiguration(AnnotationUtils.getNgField("readonly listenerName = '" + getID() + "';",false,true));
-            addConfiguration(AnnotationUtils.getNgField("readonly clazzName = '%s';".formatted(getClass().getCanonicalName()),false,true));
+    protected void init() {
+        if (!isInitialized()) {
+            addConfiguration(
+                    AnnotationUtils.getNgField("readonly chartType : ChartType = '" + getType() + "'", false, true));
+            addConfiguration(AnnotationUtils.getNgField("readonly listenerName = '" + getID() + "';", false, true));
+            addConfiguration(AnnotationUtils.getNgField(
+                    "readonly clazzName = '%s';".formatted(getClass().getCanonicalName()), false, true));
 
             registerWebSocketListeners();
         }
@@ -262,14 +246,11 @@ public abstract class ChartJS<D, O extends Chart<D, O>, J extends ChartJS<D, O, 
 
     public abstract io.smallrye.mutiny.Uni<O> getInitialOptions();
 
-    protected void registerWebSocketListeners()
-    {
-        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerName()))
-        {
+    protected void registerWebSocketListeners() {
+        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerName())) {
             IGuicedWebSocket.addWebSocketMessageReceiver(new InitialOptionsReceiver(getListenerName(), getClass()));
         }
-        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameDataSets()))
-        {
+        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameDataSets())) {
             IGuicedWebSocket.addWebSocketMessageReceiver(new DataSetsReceiver(getListenerNameDataSets(), getClass()));
         }
     }
@@ -278,106 +259,79 @@ public abstract class ChartJS<D, O extends Chart<D, O>, J extends ChartJS<D, O, 
      * Server-side: provide initial chart data separately from options (optional), reactively.
      * If the emitted item is null, no data message will be sent unless the server pushes later.
      */
-    public io.smallrye.mutiny.Uni<Object> getInitialData()
-    {
-        return io.smallrye.mutiny.Uni.createFrom()
-                                     .nullItem();
+    public io.smallrye.mutiny.Uni<Object> getInitialData() {
+        return io.smallrye.mutiny.Uni.createFrom().nullItem();
     }
 
     @Override
-    public List<String> styles()
-    {
+    public List<String> styles() {
         List<String> out = INgComponent.super.styles();
-        out.add(":host {" +
-                "display: inline-block;" +
-                "position: relative;" +
-                "}");
+        out.add(":host {" + "display: inline-block;" + "position: relative;" + "}");
         return out;
     }
 
     @Override
-    public O getOptions()
-    {
+    public O getOptions() {
         return (O) options;
     }
 
-    public @org.jspecify.annotations.NonNull J setOptions(Chart<D, O> options)
-    {
+    public @org.jspecify.annotations.NonNull J setOptions(Chart<D, O> options) {
         this.options = options;
         return (J) this;
     }
 
-    protected static class InitialOptionsReceiver extends WebSocketAbstractCallReceiver<InitialOptionsReceiver>
-    {
+    protected static class InitialOptionsReceiver extends WebSocketAbstractCallReceiver<InitialOptionsReceiver> {
         private String listenerName;
         private Class<? extends ChartJS> actionClass;
 
-        public InitialOptionsReceiver()
-        {
-        }
+        public InitialOptionsReceiver() {}
 
-        public InitialOptionsReceiver(String listenerName, Class<? extends ChartJS> actionClass)
-        {
+        public InitialOptionsReceiver(String listenerName, Class<? extends ChartJS> actionClass) {
             this.listenerName = listenerName;
             this.actionClass = actionClass;
         }
 
         @Override
-        public String getMessageDirector()
-        {
+        public String getMessageDirector() {
             return listenerName;
         }
 
         @Override
-        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response)
-        {
-            return IGuiceContext.get(actionClass)
-                                .getInitialOptions()
-                                .onItem()
-                                .transform(options -> {
-                                    if (options == null)
-                                    {
-                                        return null;
-                                    }
-                                    response.addDataResponse(listenerName, (com.guicedee.modules.services.jsonrepresentation.IJsonRepresentation) options);
-                                    return response;
-                                });
+        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response) {
+            return IGuiceContext.get(actionClass).getInitialOptions().onItem().transform(options -> {
+                if (options == null) {
+                    return null;
+                }
+                response.addDataResponse(
+                        listenerName, (com.guicedee.modules.services.jsonrepresentation.IJsonRepresentation) options);
+                return response;
+            });
         }
     }
 
-    protected static class DataSetsReceiver extends WebSocketAbstractCallReceiver<DataSetsReceiver>
-    {
+    protected static class DataSetsReceiver extends WebSocketAbstractCallReceiver<DataSetsReceiver> {
         private String listenerName;
         private Class<? extends ChartJS> actionClass;
 
-        public DataSetsReceiver()
-        {
-        }
+        public DataSetsReceiver() {}
 
-        public DataSetsReceiver(String listenerName, Class<? extends ChartJS> actionClass)
-        {
+        public DataSetsReceiver(String listenerName, Class<? extends ChartJS> actionClass) {
             this.listenerName = listenerName;
             this.actionClass = actionClass;
         }
 
         @Override
-        public String getMessageDirector()
-        {
+        public String getMessageDirector() {
             return listenerName;
         }
 
         @Override
-        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response)
-        {
-            return IGuiceContext.get(actionClass)
-                                .getInitialData()
-                                .onItem()
-                                .transform(data -> {
-                                    DynamicData dd = new DynamicData().addData(data);
-                                    response.addDataResponse(listenerName, dd);
-                                    return response;
-                                });
+        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response) {
+            return IGuiceContext.get(actionClass).getInitialData().onItem().transform(data -> {
+                DynamicData dd = new DynamicData().addData(data);
+                response.addDataResponse(listenerName, dd);
+                return response;
+            });
         }
     }
-
 }

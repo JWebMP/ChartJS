@@ -27,73 +27,69 @@ import com.jwebmp.plugins.graphing.chartjs.options.BarOptions;
 import com.jwebmp.plugins.graphing.chartjs.tests.util.Opener;
 import com.jwebmp.plugins.graphing.chartjs.tests.util.TestFactory;
 
-
 import com.jwebmp.plugins.graphing.chartjs.options.scales.BarScale;
 import com.jwebmp.plugins.graphing.chartjs.options.ticks.LinearTicks;
 import org.junit.jupiter.api.Test;
 
 public class BarTest extends ChartTest {
 
-	@Override
-	public Chart createChart() {
-		BarChart chart = new BarChart();
-		chart.setData(TestFactory.newBarData());
-		chart.setOptions(TestFactory.randomInstance(BarOptions.class));
-		System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
-		return chart;
-	}
+    @Override
+    public Chart createChart() {
+        BarChart chart = new BarChart();
+        chart.setData(TestFactory.newBarData());
+        chart.setOptions(TestFactory.randomInstance(BarOptions.class));
+        System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
+        return chart;
+    }
 
-	/**
-	 * Create the example chart found at
-	 * <a href="http://www.chartjs.org/docs/#bar-chart-example-usage">Chart.js
-	 * </a> web site
-	 * 
-	 * @throws IOException
-	 */
-	@Test
-	public void createExampleChart() throws IOException {
-		Opener.inBrowser(createExampleBarChart());
-	}
+    /**
+     * Create the example chart found at
+     * <a href="http://www.chartjs.org/docs/#bar-chart-example-usage">Chart.js
+     * </a> web site
+     *
+     * @throws IOException
+     */
+    @Test
+    public void createExampleChart() throws IOException {
+        Opener.inBrowser(createExampleBarChart());
+    }
 
-	/**
-	 * Create the example chart found at
-	 * <a href="http://www.chartjs.org/docs/#bar-chart-example-usage">Chart.js
-	 * </a> web site horizontally
-	 * 
-	 * @throws IOException
-	 */
-	@Test
-	public void createHorizontalExampleChart() throws IOException {
-		BarChart barChart = createExampleBarChart();
-		barChart.setHorizontal();
-		Opener.inBrowser(barChart);
-	}
+    /**
+     * Create the example chart found at
+     * <a href="http://www.chartjs.org/docs/#bar-chart-example-usage">Chart.js
+     * </a> web site horizontally
+     *
+     * @throws IOException
+     */
+    @Test
+    public void createHorizontalExampleChart() throws IOException {
+        BarChart barChart = createExampleBarChart();
+        barChart.setHorizontal();
+        Opener.inBrowser(barChart);
+    }
 
-	private BarChart createExampleBarChart() {
-		BarDataset dataset = new BarDataset()
-				.setLabel("sample chart")
-				.setData(65, 59, 80, 81, 56, 55, 40)
-				.addBackgroundColors(Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW, Color.ORANGE, Color.GRAY, Color.BLACK)
-				.addBorderColors(Color.GREEN, Color.RED, Color.YELLOW, Color.BLUE, Color.GRAY, Color.ORANGE, Color.WHITE)
-				.setBorderWidth(2);
+    private BarChart createExampleBarChart() {
+        BarDataset dataset = new BarDataset()
+                .setLabel("sample chart")
+                .setData(65, 59, 80, 81, 56, 55, 40)
+                .addBackgroundColors(
+                        Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW, Color.ORANGE, Color.GRAY, Color.BLACK)
+                .addBorderColors(
+                        Color.GREEN, Color.RED, Color.YELLOW, Color.BLUE, Color.GRAY, Color.ORANGE, Color.WHITE)
+                .setBorderWidth(2);
 
-		BarData data = new BarData()
-				.addLabels("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-				.addDataset(dataset);
+        BarData data = new BarData()
+                .addLabels("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+                .addDataset(dataset);
 
-		LinearTicks ticks = new LinearTicks()
-				.setMin(20)
-				.setMax(100)
-				.setStepSize(5);
+        LinearTicks ticks = new LinearTicks().setMin(20).setMax(100).setStepSize(5);
 
-		BarScale scale = new BarScale()
-				.addxAxes(BarScale.xAxis().setBarThickness(new BigDecimal(50)))
-				.addyAxes(BarScale.yAxis().setTicks(ticks));
+        BarScale scale = new BarScale()
+                .addxAxes(BarScale.xAxis().setBarThickness(new BigDecimal(50)))
+                .addyAxes(BarScale.yAxis().setTicks(ticks));
 
-		BarOptions options = new BarOptions()
-				.setScales(scale);
+        BarOptions options = new BarOptions().setScales(scale);
 
-		return new BarChart(data, options);
-	}
-
+        return new BarChart(data, options);
+    }
 }

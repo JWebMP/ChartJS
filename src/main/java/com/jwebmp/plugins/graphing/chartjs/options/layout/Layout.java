@@ -20,61 +20,58 @@ package com.jwebmp.plugins.graphing.chartjs.options.layout;
  */
 public class Layout {
 
-	private Object padding;
+    private Object padding;
 
-	public Object getPadding() {
-		return padding;
-	}
+    public Object getPadding() {
+        return padding;
+    }
 
-	/**
-	 * No-arg constructor
-	 */
-	public Layout() {
-		
-	}
-	
-	/**
-	 * Constructor
-	 * 
-	 * @param padding
-	 *            {@link Integer} or {@code null}
-	 */
-	public Layout(Integer padding) {
-		this.padding = padding;
-	}
-	
-	/**
-	 * Constructor
-	 * 
-	 * @param padding
-	 *            {@link Padding} or [@code null}
-	 */
-	public Layout(Padding padding) {
-		this.padding = padding;
-	}
+    /**
+     * No-arg constructor
+     */
+    public Layout() {}
 
-	/**
-	 * Using an {@link Integer} sets the padding globally for all sides of the
-	 * chart (left, top, right, bottom).
-	 * 
-	 * @param padding
-	 *            {@link Integer} or {@code null}
-	 */
-	public Layout setPadding(Integer padding) {
-		this.padding = padding;
-		return this;
-	}
+    /**
+     * Constructor
+     *
+     * @param padding
+     *            {@link Integer} or {@code null}
+     */
+    public Layout(Integer padding) {
+        this.padding = padding;
+    }
 
-	/**
-	 * Using a {@link Padding} instance allows specifying 4 padding properties
-	 * separately.
-	 * 
-	 * @param padding
-	 *            {@link Padding} or [@code null}
-	 */
-	public Layout setPadding(Padding padding) {
-		this.padding = padding;
-		return this;
-	}
+    /**
+     * Constructor
+     *
+     * @param padding
+     *            {@link Padding} or [@code null}
+     */
+    public Layout(Padding padding) {
+        this.padding = padding;
+    }
 
+    /**
+     * Using an {@link Integer} sets the padding globally for all sides of the
+     * chart (left, top, right, bottom).
+     *
+     * @param padding
+     *            {@link Integer} or {@code null}
+     */
+    public Layout setPadding(Integer padding) {
+        this.padding = padding;
+        return this;
+    }
+
+    /**
+     * Using a {@link Padding} instance allows specifying 4 padding properties
+     * separately.
+     *
+     * @param padding
+     *            {@link Padding} or [@code null}
+     */
+    public Layout setPadding(Padding padding) {
+        this.padding = padding;
+        return this;
+    }
 }

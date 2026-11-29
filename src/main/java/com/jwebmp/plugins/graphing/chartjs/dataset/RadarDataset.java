@@ -26,92 +26,94 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class RadarDataset extends PointDataset<RadarDataset, BigDecimal> {
 
-	/**
-	 * @see #setHitRadius(List)
-	 */
-	private final List<Integer> hitRadius = new ArrayList<>();
+    /**
+     * @see #setHitRadius(List)
+     */
+    private final List<Integer> hitRadius = new ArrayList<>();
 
-	/**
-	 * @see #setHitRadius(List)
-	 */
-	public List<Integer> getHitRadius() {
-		return this.hitRadius;
-	}
+    /**
+     * @see #setHitRadius(List)
+     */
+    public List<Integer> getHitRadius() {
+        return this.hitRadius;
+    }
 
-	/**
-	 * @see #setHitRadius(List)
-	 */
-	public RadarDataset addHitRadius(Integer hitRadius) {
-		this.hitRadius.add(hitRadius);
-		return this;
-	}
+    /**
+     * @see #setHitRadius(List)
+     */
+    public RadarDataset addHitRadius(Integer hitRadius) {
+        this.hitRadius.add(hitRadius);
+        return this;
+    }
 
-	/**
-	 * The pixel size of the non-displayed point that reacts to mouse events
-	 */
-	public RadarDataset setHitRadius(List<Integer> hitRadius) {
-		this.hitRadius.clear();
-		if (hitRadius != null) {
-			this.hitRadius.addAll(hitRadius);
-		}
-		return this;
-	}
+    /**
+     * The pixel size of the non-displayed point that reacts to mouse events
+     */
+    public RadarDataset setHitRadius(List<Integer> hitRadius) {
+        this.hitRadius.clear();
+        if (hitRadius != null) {
+            this.hitRadius.addAll(hitRadius);
+        }
+        return this;
+    }
 
-	/**
-	 * Sets the backing data list to the argument, replacing any data already
-	 * added or set
-	 * 
-	 * @param data
-	 *            The data to plot in a line
-	 */
-	public RadarDataset setData(int... data) {
-		clearData();
-		if (data != null) {
-			for (int i = 0; i < data.length; i++) {
-				this.data.add(new BigDecimal(data[i]));
-			}
-		}
-		return this;
-	}
+    /**
+     * Sets the backing data list to the argument, replacing any data already
+     * added or set
+     *
+     * @param data
+     *            The data to plot in a line
+     */
+    public RadarDataset setData(int... data) {
+        clearData();
+        if (data != null) {
+            for (int i = 0; i < data.length; i++) {
+                this.data.add(new BigDecimal(data[i]));
+            }
+        }
+        return this;
+    }
 
-	/**
-	 * Sets the backing data list to the argument, replacing any data already
-	 * added or set
-	 * 
-	 * @param data
-	 *            The data to plot in a line
-	 */
-	public RadarDataset setData(double... data) {
-		clearData();
-		if (data != null) {
-			for (int i = 0; i < data.length; i++) {
-				this.data.add(new BigDecimal(String.valueOf(data[i])));
-			}
-		}
-		return this;
-	}
+    /**
+     * Sets the backing data list to the argument, replacing any data already
+     * added or set
+     *
+     * @param data
+     *            The data to plot in a line
+     */
+    public RadarDataset setData(double... data) {
+        clearData();
+        if (data != null) {
+            for (int i = 0; i < data.length; i++) {
+                this.data.add(new BigDecimal(String.valueOf(data[i])));
+            }
+        }
+        return this;
+    }
 
-	/**
-	 * Add the data point to this {@code Dataset}
-	 * 
-	 * @see #setData(Collection)
-	 */
-	public RadarDataset addData(int data) {
-		this.data.add(new BigDecimal(data));
-		return this;
-	}
+    /**
+     * Add the data point to this {@code Dataset}
+     *
+     * @see #setData(Collection)
+     */
+    public RadarDataset addData(int data) {
+        this.data.add(new BigDecimal(data));
+        return this;
+    }
 
-	/**
-	 * Add the data point to this {@code Dataset}
-	 *
-	 * @see #setData(Collection)
-	 */
-	public RadarDataset addData(double data) {
-		this.data.add(new BigDecimal(String.valueOf(data)));
-		return this;
-	}
-
+    /**
+     * Add the data point to this {@code Dataset}
+     *
+     * @see #setData(Collection)
+     */
+    public RadarDataset addData(double data) {
+        this.data.add(new BigDecimal(String.valueOf(data)));
+        return this;
+    }
 }

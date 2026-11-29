@@ -25,13 +25,15 @@ import com.jwebmp.plugins.graphing.chartjs.dataset.*;
 import com.jwebmp.plugins.graphing.chartjs.options.*;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public class MixedChart extends Chart<Data, MixedChart>
-{
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
+public class MixedChart extends Chart<Data, MixedChart> {
 
-    private static final ObjectWriter WRITER = new ObjectMapper()
-            .writerWithDefaultPrettyPrinter()
-            .forType(MixedChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(MixedChart.class);
 
     /**
      * Static factory, constructs an {@link Data} implementation appropriate for
@@ -39,8 +41,7 @@ public class MixedChart extends Chart<Data, MixedChart>
      *
      * @return a new {@link BarData} instance
      */
-    public static Data data()
-    {
+    public static Data data() {
         return new BarData();
     }
 
@@ -50,8 +51,7 @@ public class MixedChart extends Chart<Data, MixedChart>
      *
      * @return a new {@link BarOptions} instance
      */
-    public static Options options()
-    {
+    public static Options options() {
         return new BarOptions();
     }
 
@@ -62,40 +62,31 @@ public class MixedChart extends Chart<Data, MixedChart>
 
     private Options<?> options;
 
-    public MixedChart()
-    {
-    }
+    public MixedChart() {}
 
-
-    public MixedChart(Data data)
-    {
+    public MixedChart(Data data) {
         this.data = data;
     }
 
-    public MixedChart(Data data, Options<?> options)
-    {
+    public MixedChart(Data data, Options<?> options) {
         this.data = data;
         this.options = options;
     }
 
-    public Data getData()
-    {
+    public Data getData() {
         return data;
     }
 
-    public MixedChart setData(Data data)
-    {
+    public MixedChart setData(Data data) {
         this.data = data;
         return this;
     }
 
-    public Options getOptions()
-    {
+    public Options getOptions() {
         return options;
     }
 
-    public MixedChart setOptions(Options options)
-    {
+    public MixedChart setOptions(Options options) {
         this.options = options;
         return this;
     }
@@ -111,8 +102,7 @@ public class MixedChart extends Chart<Data, MixedChart>
      * @return this {@link MixedChart} for method chaining
      * @see #setVertical()
      */
-    public MixedChart setHorizontal()
-    {
+    public MixedChart setHorizontal() {
         this.vertical = false;
         return this;
     }
@@ -121,8 +111,7 @@ public class MixedChart extends Chart<Data, MixedChart>
      * @return true if this {@code BarChart} is set to be drawn horizontally
      * @see #setHorizontal()
      */
-    public boolean isHorizontal()
-    {
+    public boolean isHorizontal() {
         return !this.vertical;
     }
 
@@ -137,8 +126,7 @@ public class MixedChart extends Chart<Data, MixedChart>
      * @return this {@link MixedChart} for method chaining
      * @see #setHorizontal()
      */
-    public MixedChart setVertical()
-    {
+    public MixedChart setVertical() {
         this.vertical = true;
         return this;
     }
@@ -147,27 +135,21 @@ public class MixedChart extends Chart<Data, MixedChart>
      * @return true if this {@code BarChart} is set to be drawn vertically
      * @see #setVertical()
      */
-    public boolean isVertical()
-    {
+    public boolean isVertical() {
         return this.vertical;
     }
 
     @Override
     @JsonProperty("type")
-    public String getType()
-    {
+    public String getType() {
         return this.vertical ? "bar" : "horizontalBar";
     }
 
     @Override
-    public String toJson()
-    {
-        try
-        {
+    public String toJson() {
+        try {
             return WRITER.writeValueAsString(this);
-        }
-        catch (JacksonException e)
-        {
+        } catch (JacksonException e) {
             throw new RuntimeException(e);
         }
     }
@@ -190,53 +172,44 @@ public class MixedChart extends Chart<Data, MixedChart>
      * @return true if this {@link MixedChart} is drawable in its current state
      */
     @Override
-    public boolean isDrawable()
-    {
-        if (data.getLabels()
-                .isEmpty())
-        {
+    public boolean isDrawable() {
+        if (data.getLabels().isEmpty()) {
             return false;
         }
         boolean sufficientData = false;
-        for (Dataset dataset : data.getDatasets())
-        {
-			/*if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID())) {
-				return false;
-			}
-			if (dataset.getYAxisID() != null && !hasYAxisWithId(dataset.getYAxisID())) {
-				return false;
-			}*/
-            if (dataset.getData()
-                    .size() > 0)
-            {
+        for (Dataset dataset : data.getDatasets()) {
+            /*if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID())) {
+                return false;
+            }
+            if (dataset.getYAxisID() != null && !hasYAxisWithId(dataset.getYAxisID())) {
+                return false;
+            }*/
+            if (dataset.getData().size() > 0) {
                 sufficientData = true;
             }
         }
         return sufficientData;
     }
 
-    private boolean hasXAxisWithId(String id)
-    {
-		/*if (options != null && options.getScales() != null && options.getScales().getxAxes() != null) {
-			for (XAxis<LinearTicks> xAxis : options.getScales().getxAxes()) {
-				if (id.equals(xAxis.getId())) {
-					return true;
-				}
-			}
-		}*/
+    private boolean hasXAxisWithId(String id) {
+        /*if (options != null && options.getScales() != null && options.getScales().getxAxes() != null) {
+            for (XAxis<LinearTicks> xAxis : options.getScales().getxAxes()) {
+                if (id.equals(xAxis.getId())) {
+                    return true;
+                }
+            }
+        }*/
         return true;
     }
 
-    private boolean hasYAxisWithId(String id)
-    {
-		/*if (options != null && options.getScales() != null && options.getScales().getyAxes() != null) {
-			for (YAxis<LinearTicks> yAxis : options.getScales().getyAxes()) {
-				if (id.equals(yAxis.getId())) {
-					return true;
-				}
-			}
-		}*/
+    private boolean hasYAxisWithId(String id) {
+        /*if (options != null && options.getScales() != null && options.getScales().getyAxes() != null) {
+            for (YAxis<LinearTicks> yAxis : options.getScales().getyAxes()) {
+                if (id.equals(yAxis.getId())) {
+                    return true;
+                }
+            }
+        }*/
         return true;
     }
-
 }

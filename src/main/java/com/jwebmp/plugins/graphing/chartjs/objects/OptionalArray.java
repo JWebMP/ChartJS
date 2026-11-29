@@ -31,30 +31,29 @@ import tools.jackson.databind.annotation.JsonSerialize;
 @JsonSerialize(using = OptionalArray.Serializer.class)
 public class OptionalArray<E> extends ArrayList<E> {
 
-	private static final long serialVersionUID = 1470940649764L;
+    private static final long serialVersionUID = 1470940649764L;
 
-	public static class Serializer<T> extends ValueSerializer<OptionalArray<T>> {
+    public static class Serializer<T> extends ValueSerializer<OptionalArray<T>> {
 
-		@Override
-		public boolean isEmpty(SerializationContext provider, OptionalArray<T> value) {
-			return value == null || value.isEmpty();
-		}
+        @Override
+        public boolean isEmpty(SerializationContext provider, OptionalArray<T> value) {
+            return value == null || value.isEmpty();
+        }
 
-		@Override
-		public void serialize(OptionalArray<T> value, JsonGenerator jgen, SerializationContext provider) throws JacksonException {
-			if (value != null && !value.isEmpty()) {
-				if (value.size() == 1) {
-					jgen.writePOJO(value.get(0));
-				} else {
-					jgen.writeStartArray();
-					for (T t : value) {
-						jgen.writePOJO(t);
-					}
-					jgen.writeEndArray();
-				}
-			}
-		}
-
-	}
-
+        @Override
+        public void serialize(OptionalArray<T> value, JsonGenerator jgen, SerializationContext provider)
+                throws JacksonException {
+            if (value != null && !value.isEmpty()) {
+                if (value.size() == 1) {
+                    jgen.writePOJO(value.get(0));
+                } else {
+                    jgen.writeStartArray();
+                    for (T t : value) {
+                        jgen.writePOJO(t);
+                    }
+                    jgen.writeEndArray();
+                }
+            }
+        }
+    }
 }

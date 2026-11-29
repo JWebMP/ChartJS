@@ -31,131 +31,136 @@ import com.jwebmp.plugins.graphing.chartjs.options.Options;
 import com.jwebmp.plugins.graphing.chartjs.options.scales.LinearScale;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public class LineChart extends Chart<LineData,LineChart> {
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
+public class LineChart extends Chart<LineData, LineChart> {
 
-	private static final ObjectWriter WRITER = new ObjectMapper()
-			.writerWithDefaultPrettyPrinter()
-			.forType(LineChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(LineChart.class);
 
-	/**
-	 * Static factory, constructs an {@link Data} implementation appropriate
-	 * for a {@link LineChart}.
-	 * 
-	 * @return a new {@link LineData} instance
-	 */
-	public static LineData data() {
-		return new LineData();
-	}
+    /**
+     * Static factory, constructs an {@link Data} implementation appropriate
+     * for a {@link LineChart}.
+     *
+     * @return a new {@link LineData} instance
+     */
+    public static LineData data() {
+        return new LineData();
+    }
 
-	/**
-	 * Static factory, constructs an {@link Options} implementation appropriate
-	 * for a {@link LineChart}.
-	 * 
-	 * @return a new {@link LineOptions} instance
-	 */
-	public static LineOptions options() {
-		return new LineOptions();
-	}
+    /**
+     * Static factory, constructs an {@link Options} implementation appropriate
+     * for a {@link LineChart}.
+     *
+     * @return a new {@link LineOptions} instance
+     */
+    public static LineOptions options() {
+        return new LineOptions();
+    }
 
-	private final String type = "line";
+    private final String type = "line";
 
-	private LineData data;
+    private LineData data;
 
-	private LineOptions options;
+    private LineOptions options;
 
-	public LineChart() {
-	}
+    public LineChart() {}
 
-	public LineChart(LineData data) {
-		this.data = data;
-	}
+    public LineChart(LineData data) {
+        this.data = data;
+    }
 
-	public LineChart(LineData data, LineOptions options) {
-		this.data = data;
-		this.options = options;
-	}
+    public LineChart(LineData data, LineOptions options) {
+        this.data = data;
+        this.options = options;
+    }
 
-	@Override
-	public String getType() {
-		return type;
-	}
+    @Override
+    public String getType() {
+        return type;
+    }
 
-	public LineData getData() {
-		return data;
-	}
+    public LineData getData() {
+        return data;
+    }
 
-	public LineChart setData(LineData data) {
-		this.data = data;
-		return this;
-	}
+    public LineChart setData(LineData data) {
+        this.data = data;
+        return this;
+    }
 
-	public LineOptions getOptions() {
-		return options;
-	}
+    public LineOptions getOptions() {
+        return options;
+    }
 
-	public LineChart setOptions(LineOptions options) {
-		this.options = options;
-		return this;
-	}
+    public LineChart setOptions(LineOptions options) {
+        this.options = options;
+        return this;
+    }
 
-	@Override
-	public String toJson() {
-		try {
-			return WRITER.writeValueAsString(this);
-		} catch (JacksonException e) {
-			throw new RuntimeException(e);
-		}
-	}
-	
-	/**
-	 * {@inheritDoc}
-	 * 
-	 * <p>
-	 * {@code LineChart} is drawable if at least one dataset has at least one
-	 * data point.<br>
-	 * If an xAxisID is set on a dataset, an xAxis scale must exist with that id.
-	 * <br>
-	 * If an yAxisID is set on a dataset, a yAxis scale must exist with that id.
-	 * </p>
-	 */
-	@Override
-	public boolean isDrawable() {
-		boolean sufficientData = false;
-		for (LineDataset dataset : data.getDatasets()) {
-			if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID())) {
-				return false;
-			}
-			if (dataset.getYAxisID() != null && !hasYAxisWithId(dataset.getYAxisID())) {
-				return false;
-			}
-			if (dataset.getData().size() > 0) {
-				sufficientData = true;
-			}
-		}
-		return sufficientData;
-	}
-	
-	private boolean hasXAxisWithId(String id) {
-		if (options != null && options.getScales() != null && options.getScales().getxAxes() != null) {
-			for (LinearScale xAxis : options.getScales().getxAxes()) {
-				if (id.equals(xAxis.getId())) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
-	
-	private boolean hasYAxisWithId(String id) {
-		if (options != null && options.getScales() != null && options.getScales().getyAxes() != null) {
-			for (LinearScale yAxis : options.getScales().getyAxes()) {
-				if (id.equals(yAxis.getId())) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+    @Override
+    public String toJson() {
+        try {
+            return WRITER.writeValueAsString(this);
+        } catch (JacksonException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>
+     * {@code LineChart} is drawable if at least one dataset has at least one
+     * data point.<br>
+     * If an xAxisID is set on a dataset, an xAxis scale must exist with that id.
+     * <br>
+     * If an yAxisID is set on a dataset, a yAxis scale must exist with that id.
+     * </p>
+     */
+    @Override
+    public boolean isDrawable() {
+        boolean sufficientData = false;
+        for (LineDataset dataset : data.getDatasets()) {
+            if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID())) {
+                return false;
+            }
+            if (dataset.getYAxisID() != null && !hasYAxisWithId(dataset.getYAxisID())) {
+                return false;
+            }
+            if (dataset.getData().size() > 0) {
+                sufficientData = true;
+            }
+        }
+        return sufficientData;
+    }
+
+    private boolean hasXAxisWithId(String id) {
+        if (options != null
+                && options.getScales() != null
+                && options.getScales().getxAxes() != null) {
+            for (LinearScale xAxis : options.getScales().getxAxes()) {
+                if (id.equals(xAxis.getId())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean hasYAxisWithId(String id) {
+        if (options != null
+                && options.getScales() != null
+                && options.getScales().getyAxes() != null) {
+            for (LinearScale yAxis : options.getScales().getyAxes()) {
+                if (id.equals(yAxis.getId())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

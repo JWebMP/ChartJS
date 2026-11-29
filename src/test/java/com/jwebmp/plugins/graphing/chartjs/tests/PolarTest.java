@@ -21,14 +21,13 @@ import com.jwebmp.plugins.graphing.chartjs.options.PolarOptions;
 import com.jwebmp.plugins.graphing.chartjs.tests.util.TestFactory;
 
 public class PolarTest extends ChartTest {
-	
-	@Override
-	public Chart createChart() {
-		PolarChart chart = new PolarChart();
-		chart.setData(TestFactory.newPolarData());
-		chart.setOptions(TestFactory.randomInstance(PolarOptions.class));
-		System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
-		return chart;
-	}
 
+    @Override
+    public Chart createChart() {
+        PolarChart chart = new PolarChart();
+        chart.setData(TestFactory.newPolarData());
+        chart.setOptions(TestFactory.randomInstance(PolarOptions.class));
+        System.out.println("Chart is" + (chart.isDrawable() ? " " : " NOT ") + "drawable");
+        return chart;
+    }
 }

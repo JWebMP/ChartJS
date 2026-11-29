@@ -30,55 +30,51 @@ import com.jwebmp.plugins.graphing.chartjs.options.layout.Padding;
 
 public class LayoutTest {
 
-	private BarChart createBarChart() {
-		
-		BarDataset dataset = new BarDataset()
-			.addData(213)
-			.addBackgroundColor(Color.LIGHT_BLUE)
-			.addData(1515)
-			.addBackgroundColor(Color.LIGHT_SALMON)
-			.addData(-135)
-			.addBackgroundColor(Color.LIGHT_YELLOW);
-		
-		BarData data = new BarData()
-				.addDataset(dataset)
-				.addLabel("one")
-				.addLabel("two")
-				.addLabel("three");
-		
-		return new BarChart(data, new BarOptions());
+    private BarChart createBarChart() {
 
-	}
-	
-	private BarChart createIntegerChart() {
-		
-		BarChart chart = createBarChart();
-		chart.getOptions().setLayout(new Layout(150));
-		return chart;
+        BarDataset dataset = new BarDataset()
+                .addData(213)
+                .addBackgroundColor(Color.LIGHT_BLUE)
+                .addData(1515)
+                .addBackgroundColor(Color.LIGHT_SALMON)
+                .addData(-135)
+                .addBackgroundColor(Color.LIGHT_YELLOW);
 
-	}
-	
-	private BarChart createPaddingChart() {
+        BarData data = new BarData()
+                .addDataset(dataset)
+                .addLabel("one")
+                .addLabel("two")
+                .addLabel("three");
 
-		Padding padding = new Padding();
-		padding.setTop(0);
-		padding.setRight(15);
-		padding.setBottom(250);
-		padding.setLeft(100);
-		
-		BarChart chart = createBarChart();
-		chart.getOptions().setLayout(new Layout(padding));
-		return chart;
+        return new BarChart(data, new BarOptions());
+    }
 
-	}
-	
-	/**
-	 * @throws IOException
-	 */
-	@Test
-	public void createExampleChart() throws IOException {
-		Opener.inBrowser(createIntegerChart());
-		Opener.inBrowser(createPaddingChart());
-	}
+    private BarChart createIntegerChart() {
 
+        BarChart chart = createBarChart();
+        chart.getOptions().setLayout(new Layout(150));
+        return chart;
+    }
+
+    private BarChart createPaddingChart() {
+
+        Padding padding = new Padding();
+        padding.setTop(0);
+        padding.setRight(15);
+        padding.setBottom(250);
+        padding.setLeft(100);
+
+        BarChart chart = createBarChart();
+        chart.getOptions().setLayout(new Layout(padding));
+        return chart;
+    }
+
+    /**
+     * @throws IOException
+     */
+    @Test
+    public void createExampleChart() throws IOException {
+        Opener.inBrowser(createIntegerChart());
+        Opener.inBrowser(createPaddingChart());
+    }
 }

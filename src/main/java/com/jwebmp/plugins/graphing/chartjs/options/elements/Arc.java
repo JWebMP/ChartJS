@@ -32,85 +32,87 @@ import com.jwebmp.plugins.graphing.chartjs.color.Color;
  * </p>
  */
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class Arc {
 
-	/**
-	 * @see #setBackgroundColor(Color)
-	 */
-	private Color backgroundColor;
+    /**
+     * @see #setBackgroundColor(Color)
+     */
+    private Color backgroundColor;
 
-	/**
-	 * @see #setBorderColor(Color)
-	 */
-	private Color borderColor;
+    /**
+     * @see #setBorderColor(Color)
+     */
+    private Color borderColor;
 
-	/**
-	 * @see #setBorderWidth(Integer)
-	 */
-	private Integer borderWidth;
+    /**
+     * @see #setBorderWidth(Integer)
+     */
+    private Integer borderWidth;
 
-	/**
-	 * @see #setBackgroundColor(Color)
-	 */
-	public Color getBackgroundColor() {
-		return this.backgroundColor;
-	}
+    /**
+     * @see #setBackgroundColor(Color)
+     */
+    public Color getBackgroundColor() {
+        return this.backgroundColor;
+    }
 
-	/**
-	 * <p>
-	 * Default fill color for arcs. Inherited from the global default
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 'rgba(0,0,0,0.1)'}
-	 * </p>
-	 */
-	public Arc setBackgroundColor(Color backgroundColor) {
-		this.backgroundColor = backgroundColor;
-		return this;
-	}
+    /**
+     * <p>
+     * Default fill color for arcs. Inherited from the global default
+     * </p>
+     *
+     * <p>
+     * Default {@code 'rgba(0,0,0,0.1)'}
+     * </p>
+     */
+    public Arc setBackgroundColor(Color backgroundColor) {
+        this.backgroundColor = backgroundColor;
+        return this;
+    }
 
-	/**
-	 * @see #setBorderColor(Color)
-	 */
-	public Color getBorderColor() {
-		return this.borderColor;
-	}
+    /**
+     * @see #setBorderColor(Color)
+     */
+    public Color getBorderColor() {
+        return this.borderColor;
+    }
 
-	/**
-	 * <p>
-	 * Default stroke color for arcs
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code '#fff'}
-	 * </p>
-	 */
-	public Arc setBorderColor(Color borderColor) {
-		this.borderColor = borderColor;
-		return this;
-	}
+    /**
+     * <p>
+     * Default stroke color for arcs
+     * </p>
+     *
+     * <p>
+     * Default {@code '#fff'}
+     * </p>
+     */
+    public Arc setBorderColor(Color borderColor) {
+        this.borderColor = borderColor;
+        return this;
+    }
 
-	/**
-	 * @see #setBorderWidth(Integer)
-	 */
-	public Integer getBorderWidth() {
-		return this.borderWidth;
-	}
+    /**
+     * @see #setBorderWidth(Integer)
+     */
+    public Integer getBorderWidth() {
+        return this.borderWidth;
+    }
 
-	/**
-	 * <p>
-	 * Default stroke width for arcs
-	 * </p>
-	 * 
-	 * <p>
-	 * Default {@code 2}
-	 * </p>
-	 */
-	public Arc setBorderWidth(Integer borderWidth) {
-		this.borderWidth = borderWidth;
-		return this;
-	}
-
+    /**
+     * <p>
+     * Default stroke width for arcs
+     * </p>
+     *
+     * <p>
+     * Default {@code 2}
+     * </p>
+     */
+    public Arc setBorderWidth(Integer borderWidth) {
+        this.borderWidth = borderWidth;
+        return this;
+    }
 }

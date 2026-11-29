@@ -21,51 +21,53 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
 public class PieAnimation extends Animation<PieAnimation> {
 
-	/**
-	 * Default {@code true}
-	 * 
-	 * @see #setAnimateRotate(Boolean)
-	 */
-	private Boolean animateRotate;
+    /**
+     * Default {@code true}
+     *
+     * @see #setAnimateRotate(Boolean)
+     */
+    private Boolean animateRotate;
 
-	/**
-	 * Default {@code true}
-	 * 
-	 * @see #setAnimateScale(Boolean)
-	 */
-	private Boolean animateScale;
+    /**
+     * Default {@code true}
+     *
+     * @see #setAnimateScale(Boolean)
+     */
+    private Boolean animateScale;
 
-	/**
-	 * @see #setAnimateRotate(Boolean)
-	 */
-	public Boolean getAnimateRotate() {
-	    return this.animateRotate;
-	}
+    /**
+     * @see #setAnimateRotate(Boolean)
+     */
+    public Boolean getAnimateRotate() {
+        return this.animateRotate;
+    }
 
-	/**
-	 * If true, will animate the rotation of the chart.
-	 */
-	public PieAnimation setAnimateRotate(Boolean animateRotate) {
-	    this.animateRotate = animateRotate;
-	    return this;
-	}
+    /**
+     * If true, will animate the rotation of the chart.
+     */
+    public PieAnimation setAnimateRotate(Boolean animateRotate) {
+        this.animateRotate = animateRotate;
+        return this;
+    }
 
-	/**
-	 * @see #setAnimateScale(Boolean)
-	 */
-	public Boolean getAnimateScale() {
-	    return this.animateScale;
-	}
+    /**
+     * @see #setAnimateScale(Boolean)
+     */
+    public Boolean getAnimateScale() {
+        return this.animateScale;
+    }
 
-	/**
-	 * If true, will animate scaling the chart.
-	 */
-	public PieAnimation setAnimateScale(Boolean animateScale) {
-	    this.animateScale = animateScale;
-	    return this;
-	}
-
+    /**
+     * If true, will animate scaling the chart.
+     */
+    public PieAnimation setAnimateScale(Boolean animateScale) {
+        this.animateScale = animateScale;
+        return this;
+    }
 }

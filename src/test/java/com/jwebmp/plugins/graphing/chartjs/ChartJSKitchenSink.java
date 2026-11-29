@@ -5,12 +5,9 @@ import com.jwebmp.core.base.angular.client.services.interfaces.*;
 import com.jwebmp.core.base.html.*;
 
 @NgComponent("chartjs-kitchen-sink")
-public class ChartJSKitchenSink extends DivSimple<ChartJSKitchenSink>
-        implements INgComponent<ChartJSKitchenSink>
-{
+public class ChartJSKitchenSink extends DivSimple<ChartJSKitchenSink> implements INgComponent<ChartJSKitchenSink> {
 
-    public ChartJSKitchenSink()
-    {
+    public ChartJSKitchenSink() {
         add(new ChartJSComp());
         add(new ChartJSLineComp());
         add(new ChartJSMixedComp());

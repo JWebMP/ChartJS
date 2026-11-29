@@ -30,99 +30,100 @@ import com.jwebmp.plugins.graphing.chartjs.options.Options;
 import com.jwebmp.plugins.graphing.chartjs.options.PieOptions;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public class PieChart extends Chart<PieData,PieChart> {
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
+public class PieChart extends Chart<PieData, PieChart> {
 
-	private static final ObjectWriter WRITER = new ObjectMapper()
-			.writerWithDefaultPrettyPrinter()
-			.forType(PieChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(PieChart.class);
 
-	/**
-	 * Static factory, constructs an {@link Data} implementation appropriate
-	 * for a {@link PieChart}.
-	 * 
-	 * @return a new {@link PieData} instance
-	 */
-	public static PieData data() {
-		return new PieData();
-	}
+    /**
+     * Static factory, constructs an {@link Data} implementation appropriate
+     * for a {@link PieChart}.
+     *
+     * @return a new {@link PieData} instance
+     */
+    public static PieData data() {
+        return new PieData();
+    }
 
-	/**
-	 * Static factory, constructs an {@link Options} implementation appropriate
-	 * for a {@link PieChart}.
-	 * 
-	 * @return a new {@link PieOptions} instance
-	 */
-	public static PieOptions options() {
-		return new PieOptions();
-	}
+    /**
+     * Static factory, constructs an {@link Options} implementation appropriate
+     * for a {@link PieChart}.
+     *
+     * @return a new {@link PieOptions} instance
+     */
+    public static PieOptions options() {
+        return new PieOptions();
+    }
 
-	private final String type = "pie";
+    private final String type = "pie";
 
-	private PieData data;
+    private PieData data;
 
-	private PieOptions options;
+    private PieOptions options;
 
-	public PieChart() {
-	}
+    public PieChart() {}
 
-	public PieChart(PieData data) {
-		this.data = data;
-	}
+    public PieChart(PieData data) {
+        this.data = data;
+    }
 
-	public PieChart(PieData data, PieOptions options) {
-		this.data = data;
-		this.options = options;
-	}
+    public PieChart(PieData data, PieOptions options) {
+        this.data = data;
+        this.options = options;
+    }
 
-	public PieData getData() {
-		return data;
-	}
+    public PieData getData() {
+        return data;
+    }
 
-	public PieChart setData(PieData data) {
-		this.data = data;
-		return this;
-	}
+    public PieChart setData(PieData data) {
+        this.data = data;
+        return this;
+    }
 
-	public PieOptions getOptions() {
-		return options;
-	}
+    public PieOptions getOptions() {
+        return options;
+    }
 
-	public PieChart setOptions(PieOptions options) {
-		this.options = options;
-		return this;
-	}
+    public PieChart setOptions(PieOptions options) {
+        this.options = options;
+        return this;
+    }
 
-	@Override
-	public String getType() {
-		return type;
-	}
+    @Override
+    public String getType() {
+        return type;
+    }
 
-	@Override
-	public String toJson() {
-		try {
-			return WRITER.writeValueAsString(this);
-		} catch (JacksonException e) {
-			throw new RuntimeException(e);
-		}
-	}
-	
-	/**
-	 * {@inheritDoc}
-	 * 
-	 * <p>
-	 * {@code PieChart} is drawable if at least one dataset has at least one
-	 * data point.
-	 * </p>
-	 */
-	@Override
-	public boolean isDrawable() {
-		for (PieDataset dataset : data.getDatasets()) {
-			if (dataset.getData().size() > 1) {
-				return true;
-			}
-		}
-		return false;
-	}
+    @Override
+    public String toJson() {
+        try {
+            return WRITER.writeValueAsString(this);
+        } catch (JacksonException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>
+     * {@code PieChart} is drawable if at least one dataset has at least one
+     * data point.
+     * </p>
+     */
+    @Override
+    public boolean isDrawable() {
+        for (PieDataset dataset : data.getDatasets()) {
+            if (dataset.getData().size() > 1) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

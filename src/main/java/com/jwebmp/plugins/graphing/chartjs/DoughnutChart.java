@@ -29,94 +29,95 @@ import com.jwebmp.plugins.graphing.chartjs.options.DoughnutOptions;
 import com.jwebmp.plugins.graphing.chartjs.options.Options;
 
 @JsonInclude(Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, isGetterVisibility = Visibility.NONE)
-public class DoughnutChart extends Chart<DoughnutData,DoughnutChart> {
+@JsonAutoDetect(
+        fieldVisibility = Visibility.ANY,
+        getterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE)
+public class DoughnutChart extends Chart<DoughnutData, DoughnutChart> {
 
-	private static final ObjectWriter WRITER = new ObjectMapper()
-			.writerWithDefaultPrettyPrinter()
-			.forType(DoughnutChart.class);
+    private static final ObjectWriter WRITER =
+            new ObjectMapper().writerWithDefaultPrettyPrinter().forType(DoughnutChart.class);
 
-	/**
-	 * Static factory, constructs an {@link Data} implementation appropriate
-	 * for a {@link DoughnutChart}.
-	 * 
-	 * @return a new {@link DoughnutData} instance
-	 */
-	public static DoughnutData data() {
-		return new DoughnutData();
-	}
+    /**
+     * Static factory, constructs an {@link Data} implementation appropriate
+     * for a {@link DoughnutChart}.
+     *
+     * @return a new {@link DoughnutData} instance
+     */
+    public static DoughnutData data() {
+        return new DoughnutData();
+    }
 
-	/**
-	 * Static factory, constructs an {@link Options} implementation appropriate
-	 * for a {@link DoughnutChart}.
-	 * 
-	 * @return a new {@link DoughnutOptions} instance
-	 */
-	public static DoughnutOptions options() {
-		return new DoughnutOptions();
-	}
+    /**
+     * Static factory, constructs an {@link Options} implementation appropriate
+     * for a {@link DoughnutChart}.
+     *
+     * @return a new {@link DoughnutOptions} instance
+     */
+    public static DoughnutOptions options() {
+        return new DoughnutOptions();
+    }
 
-	private final String type = "doughnut";
+    private final String type = "doughnut";
 
-	private DoughnutData data;
+    private DoughnutData data;
 
-	private DoughnutOptions options;
+    private DoughnutOptions options;
 
-	public DoughnutChart() {
-	}
+    public DoughnutChart() {}
 
-	public DoughnutChart(DoughnutData data) {
-		this.data = data;
-	}
+    public DoughnutChart(DoughnutData data) {
+        this.data = data;
+    }
 
-	public DoughnutChart(DoughnutData data, DoughnutOptions options) {
-		this.data = data;
-		this.options = options;
-	}
+    public DoughnutChart(DoughnutData data, DoughnutOptions options) {
+        this.data = data;
+        this.options = options;
+    }
 
-	public DoughnutData getData() {
-		return data;
-	}
+    public DoughnutData getData() {
+        return data;
+    }
 
-	public DoughnutChart setData(DoughnutData data) {
-		this.data = data;
-		return this;
-	}
+    public DoughnutChart setData(DoughnutData data) {
+        this.data = data;
+        return this;
+    }
 
-	public DoughnutOptions getOptions() {
-		return options;
-	}
+    public DoughnutOptions getOptions() {
+        return options;
+    }
 
-	public DoughnutChart setOptions(DoughnutOptions options) {
-		this.options = options;
-		return this;
-	}
+    public DoughnutChart setOptions(DoughnutOptions options) {
+        this.options = options;
+        return this;
+    }
 
-	@Override
-	public String getType() {
-		return type;
-	}
+    @Override
+    public String getType() {
+        return type;
+    }
 
-	@Override
-	public String toJson() {
-		try {
-			return WRITER.writeValueAsString(this);
-		} catch (JacksonException e) {
-			throw new RuntimeException(e);
-		}
-	}
+    @Override
+    public String toJson() {
+        try {
+            return WRITER.writeValueAsString(this);
+        } catch (JacksonException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-	/**
-	 * {@inheritDoc}
-	 * 
-	 * <p>
-	 * {@code DoughnutChart} is drawable if at least one dataset has at least
-	 * one data point.
-	 * </p>
-	 */
-	@Override
-	public boolean isDrawable() {
-		return data != null && !data.getDatasets().isEmpty();
-	}
-
+    /**
+     * {@inheritDoc}
+     *
+     * <p>
+     * {@code DoughnutChart} is drawable if at least one dataset has at least
+     * one data point.
+     * </p>
+     */
+    @Override
+    public boolean isDrawable() {
+        return data != null && !data.getDatasets().isEmpty();
+    }
 }
