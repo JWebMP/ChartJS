@@ -15,6 +15,8 @@
 */
 package com.jwebmp.plugins.graphing.chartjs.tests.util;
 
+import com.jwebmp.plugins.graphing.chartjs.datapoint.YDataPoint;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -244,8 +246,7 @@ public class TestFactory {
         LineDataset dataset = randomInstance(LineDataset.class);
         for (Entry<String, BigDecimal> entry : Generator.generateData().entrySet()) {
             data.addLabel(entry.getKey());
-            // dataset.addData(entry.getValue())
-            ;
+            dataset.addData(new YDataPoint<>(entry.getValue()));
         }
         data.addDataset(dataset);
         return data;
@@ -309,7 +310,7 @@ public class TestFactory {
         data.addDataset(dataset);
         for (Entry<String, BigDecimal> entry : Generator.generateData().entrySet()) {
             data.addLabel(entry.getKey());
-            // dataset.addData(entry.getValue());
+            dataset.addData(entry.getValue().doubleValue());
             dataset.addBackgroundColor(Color.random());
             dataset.addBorderColor(Color.random());
             dataset.addBorderSkipped(any(BorderSkipped.class));

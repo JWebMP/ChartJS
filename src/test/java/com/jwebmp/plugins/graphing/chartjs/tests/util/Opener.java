@@ -38,10 +38,17 @@ public class Opener {
             throw new IllegalArgumentException("chart is not drawable");
         }
 
+        String json = chart.toJson();
+        if (json == null || json.isBlank()) {
+            throw new IllegalStateException("chart produced no JSON");
+        }
+        if (!Boolean.getBoolean("chartjs.tests.openBrowser")) {
+            return;
+        }
         File tmp = File.createTempFile("chart_test_", ".html");
 
         PrintWriter out = new PrintWriter(tmp);
-        out.write(createWebPage(chart.getType(), chart.toJson()));
+        out.write(createWebPage(chart.getType(), json));
         out.close();
 
         Desktop.getDesktop().browse(tmp.toURI());

@@ -24,9 +24,7 @@ public class TypelessLinearScaleTest {
 
         LineDataset dataset = new LineDataset()
                 .setLabel("typelessLinearScaleTest")
-                //	.addData(65)
-                //	.addData(59)
-                //	.addData(80)
+                .setData(65d, 59d, 80d)
                 .setBorderWidth(1);
 
         LineData data = LineChart.data()
