@@ -15,28 +15,50 @@
 */
 package com.jwebmp.plugins.graphing.chartjs.tests;
 
-import java.io.IOException;
-
-import com.jwebmp.plugins.graphing.chartjs.Chart;
 import com.jwebmp.plugins.graphing.chartjs.PieChart;
 import com.jwebmp.plugins.graphing.chartjs.color.Color;
 import com.jwebmp.plugins.graphing.chartjs.data.PieData;
 import com.jwebmp.plugins.graphing.chartjs.dataset.PieDataset;
 import com.jwebmp.plugins.graphing.chartjs.options.Legend;
 import com.jwebmp.plugins.graphing.chartjs.options.PieOptions;
-import com.jwebmp.plugins.graphing.chartjs.tests.util.Opener;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.BooleanNode;
+import tools.jackson.databind.node.StringNode;
 
-/**
- * Test for issue #5
- *
- * https://github.com/mdewilde/chart/issues/5
- */
-public class LegendPositionTest extends ChartTest {
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
-    @Override
-    public Chart createChart() {
+public class LegendPositionTest {
 
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+    @Test
+    public void serializesVisibleBottomLegend() {
+        JsonNode legend = serializedLegend(new Legend().setDisplay(true).setPosition(Legend.Position.BOTTOM));
+
+        assertEquals(BooleanNode.TRUE, legend.get("display"));
+        assertEquals(StringNode.valueOf("bottom"), legend.get("position"));
+    }
+
+    @Test
+    public void serializesHiddenLeftLegend() {
+        JsonNode legend = serializedLegend(new Legend().setDisplay(false).setPosition(Legend.Position.LEFT));
+
+        assertEquals(BooleanNode.FALSE, legend.get("display"));
+        assertEquals(StringNode.valueOf("left"), legend.get("position"));
+    }
+
+    @Test
+    public void omitsUnsetLegendPosition() {
+        JsonNode legend = serializedLegend(new Legend().setDisplay(true));
+
+        assertEquals(BooleanNode.TRUE, legend.get("display"));
+        assertFalse(legend.has("position"), "Unset legend position should be omitted");
+    }
+
+    private static JsonNode serializedLegend(Legend legend) {
         PieDataset dataset = new PieDataset()
                 .addData(12)
                 .addBackgroundColor(Color.RED)
@@ -44,43 +66,9 @@ public class LegendPositionTest extends ChartTest {
                 .addBackgroundColor(Color.GREEN)
                 .addData(1)
                 .addBackgroundColor(Color.BLUE);
-
         PieData data = new PieData().addDataset(dataset).addLabels("first", "second", "third");
-
-        Legend legend = new Legend().setDisplay(true).setPosition(Legend.Position.BOTTOM);
-
         PieChart chart = new PieChart(data, new PieOptions().setLegend(legend));
 
-        return chart;
-    }
-
-    @Test
-    public void createExampleChart() throws IOException {
-        Opener.inBrowser(createChart());
-    }
-
-    @Test
-    public void leftLegend() throws IOException {
-        PieDataset dataset = new PieDataset()
-                .addData(12)
-                .addBackgroundColor(Color.RED)
-                .addData(19)
-                .addBackgroundColor(Color.GREEN)
-                .addData(1)
-                .addBackgroundColor(Color.BLUE);
-
-        PieData data = new PieData().addDataset(dataset).addLabels("first", "second", "third");
-
-        Legend legend = new Legend().setDisplay(true).setPosition(Legend.Position.LEFT);
-
-        PieChart chart = new PieChart(data, new PieOptions().setLegend(legend));
-
-        Opener.inBrowser(chart);
-
-        legend = new Legend().setDisplay(true).setPosition(Legend.Position.RIGHT);
-
-        chart = new PieChart(data, new PieOptions().setLegend(legend));
-
-        Opener.inBrowser(chart);
+        return MAPPER.readTree(chart.toJson()).at("/options/legend");
     }
 }
