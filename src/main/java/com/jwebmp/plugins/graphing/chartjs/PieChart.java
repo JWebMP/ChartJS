@@ -119,6 +119,9 @@ public class PieChart extends Chart<PieData, PieChart> {
      */
     @Override
     public boolean isDrawable() {
+        if (data == null) {
+            return false;
+        }
         for (PieDataset dataset : data.getDatasets()) {
             if (dataset.getData().size() > 1) {
                 return true;

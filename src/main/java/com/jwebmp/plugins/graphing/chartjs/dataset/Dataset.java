@@ -36,9 +36,9 @@ public abstract class Dataset<T extends Dataset<T, O>, O> implements Serializabl
         return type;
     }
 
-    public Dataset<T, O> setType(String type) {
+    public T setType(String type) {
         this.type = type;
-        return this;
+        return (T) this;
     }
 
     /**

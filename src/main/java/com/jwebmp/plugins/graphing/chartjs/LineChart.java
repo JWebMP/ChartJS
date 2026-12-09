@@ -123,6 +123,9 @@ public class LineChart extends Chart<LineData, LineChart> {
      */
     @Override
     public boolean isDrawable() {
+        if (data == null) {
+            return false;
+        }
         boolean sufficientData = false;
         for (LineDataset dataset : data.getDatasets()) {
             if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID())) {

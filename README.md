@@ -31,10 +31,10 @@ new Chart(ctx, json);
 
 ### Compatibility
 
-Chart.js | Chart.java
------------- | -------------
-1.x | 0.9.x
-2.x | 2.x
+This module declares `chart.js` `^4.6.3` and `ng2-charts` `^11.0.0` for the JWebMP Angular build. Chart.js 4 places
+legend, title and tooltip configuration under `options.plugins`; the options model mirrors those settings there, and
+horizontal bar charts are emitted as `type: "bar"` with `options.indexAxis: "y"`. The scale axis model
+(`xAxes` / `yAxes` arrays) still follows the Chart.js 2 shape and should be reviewed before relying on it with Chart.js 4.
 
 ### Test
 See example charts by running the included unit tests:
@@ -42,21 +42,14 @@ See example charts by running the included unit tests:
 mvn clean compile test
 ```
 
-### Javadoc
-Browse this project's javadoc at [javadoc.io](https://javadoc.io/doc/be.ceau/chart).
-
-### Maven Central
-Include this project directly from Maven Central
+### Maven
 ```XML
 <dependency>
-	<groupId>be.ceau</groupId>
-	<artifactId>chart</artifactId>
-	<version>2.6.0</version>
+	<groupId>com.jwebmp.plugins</groupId>
+	<artifactId>chartjs</artifactId>
 </dependency>
 ```
-
-### Download
-Downloads for this project at [Maven Central](https://repo1.maven.org/maven2/be/ceau/chart/).
+The version is managed by the JWebMP BOM.
 
 ### Other resources
 The [docs for Chart.js](http://www.chartjs.org/docs/) are a helpful source of info on what's possible and how to achieve it. 

@@ -152,11 +152,20 @@ public class BarChart extends Chart<BarData, BarChart> {
     @Override
     @JsonProperty("type")
     public String getType() {
-        return this.vertical ? "bar" : "horizontalBar";
+        // Chart.js 3+ removed the "horizontalBar" type: a horizontal bar chart is a "bar" chart with indexAxis "y"
+        return "bar";
     }
 
     @Override
     public String toJson() {
+        if (!this.vertical) {
+            if (options == null) {
+                options = new BarOptions();
+            }
+            if (options.getIndexAxis() == null) {
+                options.setIndexAxis("y");
+            }
+        }
         try {
             return WRITER.writeValueAsString(this);
         } catch (JacksonException e) {
@@ -183,6 +192,9 @@ public class BarChart extends Chart<BarData, BarChart> {
      */
     @Override
     public boolean isDrawable() {
+        if (data == null) {
+            return false;
+        }
         if (data.getLabels().isEmpty()) {
             return false;
         }

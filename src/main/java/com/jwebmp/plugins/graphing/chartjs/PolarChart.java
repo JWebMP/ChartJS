@@ -119,6 +119,9 @@ public class PolarChart extends Chart<PolarData, PolarChart> {
      */
     @Override
     public boolean isDrawable() {
+        if (data == null) {
+            return false;
+        }
         for (PolarDataset dataset : data.getDatasets()) {
             if (dataset.getData().size() > 1) {
                 return true;

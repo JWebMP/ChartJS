@@ -119,6 +119,9 @@ public class RadarChart extends Chart<RadarData, RadarChart> {
      */
     @Override
     public boolean isDrawable() {
+        if (data == null) {
+            return false;
+        }
         for (RadarDataset dataset : data.getDatasets()) {
             if (dataset.getData().size() > 2) {
                 return true;

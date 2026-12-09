@@ -45,9 +45,12 @@ public class Options<T extends Options<T>> {
     private Hover hover;
     private Animation<?> animation;
     private Layout layout;
+    @JsonIgnore
     private Map<String, Object> plugins;
     private Interaction interaction;
-    private boolean parsing;
+    @JsonProperty("parsing")
+    private Boolean parsing;
+    private String indexAxis;
 
     /**
      * @see #setResponsive(Boolean)
@@ -328,17 +331,77 @@ public class Options<T extends Options<T>> {
         return interaction;
     }
 
-    public Options<T> setInteraction(Interaction interaction) {
+    public T setInteraction(Interaction interaction) {
         this.interaction = interaction;
-        return this;
+        return (T) this;
     }
 
+    /**
+     * Returns whether Chart.js parses the dataset values.
+     *
+     * @return the configured value, or {@code true} (the Chart.js default) when it has not been set
+     */
+    @JsonIgnore
     public boolean isParsing() {
-        return parsing;
+        return parsing == null || parsing;
     }
 
-    public Options<T> setParsing(boolean parsing) {
+    /**
+     * Sets the Chart.js {@code parsing} option. When never called the option is not emitted at all, so Chart.js
+     * keeps its default of parsing the data (it used to be emitted as {@code false}, which makes Chart.js treat
+     * plain number arrays as already parsed and renders nothing).
+     *
+     * @param parsing {@code false} only for pre-parsed data, {@code null} to omit the option
+     * @return this instance for chaining
+     */
+    @SuppressWarnings("unchecked")
+    public T setParsing(Boolean parsing) {
         this.parsing = parsing;
-        return this;
+        return (T) this;
+    }
+
+    /**
+     * @return the Chart.js 3+ {@code indexAxis} ({@code "x"} or {@code "y"}), or null when unset
+     */
+    public String getIndexAxis() {
+        return indexAxis;
+    }
+
+    /**
+     * Sets the Chart.js 3+ {@code indexAxis} option; {@code "y"} draws bar charts horizontally.
+     *
+     * @param indexAxis {@code "x"}, {@code "y"} or null to omit
+     * @return this instance for chaining
+     */
+    @SuppressWarnings("unchecked")
+    public T setIndexAxis(String indexAxis) {
+        this.indexAxis = indexAxis;
+        return (T) this;
+    }
+
+    /**
+     * Serialises the Chart.js 3+ {@code plugins} namespace. Chart.js 3 moved {@code legend}, {@code title} and
+     * {@code tooltip} from the root of the options into {@code options.plugins}; the legacy root properties are
+     * still emitted for compatibility, and are mirrored here unless the caller already supplied the same key in
+     * {@link #setPlugins(Map)}.
+     *
+     * @return the plugins object, or null when there is nothing to emit
+     */
+    @JsonProperty("plugins")
+    private Map<String, Object> pluginsForSerialisation() {
+        Map<String, Object> merged = new java.util.LinkedHashMap<>();
+        if (legend != null) {
+            merged.put("legend", legend);
+        }
+        if (title != null) {
+            merged.put("title", title);
+        }
+        if (tooltips != null) {
+            merged.put("tooltip", tooltips);
+        }
+        if (plugins != null) {
+            merged.putAll(plugins);
+        }
+        return merged.isEmpty() ? null : merged;
     }
 }

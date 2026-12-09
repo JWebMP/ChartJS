@@ -142,11 +142,15 @@ public class MixedChart extends Chart<Data, MixedChart> {
     @Override
     @JsonProperty("type")
     public String getType() {
-        return this.vertical ? "bar" : "horizontalBar";
+        // Chart.js 3+ removed the "horizontalBar" type: a horizontal bar chart is a "bar" chart with indexAxis "y"
+        return "bar";
     }
 
     @Override
     public String toJson() {
+        if (!this.vertical && this.options != null && this.options.getIndexAxis() == null) {
+            this.options.setIndexAxis("y");
+        }
         try {
             return WRITER.writeValueAsString(this);
         } catch (JacksonException e) {
@@ -173,6 +177,9 @@ public class MixedChart extends Chart<Data, MixedChart> {
      */
     @Override
     public boolean isDrawable() {
+        if (data == null) {
+            return false;
+        }
         if (data.getLabels().isEmpty()) {
             return false;
         }

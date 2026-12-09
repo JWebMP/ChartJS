@@ -20,7 +20,7 @@
     <url>https://github.com/JWebMP/ChartJS</url>
 
     <version>2.0.3-SNAPSHOT</version>
-    <description>Java library for use with Chart.js javascript</description>
+    <description>JWebMP wrapper for Chart.js 4 (MIT) and ng2-charts 11: Java models for bar, line, pie, doughnut, polar, radar, bubble, scatter and mixed charts serialised to Chart.js configuration JSON, with Angular dependency registration.</description>
     <dependencies>
         <dependency>
             <groupId>org.slf4j</groupId>

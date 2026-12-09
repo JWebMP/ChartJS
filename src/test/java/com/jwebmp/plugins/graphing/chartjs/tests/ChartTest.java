@@ -21,6 +21,9 @@ import com.jwebmp.plugins.graphing.chartjs.Chart;
 import com.jwebmp.plugins.graphing.chartjs.tests.util.Opener;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 /**
  * Abstract superclass for chart type specific test
  */
@@ -30,6 +33,19 @@ public abstract class ChartTest {
 
     @Test
     public void chartTest() throws IOException {
-        Opener.inBrowser(createChart());
+        Chart chart = createChart();
+
+        if (!chart.isDrawable()) {
+            // random test data may be too sparse for the chart type; the contract is then a clear rejection
+            assertThrows(IllegalArgumentException.class, chart::toJson, "undrawable chart must refuse to serialise");
+            return;
+        }
+        Opener.inBrowser(chart);
+
+        // toJson may legitimately contain raw JavaScript callbacks, so assert on the text rather than parse it
+        String json = chart.toJson();
+        assertTrue(json.contains("\"type\""), "serialised chart must declare its type: " + json);
+        assertTrue(json.contains("\"" + chart.getType() + "\""), "serialised chart type must be " + chart.getType());
+        assertTrue(json.contains("\"data\""), "serialised chart must carry its data: " + json);
     }
 }

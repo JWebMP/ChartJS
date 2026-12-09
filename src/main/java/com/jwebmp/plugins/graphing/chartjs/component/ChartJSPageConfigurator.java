@@ -8,8 +8,8 @@ import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 import jakarta.validation.constraints.NotNull;
 
-@TsDependency(value = "chart.js", version = "^4.5.1")
-@TsDependency(value = "ng2-charts", version = "^10.0.0")
+@TsDependency(value = "chart.js", version = "^4.6.3")
+@TsDependency(value = "ng2-charts", version = "^11.0.0")
 @NgBootImportProvider("provideCharts(withDefaultRegisterables())")
 @NgBootImportReference(value = "provideCharts", reference = "ng2-charts")
 @NgBootImportReference(value = "withDefaultRegisterables", reference = "ng2-charts")

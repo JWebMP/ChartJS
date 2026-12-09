@@ -123,6 +123,9 @@ public class ScatterLineChart extends Chart<ScatterLineData, ScatterLineChart> {
      */
     @Override
     public boolean isDrawable() {
+        if (data == null) {
+            return false;
+        }
         boolean sufficientData = false;
         for (ScatterLineDataset dataset : data.getDatasets()) {
             if (dataset.getXAxisID() != null && !hasXAxisWithId(dataset.getXAxisID())) {

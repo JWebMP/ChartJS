@@ -160,8 +160,8 @@ public class Data<D extends Data<D, T, O>, T extends Dataset<T, O>, O> implement
      * @param indexAxis
      * @return
      */
-    public Data<D, T, O> setIndexAxis(char indexAxis) {
+    public D setIndexAxis(char indexAxis) {
         this.indexAxis = indexAxis;
-        return this;
+        return (D) this;
     }
 }

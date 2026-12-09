@@ -327,8 +327,8 @@ public class Ticks<T extends Ticks<T>> {
         return font;
     }
 
-    public Ticks<T> setFont(Font font) {
+    public T setFont(Font font) {
         this.font = font;
-        return this;
+        return (T) this;
     }
 }
