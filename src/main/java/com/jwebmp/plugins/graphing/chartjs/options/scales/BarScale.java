@@ -52,11 +52,13 @@ public class BarScale extends CategoryScale {
     /**
      * @see #setxAxes(List)
      */
+    @JsonIgnore
     private final List<XAxis<LinearTicks>> xAxes = new ArrayList<>();
 
     /**
      * @see #setyAxes(List)
      */
+    @JsonIgnore
     private final List<YAxis<LinearTicks>> yAxes = new ArrayList<>();
 
     /**
@@ -123,7 +125,9 @@ public class BarScale extends CategoryScale {
         return this;
     }
 
+    @JsonIgnore
     private XAxis<?> x;
+    @JsonIgnore
     private YAxis<?> y;
 
     public XAxis<?> getX() {
@@ -142,5 +146,16 @@ public class BarScale extends CategoryScale {
     public BarScale setY(YAxis<?> y) {
         this.y = y;
         return this;
+    }
+
+    /**
+     * The scales as Chart.js 3 and 4 read them, one entry per scale id: the explicit {@code x} and {@code y} and every axis added to
+     * the Chart.js 2 style {@code xAxes} and {@code yAxes} lists, converted by {@link ScaleShape}.
+     *
+     * @return the scales keyed by id
+     */
+    @JsonAnyGetter
+    private Map<String, tools.jackson.databind.node.ObjectNode> scaleEntries() {
+        return ScaleShape.entries(x, y, xAxes, yAxes);
     }
 }

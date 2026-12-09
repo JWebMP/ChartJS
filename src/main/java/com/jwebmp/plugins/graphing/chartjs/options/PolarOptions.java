@@ -18,6 +18,7 @@ package com.jwebmp.plugins.graphing.chartjs.options;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 import com.jwebmp.plugins.graphing.chartjs.javascript.JavaScriptFunction;
@@ -25,6 +26,7 @@ import com.jwebmp.plugins.graphing.chartjs.options.animation.PolarAnimation;
 import com.jwebmp.plugins.graphing.chartjs.options.elements.ArcElements;
 import com.jwebmp.plugins.graphing.chartjs.options.scales.RadialLinearScale;
 import com.jwebmp.plugins.graphing.chartjs.options.scales.Scale;
+import com.jwebmp.plugins.graphing.chartjs.options.scales.ScaleShape;
 
 @JsonInclude(Include.NON_EMPTY)
 @JsonAutoDetect(
@@ -125,5 +127,16 @@ public class PolarOptions extends Options<PolarOptions> {
     public PolarOptions setElements(ArcElements elements) {
         this.elements = elements;
         return this;
+    }
+
+    /**
+     * Chart.js 3 and 4 read the radial scale as {@code scales.r}; the {@code scale} option of Chart.js 2 is ignored by them, so
+     * the scale is emitted under both names.
+     *
+     * @return the {@code scales} object with the radial scale as {@code r}, or null when no scale is set
+     */
+    @JsonProperty("scales")
+    private java.util.Map<String, tools.jackson.databind.node.ObjectNode> radialScaleForSerialisation() {
+        return scale == null ? null : java.util.Map.of("r", ScaleShape.of(scale, "r"));
     }
 }

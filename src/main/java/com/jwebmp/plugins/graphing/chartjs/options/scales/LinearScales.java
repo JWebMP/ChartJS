@@ -34,11 +34,15 @@ import java.util.*;
         setterVisibility = Visibility.NONE)
 public class LinearScales {
 
+    @JsonIgnore
     private XAxis<?> x;
+    @JsonIgnore
     private YAxis<?> y;
 
+    @JsonIgnore
     private final List<LinearScale> xAxes = new ArrayList<>();
 
+    @JsonIgnore
     private final List<LinearScale> yAxes = new ArrayList<>();
 
     public List<LinearScale> getxAxes() {
@@ -91,5 +95,16 @@ public class LinearScales {
     public LinearScales setY(YAxis<?> y) {
         this.y = y;
         return this;
+    }
+
+    /**
+     * The scales as Chart.js 3 and 4 read them, one entry per scale id: the explicit {@code x} and {@code y} and every axis added to
+     * the Chart.js 2 style {@code xAxes} and {@code yAxes} lists, converted by {@link ScaleShape}.
+     *
+     * @return the scales keyed by id
+     */
+    @JsonAnyGetter
+    private Map<String, tools.jackson.databind.node.ObjectNode> scaleEntries() {
+        return ScaleShape.entries(x, y, xAxes, yAxes);
     }
 }
